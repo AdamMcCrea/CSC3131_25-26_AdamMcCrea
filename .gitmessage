@@ -1,0 +1,19 @@
+# Title: imperative language, start upper case, don't end with a period
+# No more than 50 chars. #### 50 chars below:  #
+
+# Remember blank line between title and body.
+
+# Body: Explain *what* and *why* (not *how*). Include requirement ID if possible.
+# No more than 72 chars. ################################## 72 chars below:  #
+
+# Remember blank line between body and co-authors
+
+# At the end include Co-authors.
+# Format below:
+# Co-authored-by: name <name@newcastle.ac.uk> (include below)
+
+# To insert text from normal mode: press 'i'
+# To abort: leave commit blank, press 'esc' to enter normal mode and enter ':q!', then press enter
+# To save and commit: press 'esc' to enter normal mode and enter ':wq', then press enter.
+
+#--------------------------------------------------------------------------------------------------
