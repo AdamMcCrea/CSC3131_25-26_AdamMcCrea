@@ -1,0 +1,22 @@
+# Flask Framework Packages
+click
+Flask
+itsdangerous
+Jinja2
+MarkupSafe
+Werkzeug
+pyotp
+
+
+# Flask Functionality Packages
+Flask-Login
+Flask-Migrate
+Flask-Script
+Flask-SQLAlchemy
+Flask-WTF
+Flask-Admin==2.0.0a2
+Flask-Bcrypt
+Flask-Mail
+WTForms
+Flask-Limiter
+email-validator
