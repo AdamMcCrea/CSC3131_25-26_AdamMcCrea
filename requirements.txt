@@ -20,3 +20,9 @@ Flask-Mail
 WTForms
 Flask-Limiter
 email-validator
+
+
+#MySQL packages
+pymysql
+mysql-connector-python
+cryptography

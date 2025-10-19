@@ -1,11 +1,18 @@
 from flask import render_template
-from config import app
+from sqlalchemy import text
+
+from config import app, db, User
+
 
 @app.route("/")
 def home():
+
     return render_template("home.html")
 
 if __name__ == "__main__":
     # printing server url if flask fails to
     print(">>>Flask running on http://127.0.0.1:5000/")
+    with app.app_context():
+        result = db.session.execute(text("SELECT NOW();")).fetchone()
+        print("Database connected:", result[0])
     app.run()
