@@ -1,3 +1,5 @@
+from random import Random
+
 from flask import Flask
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
@@ -22,8 +24,6 @@ db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 
 
-
-
 class User(db.Model):
     email = db.Column(db.String(100), primary_key=True, nullable=False)
     username = db.Column(db.String(50), nullable=False)
@@ -44,6 +44,22 @@ class Song(db.Model):
 
     playlists = db.relationship("Playlist", secondary = "playlist_songs", back_populates = "songs")
 
+    def get_all_ids(self):
+        ids = [row.id for row in Song.query.all()]
+        return ids
+
+    def __init__(self, title, artist, meaning):
+        existing_ids = Song.get_all_ids(self)
+        id = Random.randint(self, 100000, 999999)
+        while id not in existing_ids:
+            id = Random.randint(self, 100000, 999999)
+
+        self.id = id
+        self.title = title
+        self.artist = artist
+        self.meaning = meaning
+
+
 class Playlist(db.Model):
     id = db.Column(db.Integer, primary_key = True, nullable=False)
     name = db.Column(db.String(100), nullable=False)
@@ -52,6 +68,21 @@ class Playlist(db.Model):
     user = db.relationship('User', back_populates='playlists')
 
     stored_songs = db.relationship("Song", secondary = "playlist_songs", back_populates = "playlists")
+
+    def get_all_ids(self):
+        ids = [row.id for row in Playlist.query.all()]
+        return ids
+
+    def __init__(self, name, user_email):
+        existing_ids = Playlist.get_all_ids(self)
+        id = Random.randint(self, 100000, 999999)
+        while id not in existing_ids:
+            id = Random.randint(self, 100000, 999999)
+
+        self.id = id
+        self.name = name
+        self.user_email = user_email
+
 
 playlist_songs = db.Table("playlist_songs",
                           db.Column("playlist_id", db.Integer, db.ForeignKey("playlist.id"), primary_key = True),
