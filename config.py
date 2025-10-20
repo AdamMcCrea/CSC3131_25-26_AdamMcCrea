@@ -58,6 +58,7 @@ class Song(db.Model):
     title = db.Column(db.String(100), nullable=False)
     artist = db.Column(db.String(100), nullable=False)
     meaning = db.Column(db.String(1000), nullable=True)
+    image = db.Column(db.String(100), nullable=True) # path to image
 
     playlists = db.relationship("Playlist", secondary = "playlist_songs", back_populates = "stored_songs")
 
@@ -109,8 +110,10 @@ playlist_songs = db.Table("playlist_songs",
 
 # blueprint handling
 from accounts.views import accounts_bp
+from songs.views import songs_bp
 
 app.register_blueprint(accounts_bp)
+app.register_blueprint(songs_bp)
 
 
 

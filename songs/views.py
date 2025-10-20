@@ -1,0 +1,24 @@
+from flask import Blueprint, render_template
+from flask_login import login_required
+from sqlalchemy import or_
+
+from config import Song
+from songs.forms import SongSearch
+
+songs_bp = Blueprint("songs", __name__, template_folder="templates")
+
+@login_required
+@songs_bp.route("/songs",  methods=["GET", "POST"])
+def songs():
+
+    form = SongSearch()
+    songs = Song.query.all()
+
+    if form.validate_on_submit():
+        songs = Song.query.filter(or_(Song.title.ilike(f"{form.search.data}"),
+                                      Song.artist.ilike(f"{form.search.data}"))).all()
+
+        return render_template("songs/all_songs.html", songs=songs, form=form)
+
+    return render_template("songs/all_songs.html", songs=songs, form=form)
+
