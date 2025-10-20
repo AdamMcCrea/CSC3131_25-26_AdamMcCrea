@@ -14,14 +14,17 @@ def songs():
 
     form = SongSearch()
     songs = Song.query.all()
+    search=False
 
     if form.validate_on_submit():
         songs = Song.query.filter(or_(Song.title.ilike(f"{form.search.data}"),
                                       Song.artist.ilike(f"{form.search.data}"))).all()
+        search=True
 
-        return render_template("songs/songs.html", songs=songs, form=form)
+        return render_template("songs/songs.html", songs=songs, form=form, search=search)
 
-    return render_template("songs/songs.html", songs=songs, form=form)
+    return render_template("songs/songs.html", songs=songs, form=form, search=search)
+
 
 # @login_required
 # @songs_bp.route("/save", methods=["GET", "POST"])

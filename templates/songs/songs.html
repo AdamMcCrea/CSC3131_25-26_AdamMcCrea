@@ -1,9 +1,9 @@
 {% extends "base.html" %} {% block content %}
-<style>
+<style xmlns="http://www.w3.org/1999/html">
       .song-container {
         width: 300px;
         padding: 1.5rem;
-        background-color: #f8f9fa;
+        background-color: #e6e6fa;
         border: 1px solid #dee2e6;
         border-radius: 0.5rem;
         box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
@@ -65,25 +65,48 @@
             justify-items: center;
         }
       .form-area {
-        display: flex;
-        justify-content: flex-start;
+        position: sticky;
+        top: 1rem;
+        left: 1rem;
+        z-index: 100;
+        display: inline-flex;
+        gap: 1rem;
+        padding: 0.5rem;
+        border: 2px solid #000000;
+        background-color: #ffe5b4;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.1);
         margin-bottom: 2rem;
+        align-items: center;
+        width: auto;
       }
       .search-form; {
         padding: 0.5rem 1rem;
         font-size: 1rem;
         margin-left: 0.5rem;
         border-radius: 0.25rem;
-        border: 1px solid #007bff;
-        background-color: #007bff;
-        color: white;
+        border: 1px solid #ffffff;
+        background-color: #ffe5b4;
       }
-    .search-form div {
+      .search-form div {
         font-family: sans-serif;
         margin-top: 0.5rem;
         font-size: 0.95rem;
         font-weight: bold;
         text-align: left;
+      }
+      .back-btn {
+          padding: 0.5rem .5rem;
+          font-size: 1.25rem;
+          font-weight: bold;
+          border-radius: 0.25rem;
+          background-color: #d8b6f7;
+          cursor: pointer;
+      }
+      .back-btn:hover {
+        background-color: #a64ca6;
+      }
+
 
 </style>
 
@@ -91,8 +114,11 @@
   <form method="POST" class="search-form">
     {{ form.hidden_tag() }}
       <div> Enter Song , Artist or Genre {{ form.search }}</div>
-    {{ form.submit() }}
+    {{ form.submit(class="search-btn", value="🔍") }}
   </form>
+    {% if search %}
+    <button class="back-btn" onclick="location.href='{{ url_for('songs.songs') }}'">Back to All Songs </button>
+    {% endif %}
 </div>
 
 <div class="songs-grid">
