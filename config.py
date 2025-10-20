@@ -1,6 +1,7 @@
 from random import Random
 
 from flask import Flask
+from flask_login import LoginManager, UserMixin
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 from mypyc.ir.ops import Integer
@@ -20,11 +21,20 @@ app.config["DB_HOST"] = "that-record-adampatchettmccrea-615a.e.aivencloud.com"
 app.config["DB_PORT"] = "16458"
 app.config["DB_NAME"] = "defaultdb"
 
+login_manager = LoginManager()
+login_manager.init_app(app)
+
+@login_manager.user_loader
+def load_user(user_id: int):
+
+    return User.query.get(int(user_id))
+
+
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 
 
-class User(db.Model):
+class User(db.Model, UserMixin):
     email = db.Column(db.String(100), primary_key=True, nullable=False)
     username = db.Column(db.String(50), nullable=False)
     password = db.Column(db.String(120), unique=True, nullable=False)
@@ -36,13 +46,20 @@ class User(db.Model):
         self.username = username
         self.password = password
 
+    # overriding usermixin
+    def get_id(self):
+        return self.email
+
+    def verify_pass(self, given_password):
+        return self.password == given_password
+
 class Song(db.Model):
     id = db.Column(db.Integer, primary_key=True, nullable=False)
     title = db.Column(db.String(100), nullable=False)
     artist = db.Column(db.String(100), nullable=False)
     meaning = db.Column(db.String(1000), nullable=True)
 
-    playlists = db.relationship("Playlist", secondary = "playlist_songs", back_populates = "songs")
+    playlists = db.relationship("Playlist", secondary = "playlist_songs", back_populates = "stored_songs")
 
     def get_all_ids(self):
         ids = [row.id for row in Song.query.all()]
@@ -83,11 +100,17 @@ class Playlist(db.Model):
         self.name = name
         self.user_email = user_email
 
-
+# linking table between Playlist and Song
 playlist_songs = db.Table("playlist_songs",
                           db.Column("playlist_id", db.Integer, db.ForeignKey("playlist.id"), primary_key = True),
                           db.Column("song_id", db.Integer, db.ForeignKey("song.id"), primary_key = True),
                           db.Column("position", db.Integer))
+
+
+# blueprint handling
+from accounts.views import accounts_bp
+
+app.register_blueprint(accounts_bp)
 
 
 
