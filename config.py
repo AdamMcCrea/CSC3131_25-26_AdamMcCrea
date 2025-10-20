@@ -1,5 +1,8 @@
-from random import Random
+import random
+from dbm.sqlite3 import error
 
+
+import click
 from flask import Flask
 from flask_login import LoginManager, UserMixin
 from flask_migrate import Migrate
@@ -55,10 +58,12 @@ class User(db.Model, UserMixin):
 
 class Song(db.Model):
     id = db.Column(db.Integer, primary_key=True, nullable=False)
-    title = db.Column(db.String(100), nullable=False)
+    title = db.Column(db.String(100), nullable=False, unique=True)
     artist = db.Column(db.String(100), nullable=False)
     meaning = db.Column(db.String(1000), nullable=True)
     image = db.Column(db.String(100), nullable=True) # path to image
+    song = db.Column(db.String(100), nullable=False, unique=True) # path to song
+    genre = db.Column(db.String(100), nullable=True)
 
     playlists = db.relationship("Playlist", secondary = "playlist_songs", back_populates = "stored_songs")
 
@@ -66,16 +71,19 @@ class Song(db.Model):
         ids = [row.id for row in Song.query.all()]
         return ids
 
-    def __init__(self, title, artist, meaning):
+    def __init__(self, title, artist, meaning, image, song, genre):
         existing_ids = Song.get_all_ids(self)
-        id = Random.randint(self, 100000, 999999)
-        while id not in existing_ids:
-            id = Random.randint(self, 100000, 999999)
+        id = random.randint( 100000, 999999)
+        while id in existing_ids:
+            id = random.randint( 100000, 999999)
 
         self.id = id
         self.title = title
         self.artist = artist
         self.meaning = meaning
+        self.image = image
+        self.song = song
+        self.genre = genre
 
 
 class Playlist(db.Model):
@@ -93,9 +101,9 @@ class Playlist(db.Model):
 
     def __init__(self, name, user_email):
         existing_ids = Playlist.get_all_ids(self)
-        id = Random.randint(self, 100000, 999999)
-        while id not in existing_ids:
-            id = Random.randint(self, 100000, 999999)
+        id = random.randint( 100000, 999999)
+        while id in existing_ids:
+            id = random.randint(100000, 999999)
 
         self.id = id
         self.name = name
@@ -114,6 +122,54 @@ from songs.views import songs_bp
 
 app.register_blueprint(accounts_bp)
 app.register_blueprint(songs_bp)
+
+@app.cli.command(name="seed")
+def seed():
+
+    click.echo(">>> Seed Started")
+    db.drop_all()
+    db.create_all()
+
+    click.echo(">>> DB rebuilt")
+
+    #add songs to db
+    try:
+        WHATEVER_I_PLEASE = Song("WHATEVER I PLEASE", "Chris Wolverine Matthew",
+                                 "A Braggadocios rap about taking everything life has to offer in order to "
+                                 "live well, often by force", "media/song_covers/Whatever I please cover.jpeg",
+                                 "media/songs/Chris Wolverine Matthew - WHATEVER I PLEASE.mp3", "Hip Hop")
+
+        next_stop_planet_earth = Song("Next Stop Planet Earth", "Dirk Dehler",
+                                      "A sci-fi instrumental that inhibits feelings of space travel",
+                                      "media/song_covers/Next Stop Planet Earth Cover.jpeg",
+                                      "media/songs/Dirk Dehler - Next Stop Planet Earth.mp3", "Electronic")
+
+        bring_dat = Song("Bring Dat", "Ketsa", "", "", "media/songs/Ketsa - Bring Dat.mp3",
+                         "Hip Hop")
+
+        raboday_savon = Song("Raboday Savon lave", "Kreyol Mizik", "",
+                             "media/song_covers/Raboday Savon lane cover.jpg",
+                             "media/songs/Kreyol Mizik - Raboday Savon lave.mp3", "Electronic")
+
+        no_kings_royal_slaps = Song("No Kings Royal Slaps", "LOPKERJO",
+                                    "A satirical rock song mocking Trump's alleged 'authoritarian' policies, "
+                                    "with references to the no kings protests",
+                                    "media/song_covers/No Kings Royal Slaps Cover.jpeg",
+                                    "media/songs/LOPKERJO - No Kings Royal Slaps.mp3", "Rock")
+
+        shine = Song("Shine", "Tiga Maine", "", "media/song_covers/Shine Cover.jpeg",
+                     "media/songs/Tiga Maine - Shine (ft. Mseventy DeeTee).mp3", "Hip Hop")
+
+        db.session.add_all([WHATEVER_I_PLEASE, next_stop_planet_earth, bring_dat, raboday_savon,
+                            no_kings_royal_slaps, shine])
+
+        db.session.commit()
+        click.echo(">>> Songs successfully added to DB")
+
+    except Exception as e:
+        click.echo(f">>> Unable to add songs to DB: {e}\n\nSongs may have been added already, or an error occurred")
+
+
 
 
 

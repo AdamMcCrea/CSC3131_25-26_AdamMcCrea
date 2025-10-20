@@ -1,0 +1,94 @@
+{% extends "base.html" %} {% block content %}
+<style>
+      .song-container {
+        width: 300px;
+        padding: 1.5rem;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .song-container img {
+        width: 100%;
+        height: auto;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .song-title {
+        font-size: 2rem;
+        font-family: 'Orbitron', sans-serif;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+      .song-title div {
+        flex: 1;
+        text-align: center;
+      }
+      .song-artist {
+        font-family: 'Orbitron', sans-serif;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+      .song-artist div {
+        flex: 1;
+        text-align: center;
+      }
+      .song-description {
+        font-family: sans-serif;
+        margin-top: 0.5rem;
+        font-size: 0.7rem;
+        color: #333;
+        text-align: center;
+      }
+      .song-genre {
+        font-family: 'Orbitron', sans-serif;
+        margin-top: 0.5rem;
+        font-size: 0.95rem;
+        font-weight: bold;
+        text-align: center;
+        color: #555;
+      }
+      .songs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            justify-items: center;
+        }
+</style>
+
+<div class="songs-grid">
+    {% for song in songs %}
+    <div class="song-container">
+        {% if song.image %}
+            <img src = "{{url_for('static', filename=song.image) }}" alt = "Song Image" >
+        {% else %}
+            <img src = "{{url_for('static', filename='media/song_covers/placeholder.jpg') }}" alt = "Song Image" >
+        {% endif %}
+          <div class="song-title">
+              <div>{{ song.title }}</div>
+          </div>
+        <div class="song-artist">
+              <div>{{ song.artist }}</div>
+        </div>
+        {% if song.meaning %}
+            <div class="song-description"> {{ song.meaning }}</div>
+        {% else %}
+            <div class="song-description"> No meaning is available</div>
+        {% endif %}
+        <div class="song-genre">
+            <div>{{ song.genre }}</div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
