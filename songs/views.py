@@ -44,9 +44,6 @@ def save(song_id, playlist_id):
     db.session.commit()
 
 
-
-
-
 # @login_required
 # @songs_bp.route("/save", methods=["GET", "POST"])
 # def play():

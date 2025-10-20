@@ -31,7 +31,46 @@
         background: #d4edda;
         color: #155724;
       }
-
+      .music-player {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: #ffe5b4;
+        color: black;
+        display: flex;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+        z-index: 200;
+      }
+      .music-player .controls {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+      }
+      .music-player .controls button:hover {
+        color: #ff6600;
+      }
+      .music-player audio {
+        display: none;
+      }
+      .music-player .song-info {
+        flex: 1;
+        text-align: left;
+        font-family: 'Orbitron', sans-serif;
+      }
+      .music-player .controls-container {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 1rem;
+      }
+      #progress-bar {
+        width: 250px;
+        cursor: pointer;
+      }
       </style>
 
   </head>
@@ -57,5 +96,20 @@
       </div>
     {% endfor %} {% endwith %}
     {% block content %}{% endblock %}
+
+    <div class="music-player">
+      <div class="song-info">
+        <span id="song-title">No song playing</span> - <span id="song-artist"></span>
+      </div>
+      <div class="controls-container">
+        <div class="controls">
+          <button id="prev"><i class="fas fa-backward"></i></button>
+          <button id="play-pause"><i class="fas fa-play"></i></button>
+          <button id="next"><i class="fas fa-forward"></i></button>
+        </div>
+      </div>
+
+      <audio id="audio-player" controls></audio>
+    </div>
   </body>
 </html>
