@@ -1,9 +1,9 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, flash
 from flask_login import login_required
 from socks import method
 from sqlalchemy import or_
 
-from config import Song
+from config import Song, Playlist, db
 from songs.forms import SongSearch
 
 songs_bp = Blueprint("songs", __name__, template_folder="templates")
@@ -26,11 +26,27 @@ def songs():
     return render_template("songs/songs.html", songs=songs, form=form, search=search)
 
 
-# @login_required
-# @songs_bp.route("/save", methods=["GET", "POST"])
-# def save():
-#
-#
+@login_required
+@songs_bp.route("/save/<song_id><playlist_id>", methods=["GET", "POST"])
+def save(song_id, playlist_id):
+    playlist = Playlist.query.filter_by(Playlist.id == playlist_id).first()
+    song = Song.query.filter_by(Song.id == song_id).first()
+
+    if not playlist or song:
+        flash("Playlist or song does not exist", category="danger")
+        return render_template("songs/songs.html")
+
+    if song in playlist.stored_songs:
+        flash("Song is already in playlist", category="danger")
+        return render_template("songs/songs.html")
+
+    playlist.stored_songs.append(song)
+    db.session.commit()
+
+
+
+
+
 # @login_required
 # @songs_bp.route("/save", methods=["GET", "POST"])
 # def play():
