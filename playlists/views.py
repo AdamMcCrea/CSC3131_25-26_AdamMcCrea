@@ -32,3 +32,11 @@ def playlists():
 
     return render_template("playlists/playlists.html", playlists=playlists, form=form)
 
+@playlists_bp.route("/playlist_details/<playlist_id>",  methods=["GET", "POST"])
+@login_required
+def playlist_details(playlist_id):
+    playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
+
+    return render_template("playlists/playlist_details.html", name=playlist.name,
+                           songs=playlist.stored_songs)
+

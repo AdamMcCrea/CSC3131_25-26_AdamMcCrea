@@ -51,6 +51,7 @@
     box-shadow: 0 4px 8px rgba(0,0,0,0.2);
     transition: transform 0.2s;
     font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
   }
 
   .playlist-box:hover {
@@ -69,7 +70,7 @@
 {% if playlists %}
   <div class="playlist-container">
     {% for playlist in playlists %}
-      <div class="playlist-box">
+      <div class="playlist-box" onclick="location.href='{{ url_for('playlists.playlist_details', playlist_id=playlist.id) }}'">
         {{ playlist.name }}
       </div>
     {% endfor %}

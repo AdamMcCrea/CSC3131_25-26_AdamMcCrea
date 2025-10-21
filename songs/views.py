@@ -64,15 +64,7 @@ def play(song_id):
     print(session["current_song"].values())
     return redirect(request.referrer)
 
-#
-# @login_required
-# @songs_bp.route("/skip", methods=["GET", "POST"])
-# def skip():
-#
-#
-# @login_required
-# @songs_bp.route("/skip", methods=["GET", "POST"])
-# def back_skip():
+
 
 
 
