@@ -101,15 +101,46 @@
       <div class="song-info">
         <span id="song-title">No song playing</span> - <span id="song-artist"></span>
       </div>
+      <input type="range" id="progress-bar" value="0" min="0" max="100" step="0.1">
       <div class="controls-container">
         <div class="controls">
           <button id="prev"><i class="fas fa-backward"></i></button>
-          <button id="play-pause"><i class="fas fa-play"></i></button>
+          <button id="play"><i class="fas fa-play"></i></button>
           <button id="next"><i class="fas fa-forward"></i></button>
         </div>
       </div>
 
       <audio id="audio-player" controls></audio>
     </div>
+
+  <script>
+    const player = document.getElementById('audio-player');
+    const playBtn = document.getElementById('play-pause');
+    const progressBar = document.getElementById('progress-bar');
+
+    {% if session.current_song %}
+      document.getElementById("song-title").textContent = {{ session.current_song.title }};
+      document.getElementById("song-artist") = {{ session.current_song.artist }};
+      player.src = {{ session.current_song.path }}
+
+      progressBar.addEventListener("input", () => {
+        audioPlayer.currentTime = (progressBar.value / 100) * audioPlayer.duration;
+      });
+    {% endif %}
+
+    playBtn.addEventListener("click", () => {
+      if(player.paused){
+        player.play();
+        playBtn.innerHTML = "<i class="fas fa-pause"></i>";
+      } else {
+        player.pause();
+        playBtn.innerHTML = "<i class="fas fa-play"></i>"
+
+    player.addEventListener("timeupdate", () => {
+      const percent = (player.currentTime / audioplayer.duration) * 100;
+      progressBar.value = percent || 0;
+    });
+
+  </script>
   </body>
 </html>

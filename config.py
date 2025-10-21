@@ -1,13 +1,10 @@
 import random
-from dbm.sqlite3 import error
-
 
 import click
 from flask import Flask
 from flask_login import LoginManager, UserMixin
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
-from mypyc.ir.ops import Integer
 
 app = Flask(__name__, template_folder="./templates")
 

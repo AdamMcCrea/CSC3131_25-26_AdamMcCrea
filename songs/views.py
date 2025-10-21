@@ -1,7 +1,8 @@
-from flask import Blueprint, render_template, flash
+from flask import Blueprint, render_template, flash, request, session, url_for
 from flask_login import login_required
 from socks import method
 from sqlalchemy import or_
+from werkzeug.utils import redirect
 
 from config import Song, Playlist, db
 from songs.forms import SongSearch
@@ -44,9 +45,29 @@ def save(song_id, playlist_id):
     db.session.commit()
 
 
-# @login_required
-# @songs_bp.route("/save", methods=["GET", "POST"])
-# def play():
+@login_required
+@songs_bp.route("/play<song_id>", methods=["GET", "POST"])
+def play(song_id):
+    song = Song.query.filter_by(Song.id == song_id).first()
+
+    if not song:
+        flash("Song Not Found", category="danger")
+        redirect(request.referrer)
+
+    session["current_song"] = {
+        "id": song.id,
+        "title": song.title,
+        "artist": song.artist,
+        "path": url_for("static", filename = "song.song")
+    }
+
+
+
+
+
+
+
+
 #
 # @login_required
 # @songs_bp.route("/skip", methods=["GET", "POST"])

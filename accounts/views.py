@@ -1,4 +1,4 @@
-from flask import Blueprint, flash, render_template
+from flask import Blueprint, flash, render_template, session
 from flask_login import current_user, login_user, logout_user
 from socks import method
 from sqlalchemy import or_
@@ -65,4 +65,5 @@ def login():
 @accounts_bp.route("/logout")
 def logout():
     logout_user()
+    session.pop("current_song", None)
     return render_template("home.html")
