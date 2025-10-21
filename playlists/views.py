@@ -1,5 +1,7 @@
-from flask import Blueprint, render_template, flash
+from flask import Blueprint, render_template, flash, url_for
 from flask_login import login_required, current_user
+from unicodedata import category
+from werkzeug.utils import redirect
 
 from accounts.views import login
 from config import Playlist, db
@@ -21,7 +23,7 @@ def playlists():
                 duplicate = True
 
         if duplicate:
-            flash("This Playlist Already exists")
+            flash("This Playlist Already exists", category="danger")
         else:
             current_user.playlists.append(new_playlist)
             db.session.commit()
@@ -37,8 +39,17 @@ def playlists():
 def playlist_details(playlist_id):
     playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
 
-    return render_template("playlists/playlist_details.html", name=playlist.name,
+    return render_template("playlists/playlist_details.html", name=playlist.name, id=playlist.id,
                            songs=playlist.stored_songs)
+
+@playlists_bp.route("/delete_playlist/<playlist_id>", methods=["GET", "POST"])
+@login_required
+def delete_playlist(playlist_id):
+    playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
+    db.session.delete(playlist)
+    db.session.commit()
+
+    return redirect(url_for("playlists.playlists"))
 
 
 
