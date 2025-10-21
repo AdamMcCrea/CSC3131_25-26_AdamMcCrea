@@ -46,27 +46,22 @@ def save(song_id, playlist_id):
 
 
 @login_required
-@songs_bp.route("/play<song_id>", methods=["GET", "POST"])
+@songs_bp.route("/play/<song_id>", methods=["GET"])
 def play(song_id):
-    song = Song.query.filter_by(Song.id == song_id).first()
+    song = Song.query.filter(Song.id == song_id).first()
 
     if not song:
         flash("Song Not Found", category="danger")
-        redirect(request.referrer)
+        return redirect(request.referrer)
 
     session["current_song"] = {
         "id": song.id,
         "title": song.title,
         "artist": song.artist,
-        "path": url_for("static", filename = "song.song")
+        "path": url_for("static", filename = song.song)
     }
-
-
-
-
-
-
-
+    print(session["current_song"].values())
+    return redirect(request.referrer)
 
 #
 # @login_required

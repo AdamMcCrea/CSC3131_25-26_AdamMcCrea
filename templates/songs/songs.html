@@ -106,6 +106,9 @@
       .back-btn:hover {
         background-color: #a64ca6;
       }
+      .song-container:hover {
+        background-color: #b19cd9
+      }
 
 
 </style>
@@ -123,7 +126,7 @@
 
 <div class="songs-grid">
     {% for song in songs %}
-    <div class="song-container">
+    <div class="song-container" onclick="location.href='{{ url_for('songs.play', song_id = song.id) }}'">
         {% if song.image %}
             <img src = "{{url_for('static', filename=song.image) }}" alt = "Song Image" >
         {% else %}
