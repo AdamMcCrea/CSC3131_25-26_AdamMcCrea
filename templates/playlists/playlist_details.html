@@ -11,6 +11,7 @@
         flex-direction: column;
         align-items: center;
         cursor: pointer;
+        gap: 10px;
       }
       .song-container img {
         width: 100%;
@@ -83,6 +84,21 @@
       padding: 0.5rem 1rem;
       border-radius: 8px;
       font-weight: bold;
+      font-family: sans-serif
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid #ff9999;
+    }
+    .deleteBtn:hover {
+      background-color: #ff6666;
+    }
+    .removeBtn {
+      background-color: #ffcccc;
+      color: black;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      font-family: sans-serif
       text-decoration: none;
       transition: all 0.2s ease;
       border: 1px solid #ff9999;
@@ -121,6 +137,9 @@
             {% endif %}
             <div class="song-genre">
                 <div>{{ song.genre }}</div>
+            </div>
+            <div class="removeBtn">
+                <a href="{{ url_for('playlists.remove_song', song_id=song.id, playlist_id=id) }}">Remove</a>
             </div>
         </div>
         {% endfor %}

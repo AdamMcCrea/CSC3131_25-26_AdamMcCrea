@@ -4,7 +4,7 @@ from unicodedata import category
 from werkzeug.utils import redirect
 
 from accounts.views import login
-from config import Playlist, db
+from config import Playlist, db, Song
 from playlists.forms import AddForm
 
 playlists_bp = Blueprint("playlists", __name__, template_folder="templates")
@@ -50,6 +50,25 @@ def delete_playlist(playlist_id):
     db.session.commit()
 
     return redirect(url_for("playlists.playlists"))
+
+@playlists_bp.route("/remove_song/<song_id>/<playlist_id>")
+@login_required
+def remove_song(song_id, playlist_id):
+    song = Song.query.filter(Song.id == song_id).first()
+    playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
+
+    playlist.stored_songs.remove(song)
+    db.session.commit()
+
+    return redirect(url_for("playlists.playlist_details", playlist_id=f"{playlist.id}"))
+
+@playlists_bp.route("/play_playlist/<playlist_id>", methods=["GET", "POST"])
+@login_required
+def play_playlist(playlist_id):
+    playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
+
+
+
 
 
 
