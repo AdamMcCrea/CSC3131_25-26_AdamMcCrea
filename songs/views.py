@@ -1,6 +1,5 @@
 from flask import Blueprint, render_template, flash, request, session, url_for
 from flask_login import login_required
-from socks import method
 from sqlalchemy import or_
 from werkzeug.utils import redirect
 
@@ -9,8 +8,9 @@ from songs.forms import SongSearch
 
 songs_bp = Blueprint("songs", __name__, template_folder="templates")
 
-@login_required
+
 @songs_bp.route("/songs",  methods=["GET", "POST"])
+@login_required
 def songs():
 
     form = SongSearch()
@@ -27,8 +27,8 @@ def songs():
     return render_template("songs/songs.html", songs=songs, form=form, search=search)
 
 
-@login_required
 @songs_bp.route("/save/<song_id><playlist_id>", methods=["GET", "POST"])
+@login_required
 def save(song_id, playlist_id):
     playlist = Playlist.query.filter_by(Playlist.id == playlist_id).first()
     song = Song.query.filter_by(Song.id == song_id).first()
@@ -45,8 +45,9 @@ def save(song_id, playlist_id):
     db.session.commit()
 
 
-@login_required
+
 @songs_bp.route("/play/<song_id>", methods=["GET"])
+@login_required
 def play(song_id):
     song = Song.query.filter(Song.id == song_id).first()
 

@@ -23,11 +23,12 @@ app.config["DB_NAME"] = "defaultdb"
 
 login_manager = LoginManager()
 login_manager.init_app(app)
+login_manager.login_view = "accounts.login"
 
 @login_manager.user_loader
-def load_user(user_id: int):
+def load_user(user_email: str):
 
-    return User.query.get(int(user_id))
+    return User.query.get(str(user_email))
 
 
 db = SQLAlchemy(app)
@@ -37,7 +38,7 @@ migrate = Migrate(app, db)
 class User(db.Model, UserMixin):
     email = db.Column(db.String(100), primary_key=True, nullable=False)
     username = db.Column(db.String(50), nullable=False)
-    password = db.Column(db.String(120), unique=True, nullable=False)
+    password = db.Column(db.String(120), nullable=False)
 
     playlists = db.relationship("Playlist", back_populates="user")
 

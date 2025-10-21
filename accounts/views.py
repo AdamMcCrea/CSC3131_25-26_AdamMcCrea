@@ -1,7 +1,8 @@
-from flask import Blueprint, flash, render_template, session
+from flask import Blueprint, flash, render_template, session, url_for
 from flask_login import current_user, login_user, logout_user
 from socks import method
 from sqlalchemy import or_
+from werkzeug.utils import redirect
 
 from accounts.forms import RegistrationForm, LoginForm
 from config import User, db
@@ -29,7 +30,7 @@ def registration():
         db.session.add(new_user)
         db.session.commit()
 
-        return render_template("accounts/login.html")
+        return redirect(url_for("accounts.login"))
 
     return render_template("accounts/registration.html", form=form)
 
@@ -49,8 +50,7 @@ def login():
         user = User.query.filter(or_(User.email == form.email_or_username.data,
                                      User.username == form.email_or_username.data)).first()
 
-        print(user.email)
-        print(user.username)
+        print(user)
 
         if user is None or not User.verify_pass(user, form.password.data):
             flash("Invalid Login Credentials, Please Try Again")
@@ -58,7 +58,7 @@ def login():
 
         else:
             login_user(user)
-            return render_template("home.html")
+            return redirect("/")
 
     return render_template("accounts/login.html", form=form)
 
