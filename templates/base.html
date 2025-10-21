@@ -19,6 +19,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
 
     <style>
+      main.content {
+        margin-left: 60px;
+        transition: margin-left 0.3s;
+      }
       .alert-danger {
         background: #f8d7da;
         color: #721c24;
@@ -71,10 +75,94 @@
         width: 250px;
         cursor: pointer;
       }
+
+      nav.sidebar {
+        background: #e6e6fa;
+        width: 60px;
+        transition: width 0.3s;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        height: 100vh;
+        overflow: hidden;
+      }
+      nav.sidebar:hover {
+        width: 220px;
+      }
+
+      nav.sidebar:hover ~ main.content {
+        margin-left: 220px;
+      }
+
+      nav.sidebar ul {
+        list-style: none;
+        padding: 1rem 0;
+        flex: 1;
+      }
+
+      nav.sidebar li {
+        display: flex;
+        align-items: center;
+        padding: 12px 1.5rem;
+        cursor: pointer;
+        transition: background 0.2s;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      nav.sidebar li:hover {
+        background: #b19cd9;
+      }
+
+      nav.sidebar li .icon {
+        display: inline-block;
+        width: 24px;
+        text-align: center;
+      }
+
+      nav.sidebar li .text {
+        display: none;
+        margin-left: 8px;
+      }
+
+      nav.sidebar:hover li .text {
+        display: inline-block;
+      }
+
+      nav.sidebar li a {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: #fff;
+        width: 100%;
+      }
+
+      nav.sidebar li a:hover {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .sidebar-footer {
+        display: none;
+        margin-top: auto;
+        background: #ffcc00;
+        color: #333;
+        text-align: center;
+        padding: 10px;
+        font-weight: bold;
+      }
+
+      nav.sidebar:hover .sidebar-footer {
+        display: block;
+      }
       </style>
 
   </head>
   <body>
+    <!-- flashed messages -->
     <div>
     {% with messages = get_flashed_messages(with_categories=true) %} {% for
     category, message in messages %}
@@ -93,10 +181,56 @@
             &times;
           </button>
         </div>
-      </div>
+    </div>
     {% endfor %} {% endwith %}
-    {% block content %}{% endblock %}
 
+
+    <!-- sidebar -->
+    <nav class="sidebar">
+      <ul>
+        <li>
+          <a href="/">
+            <span class="icon">🏠</span>
+            <span class="text">Home Page</span>
+          </a>
+        </li>
+
+      {% if current_user.is_authenticated %}
+        <li>
+          <a href="{{ url_for('songs.songs') }}">
+            <span class="icon">💿</span>
+            <span class="text">Songs</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('accounts.logout') }}">
+            <span class="icon">🚪</span>
+            <span class="text">Logout</span>
+          </a>
+        </li>
+        <li>
+
+      {% else %}
+        <li>
+          <a href="{{ url_for('accounts.login') }}">
+            <span class="icon">🚪</span>
+            <span class="text">Login</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('accounts.registration') }}">
+            <span class="icon">👋</span>
+            <span class="text">Registration</span>
+          </a>
+        </li>
+      {% endif %}
+      </ul>
+    </nav>
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- player -->
     <div class="music-player">
       <div class="song-info">
         <span id="song-title">No song playing</span> - <span id="song-artist"></span>

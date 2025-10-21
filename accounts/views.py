@@ -50,7 +50,6 @@ def login():
         user = User.query.filter(or_(User.email == form.email_or_username.data,
                                      User.username == form.email_or_username.data)).first()
 
-        print(user)
 
         if user is None or not User.verify_pass(user, form.password.data):
             flash("Invalid Login Credentials, Please Try Again")
