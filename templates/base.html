@@ -203,12 +203,17 @@
           </a>
         </li>
         <li>
+          <a href="{{ url_for('playlists.playlists') }}">
+            <span class="icon">📁</span>
+            <span class="text">Playlists</span>
+          </a>
+        </li>
+        <li>
           <a href="{{ url_for('accounts.logout') }}">
             <span class="icon">🚪</span>
             <span class="text">Logout</span>
           </a>
         </li>
-        <li>
 
       {% else %}
         <li>
@@ -239,7 +244,7 @@
       <div class="controls-container">
         <div class="controls">
           <button id="prevBtn"><i class="fas fa-backward"></i></button>
-          <button id="playBtn"><i class="fas fa-pause"></i></button>
+          <button id="playBtn"><i class="fas fa-play"></i></button>
           <button id="nextBtn"><i class="fas fa-forward"></i></button>
         </div>
       </div>
@@ -256,7 +261,6 @@
       document.getElementById("song-title").textContent = "{{ session.current_song.title }}";
       document.getElementById("song-artist").textContent = "{{ session.current_song.artist }}";
       player.src = "{{ session.current_song.path }}";
-      player.play();
 
       progressBar.addEventListener("input", () => {
         player.currentTime = (progressBar.value / 100) * player.duration;

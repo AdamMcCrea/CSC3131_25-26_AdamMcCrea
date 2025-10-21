@@ -1,0 +1,82 @@
+{% extends "base.html" %} {% block content %}
+
+<style>
+
+  .form-area {
+    position: sticky;
+    top: 1rem;
+    left: 1rem;
+    z-index: 100;
+    display: inline-flex;
+    gap: 1rem;
+    padding: 0.5rem;
+    border: 2px solid #000000;
+    background-color: #ffe5b4;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+    align-items: center;
+    width: auto;
+  }
+  .add-form; {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    margin-left: 0.5rem;
+    border-radius: 0.25rem;
+    border: 1px solid #ffffff;
+    background-color: #ffe5b4;
+  }
+  .add-form div {
+    font-family: sans-serif;
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-align: left;
+  }
+  .playlist-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .playlist-box {
+    background-color: #8f7fc0;
+    color: white;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 20px 40px;
+    max-width: 300px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .playlist-box:hover {
+    transform: scale(1.05);
+    background-color: #6f42c1;
+  }
+</style>
+
+<div class="form-area">
+  <form method="POST" class="add-form">
+    {{ form.hidden_tag() }}
+      <div> Enter new playlist name {{ form.name }}</div>
+    {{ form.submit(class="search-btn", value="Go") }}
+  </form>
+</div>
+{% if playlists %}
+  <div class="playlist-container">
+    {% for playlist in playlists %}
+      <div class="playlist-box">
+        {{ playlist.name }}
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div>You have no playlists</div>
+{% endif %}
+
+
+{% endblock %}

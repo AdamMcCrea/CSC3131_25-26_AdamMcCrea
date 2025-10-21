@@ -117,9 +117,11 @@ playlist_songs = db.Table("playlist_songs",
 # blueprint handling
 from accounts.views import accounts_bp
 from songs.views import songs_bp
+from playlists.views import playlists_bp
 
 app.register_blueprint(accounts_bp)
 app.register_blueprint(songs_bp)
+app.register_blueprint(playlists_bp)
 
 @app.cli.command(name="seed")
 def seed():
