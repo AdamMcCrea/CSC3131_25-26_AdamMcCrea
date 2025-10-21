@@ -111,6 +111,30 @@
         background-color: #b19cd9;
         transform: scale(1.05);
       }
+    .popup {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.5);
+    }
+    .popup-content {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+    text-align: center;
+    }
+    .close {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+    }
 
 
 </style>
@@ -148,7 +172,41 @@
         <div class="song-genre">
             <div>{{ song.genre }}</div>
         </div>
+        <div class="saveBtn" onclick="openPlaylistPopup({{ song.id }}); event.stopPropagation();">
+            +
+        </div>
     </div>
     {% endfor %}
+
+    <div id="playlistPopup" class="popup">
+    <div class="popup-content">
+        <h3>Select Playlist</h3>
+            <ul id="playlistList">
+                {% for playlist in current_user.playlists %}
+                <li onclick="location.href='/save/' + songId + '/' + {{ playlist.id }}">{{ playlist.name }}</li>
+                {% endfor %}
+            </ul>
+    </div>
 </div>
+</div>
+
+<script>
+    let songId = null;
+
+    function openPlaylistPopup(id) {
+        songId = id;
+        document.getElementById("playlistPopup").style.display = "block";
+    }
+
+    function closePlaylistPopup() {
+        document.getElementById("playlistPopup").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        let popup = document.getElementById("playlistPopup");
+        if (event.target === popup) {
+            closePlaylistPopup();
+        }
+    }
+</script>
 {% endblock %}

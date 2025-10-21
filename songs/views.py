@@ -27,22 +27,27 @@ def songs():
     return render_template("songs/songs.html", songs=songs, form=form, search=search)
 
 
-@songs_bp.route("/save/<song_id><playlist_id>", methods=["GET", "POST"])
+@songs_bp.route("/save/<song_id>/<playlist_id>", methods=["GET", "POST"])
 @login_required
 def save(song_id, playlist_id):
-    playlist = Playlist.query.filter_by(Playlist.id == playlist_id).first()
-    song = Song.query.filter_by(Song.id == song_id).first()
+    all_songs = Song.query.all()
+    form=SongSearch()
+    playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
+    song = Song.query.filter(Song.id == song_id).first()
 
-    if not playlist or song:
+    if not playlist or not song:
         flash("Playlist or song does not exist", category="danger")
-        return render_template("songs/songs.html")
+        return render_template("songs/songs.html", songs = all_songs, form=form, search=False)
 
     if song in playlist.stored_songs:
         flash("Song is already in playlist", category="danger")
-        return render_template("songs/songs.html")
+        return render_template("songs/songs.html", songs = all_songs, form=form, search=False)
 
     playlist.stored_songs.append(song)
+    flash(f"Song saved in {playlist.name}", category="info")
     db.session.commit()
+
+    return render_template("songs/songs.html", songs = all_songs, form=form, search=False)
 
 
 

@@ -163,12 +163,11 @@
   </head>
   <body>
     <!-- flashed messages -->
-    <div>
+    <div style="z-index: 3000; position: relative;">
     {% with messages = get_flashed_messages(with_categories=true) %} {% for
     category, message in messages %}
-
         <div
-          style="text-align: left"
+          style="text-align: center, z-index=3000"
           class="alert alert-{{ category }} mt-3 alert-dismissible"
           role="alert"
         >

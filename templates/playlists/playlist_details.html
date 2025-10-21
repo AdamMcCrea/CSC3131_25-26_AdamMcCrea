@@ -58,30 +58,44 @@
         text-align: center;
         color: #555;
       }
+      .songs-wrapper {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 1.5rem;
+          margin-top: 2rem;
+      }
 </style>
 <h1 style="text-align: center; font-weight: bold; font-family: 'Orbitron', sans-serif;">{{name}}</h1>
 
-{% for song in songs %}
-    <div class="song-container" onclick="location.href='{{ url_for('songs.play', song_id = song.id) }}'">
-    {% if song.image %}
-        <img src = "{{url_for('static', filename=song.image) }}" alt = "Song Image" >
-    {% else %}
-        <img src = "{{url_for('static', filename='media/song_covers/placeholder.jpg') }}" alt = "Song Image" >
-    {% endif %}
-      <div class="song-title">
-          <div>{{ song.title }}</div>
-      </div>
-    <div class="song-artist">
-          <div>{{ song.artist }}</div>
+{% if not songs %}
+    <h3 style="text-align: center; font-family: sans-serif;">No Songs in Playlist</h3>
+{% else %}
+    <div class="songs-wrapper">
+        {% for song in songs %}
+            <div class="song-container" onclick="location.href='{{ url_for('songs.play', song_id = song.id) }}'">
+            {% if song.image %}
+                <img src = "{{url_for('static', filename=song.image) }}" alt = "Song Image" >
+            {% else %}
+                <img src = "{{url_for('static', filename='media/song_covers/placeholder.jpg') }}" alt = "Song Image" >
+            {% endif %}
+              <div class="song-title">
+                  <div>{{ song.title }}</div>
+              </div>
+            <div class="song-artist">
+                  <div>{{ song.artist }}</div>
+            </div>
+            {% if song.meaning %}
+                <div class="song-description"> {{ song.meaning }}</div>
+            {% else %}
+                <div class="song-description"> No meaning is available</div>
+            {% endif %}
+            <div class="song-genre">
+                <div>{{ song.genre }}</div>
+            </div>
+        </div>
+        {% endfor %}
     </div>
-    {% if song.meaning %}
-        <div class="song-description"> {{ song.meaning }}</div>
-    {% else %}
-        <div class="song-description"> No meaning is available</div>
-    {% endif %}
-    <div class="song-genre">
-        <div>{{ song.genre }}</div>
-    </div>
-</div>
-{% endfor %}
+{% endif %}
+
 {% endblock %}

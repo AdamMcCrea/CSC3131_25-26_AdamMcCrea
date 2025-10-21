@@ -40,3 +40,4 @@ def playlist_details(playlist_id):
     return render_template("playlists/playlist_details.html", name=playlist.name,
                            songs=playlist.stored_songs)
 
+
