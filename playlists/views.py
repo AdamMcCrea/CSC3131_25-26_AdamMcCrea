@@ -93,17 +93,19 @@ def start_playlist(playlist_id):
     else:
         flash("No Songs In Playlist", category="danger")
 
+    flash("Playlist Loaded", category="info")
+
     return redirect(url_for("playlists.playlist_details", playlist_id=f"{playlist.id}"))
 
 @playlists_bp.route("/next_song", methods=["GET", "POST"])
 @login_required
 def next_song():
-    playlist = Playlist.query.filter(Playlist.id == session["current_playlist"].id).first()
+    playlist = Playlist.query.filter(Playlist.id == session["current_playlist"]["id"]).first()
 
-    if int(session["current_playlist"].count) + 1 > len(playlist.stored_songs):
+    if int(session["current_playlist"]["count"]) + 1 < len(playlist.stored_songs):
 
-        session["playlist"].count = int(session["playlist"].count) + 1
-        count = int(session["playlist"].count)
+        session["current_playlist"]["count"] = int(session["current_playlist"]["count"]) + 1
+        count = int(session["current_playlist"]["count"])
 
         session["current_song"] = {
             "id": playlist.stored_songs[count].id,
@@ -113,6 +115,8 @@ def next_song():
         }
 
     return redirect(request.referrer)
+
+
 
 
 
