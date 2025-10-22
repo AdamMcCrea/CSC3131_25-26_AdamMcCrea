@@ -1,6 +1,39 @@
 {% extends "base.html" %} {% block content %}
-<h1>Home Page</h1>
+<style>
+  .welcome-container {
+    text-align: center;
+    margin-top: 8rem;
+    font-family: 'Orbitron', sans-serif;
+    color: #333;
+  }
+
+  .welcome-container h1 {
+    font-size: 2.5rem;
+    color: #5a3ea6;
+    margin-bottom: 1rem;
+    font-weight: bold;
+  }
+
+  .welcome-container h3 {
+    font-size: 1.5rem;
+    color: #ff6600;
+    margin-top: 0.5rem;
+  }
+</style>
+<div class="welcome-container">
+<h1>Welcome to the That Record music player</h1>
 {% if current_user.is_authenticated %}
-<p>You are logged in {{ current_user.username }}</p>
+    <h3>Hello, {{ current_user.username }} </h3>
+
+    <h3>please browse songs on the songs page, songs can be played by clicking them, and saved to playlists by clicking the + button</h3>
+
+
+    <h3>View and create playlists on the playlists page, view songs on playlists by clicking them, load songs by pressing the load button</h3>
+
+
+    <h3>Songs can be controlled via the player at the bottom of the page</h3>
+{% else %}
+    <h3>Hello, plase login, or make an account using the login and registration pages</h3>
 {% endif %}
 {% endblock %}
+</div>
