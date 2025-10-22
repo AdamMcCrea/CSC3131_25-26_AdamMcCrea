@@ -275,6 +275,10 @@
           window.location.href = "{{url_for('playlists.last_song')}}";
         });
 
+        player.addEventListener("ended", () => {
+          window.location.href = "{{url_for('playlists.next_song')}}";
+        });
+
       {% endif %}
 
     {% endif %}
