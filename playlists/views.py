@@ -116,7 +116,24 @@ def next_song():
 
     return redirect(request.referrer)
 
+@playlists_bp.route("/last_song", methods=["GET", "POST"])
+@login_required
+def last_song():
+    playlist = Playlist.query.filter(Playlist.id == session["current_playlist"]["id"]).first()
 
+    if int(session["current_playlist"]["count"]) - 1 >= 0:
+
+        session["current_playlist"]["count"] = int(session["current_playlist"]["count"]) - 1
+        count = int(session["current_playlist"]["count"])
+
+        session["current_song"] = {
+            "id": playlist.stored_songs[count].id,
+            "title": playlist.stored_songs[count].title,
+            "artist": playlist.stored_songs[count].artist,
+            "path": url_for("static", filename=playlist.stored_songs[count].song)
+        }
+
+    return redirect(request.referrer)
 
 
 

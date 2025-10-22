@@ -271,6 +271,10 @@
           window.location.href = "{{url_for('playlists.next_song')}}";
         });
 
+        document.getElementById("prevBtn").addEventListener("click", () => {
+          window.location.href = "{{url_for('playlists.last_song')}}";
+        });
+
       {% endif %}
 
     {% endif %}
