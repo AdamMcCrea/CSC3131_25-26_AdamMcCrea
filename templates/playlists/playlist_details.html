@@ -113,6 +113,8 @@
     <a href = "{{url_for('playlists.delete_playlist', playlist_id = id)}}" class="deleteBtn">Delete Playlist</a>
 </div>
 
+<a href="{{url_for('playlists.start_playlist', playlist_id=id)}}" class="loadBtn">Load</a>
+
 {% if not songs %}
     <h3 style="text-align: center; font-family: sans-serif;">No Songs in Playlist</h3>
 {% else %}

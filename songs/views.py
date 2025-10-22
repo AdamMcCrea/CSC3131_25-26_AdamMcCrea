@@ -19,7 +19,8 @@ def songs():
 
     if form.validate_on_submit():
         songs = Song.query.filter(or_(Song.title.ilike(f"{form.search.data}"),
-                                      Song.artist.ilike(f"{form.search.data}"))).all()
+                                      Song.artist.ilike(f"{form.search.data}"),
+                                      Song.genre.ilike(f"{form.search.data}"))).all()
         search=True
 
         return render_template("songs/songs.html", songs=songs, form=form, search=search)
@@ -66,7 +67,6 @@ def play(song_id):
         "artist": song.artist,
         "path": url_for("static", filename = song.song)
     }
-    print(session["current_song"].values())
     return redirect(request.referrer)
 
 

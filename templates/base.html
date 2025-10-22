@@ -265,6 +265,12 @@
         player.currentTime = (progressBar.value / 100) * player.duration;
       });
 
+      {% if session.current_playlist %}
+        document.getElementById("nextBtn").addEventListener("click, () => {
+          window.location.href = "{{url_for('playlists.next_song')}}";
+        });
+      {% endif %}
+
     {% endif %}
 
     playBtn.addEventListener("click", () => {

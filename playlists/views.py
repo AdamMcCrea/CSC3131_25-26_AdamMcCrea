@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, flash, url_for
+from flask import Blueprint, render_template, flash, url_for, session, request
 from flask_login import login_required, current_user
 from unicodedata import category
 from werkzeug.utils import redirect
@@ -62,10 +62,60 @@ def remove_song(song_id, playlist_id):
 
     return redirect(url_for("playlists.playlist_details", playlist_id=f"{playlist.id}"))
 
-@playlists_bp.route("/play_playlist/<playlist_id>", methods=["GET", "POST"])
+@playlists_bp.route("/start_playlist/<playlist_id>", methods=["GET", "POST"])
 @login_required
-def play_playlist(playlist_id):
+def start_playlist(playlist_id):
     playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
+
+    songs_serialized = []
+    for song in playlist.stored_songs:
+        songs_serialized.append({
+            "id": song.id,
+            "title": song.title,
+            "artist": song.artist,
+            "path": url_for("static", filename=song.song)
+        })
+
+    session["current_playlist"] =  {
+        "id": playlist.id,
+        "name": playlist.name,
+        "songs": songs_serialized,
+        "count": 0
+    }
+
+    if len(playlist.stored_songs) > 0:
+        session["current_song"] = {
+            "id": playlist.stored_songs[0].id,
+            "title": playlist.stored_songs[0].title,
+            "artist": playlist.stored_songs[0].artist,
+            "path": url_for("static", filename=playlist.stored_songs[0].song)
+        }
+    else:
+        flash("No Songs In Playlist", category="danger")
+
+    return redirect(url_for("playlists.playlist_details", playlist_id=f"{playlist.id}"))
+
+@playlists_bp.route("/next_song", methods=["GET", "POST"])
+@login_required
+def next_song():
+    playlist = Playlist.query.filter(Playlist.id == session["current_playlist"].id).first()
+
+    if int(session["current_playlist"].count) + 1 > len(playlist.stored_songs):
+
+        session["playlist"].count = int(session["playlist"].count) + 1
+        count = int(session["playlist"].count)
+
+        session["current_song"] = {
+            "id": playlist.stored_songs[count].id,
+            "title": playlist.stored_songs[count].title,
+            "artist": playlist.stored_songs[count].artist,
+            "path": url_for("static", filename=playlist.stored_songs[count].song)
+        }
+
+    return redirect(request.referrer)
+
+
+
 
 
 
