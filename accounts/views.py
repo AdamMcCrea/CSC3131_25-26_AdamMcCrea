@@ -1,6 +1,5 @@
 from flask import Blueprint, flash, render_template, session, url_for
 from flask_login import current_user, login_user, logout_user
-from socks import method
 from sqlalchemy import or_
 from werkzeug.utils import redirect
 

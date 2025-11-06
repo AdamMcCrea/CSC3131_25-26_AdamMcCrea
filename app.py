@@ -15,4 +15,4 @@ if __name__ == "__main__":
     with app.app_context():
         result = db.session.execute(text("SELECT NOW();")).fetchone()
         print("Database connected:", result[0])
-    app.run()
+    app.run(host='0.0.0.0', port=5000, debug=False)

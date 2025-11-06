@@ -1,9 +1,7 @@
 from flask import Blueprint, render_template, flash, url_for, session, request
 from flask_login import login_required, current_user
-from unicodedata import category
 from werkzeug.utils import redirect
 
-from accounts.views import login
 from config import Playlist, db, Song
 from playlists.forms import AddForm
 
