@@ -13,6 +13,7 @@ if __name__ == "__main__":
     # printing server url if flask fails to
     print(">>>Flask running on http://127.0.0.1:5000/")
     with app.app_context():
+        # checking if DB connected
         result = db.session.execute(text("SELECT NOW();")).fetchone()
         print("Database connected:", result[0])
     app.run(host='0.0.0.0', port=5000, debug=False)

@@ -26,3 +26,6 @@ email-validator
 pymysql
 mysql-connector-python
 cryptography
+
+# Security Packages
+logging
