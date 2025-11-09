@@ -16,9 +16,8 @@ app_formatter = JsonFormatter(app_log_fields,datefmt='%Y-%m-%dT%H:%M:%S')
 err_log_fields = "%(asctime)s %(module)s %(funcName)s %(lineno)s %(process)s %(message)s"
 err_formatter = JsonFormatter(err_log_fields,datefmt='%Y-%m-%dT%H:%M:%S')
 
-crit_log_fields = [
-    '%asctime', '%module', '%funcName', 'lineno', 'process', 'message'
-]
+crit_log_fields = "%(asctime)s %(module)s %(funcName)s %(lineno)s %(process)s %(message)s"
+
 crit_formatter = JsonFormatter(crit_log_fields,datefmt='%Y-%m-%dT%H:%M:%S')
 
 # setting up 3 loggers, to handle: general app diagnostics up to warning, errors in server side code, and critical events that require immediate action
@@ -43,28 +42,84 @@ crit_file_handler.setFormatter(crit_formatter)
 crit_file_handler.setLevel(logging.CRITICAL)
 critical_logger.addHandler(crit_file_handler)
 
-def app_info_log(message, email="Couldn't get email"):
+def app_info_log(message, email="Couldn't get email", song=None, playlist=None):
     """Used to log important, non-problematic info"""
     if current_user.is_authenticated:
-        app_logger.info(message, extra={"user": current_user.email, "song": session.get("current_song", {}).get("title", "None Selected"),
-                                        "playlist": session.get("current_playlist", {}).get("name", "None Selected")})
+        if playlist and song:
+            app_logger.info(message, extra={"user": current_user.email,
+                                            "song": song,
+                                            "playlist": playlist})
+        elif playlist and not song:
+            app_logger.info(message, extra={"user": current_user.email,
+                                            "song": session.get("current_song", {}).get("title", "None Selected"),
+                                            "playlist": playlist})
+        elif song and not playlist:
+            app_logger.info(message, extra={"user": current_user.email,
+                                            "song": song,
+                                            "playlist": session.get("current_playlist", {}).get("name",
+                                                                                                "None Selected")})
+        else:
+            app_logger.info(message, extra={"user": current_user.email,
+                                            "song": session.get("current_song", {}).get("title", "None Selected"),
+                                            "playlist": session.get("current_playlist", {}).get("name",
+                                                                                                "None Selected")})
     else:
-        app_logger.info(message, extra={"user": email, "song": session.get("current_song", {}).get("title", "None Selected"),
-                                        "playlist": session.get("current_playlist", {}).get("name", "None Selected")})
+        if playlist and song:
+            app_logger.info(message, extra={"user": email,
+                                            "song": song,
+                                            "playlist": playlist})
+        elif playlist and not song:
+            app_logger.info(message, extra={"user": email,
+                                            "song": session.get("current_song", {}).get("title", "None Selected"),
+                                            "playlist": playlist})
+        elif song and not playlist:
+            app_logger.info(message, extra={"user": email,
+                                            "song": song,
+                                            "playlist": session.get("current_playlist", {}).get("name",
+                                                                                                "None Selected")})
+        else:
+            app_logger.info(message, extra={"user": email,
+                                            "song": session.get("current_song", {}).get("title", "None Selected"),
+                                            "playlist": session.get("current_playlist", {}).get("name",
+                                                                                                "None Selected")})
 
-def app_warning_log(message, email="Couldn't get email"):
+def app_warning_log(message, email="Couldn't get email", song=None, playlist=None):
     """Used to log warnings that could lead to a security threat or problem"""
     if current_user.is_authenticated:
-        app_logger.warning(message, extra={"user": current_user.email, "song": session.get("current_song", {}).get("title", "None Selected"),
-                                        "playlist": session.get("current_playlist", {}).get("name", "None Selected")})
+        if playlist and song:
+            app_logger.warning(message, extra={"user": current_user.email,
+                                            "song": song,
+                                            "playlist": playlist})
+        elif playlist and not song:
+            app_logger.warning(message, extra={"user": current_user.email,
+                                            "song": session.get("current_song", {}).get("title", "None Selected"),
+                                            "playlist": playlist})
+        elif song and not playlist:
+            app_logger.warning(message, extra={"user": current_user.email,
+                                            "song": song,
+                                            "playlist": session.get("current_playlist", {}).get("name",
+                                                                                                "None Selected")})
+        else:
+            app_logger.warning(message, extra={"user": current_user.email,
+                                            "song": session.get("current_song", {}).get("title", "None Selected"),
+                                            "playlist": session.get("current_playlist", {}).get("name",
+                                                                                                "None Selected")})
     else:
-        app_logger.warning(message, extra={"user": email, "song": session.get("current_song", {}).get("title", "None Selected"),
-                                        "playlist": session.get("current_playlist", {}).get("name", "None Selected")})
-
-def err_log(message):
-    """Used to log code errors"""
-    error_logger.error(message)
-
-def crit_log(message):
-    """Used to log critical problems which will lead to system shutdown"""
-    critical_logger.critical(message)
+        if playlist and song:
+            app_logger.warning(message, extra={"user": email,
+                                            "song": song,
+                                            "playlist": playlist})
+        elif playlist and not song:
+            app_logger.warning(message, extra={"user": email,
+                                            "song": session.get("current_song", {}).get("title", "None Selected"),
+                                            "playlist": playlist})
+        elif song and not playlist:
+            app_logger.warning(message, extra={"user": email,
+                                            "song": song,
+                                            "playlist": session.get("current_playlist", {}).get("name",
+                                                                                                "None Selected")})
+        else:
+            app_logger.warning(message, extra={"user": email,
+                                            "song": session.get("current_song", {}).get("title", "None Selected"),
+                                            "playlist": session.get("current_playlist", {}).get("name",
+                                                                                                "None Selected")})

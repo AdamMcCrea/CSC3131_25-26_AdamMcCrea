@@ -6,6 +6,8 @@ from flask_login import LoginManager, UserMixin
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 
+from security.logger import app_info_log, error_logger
+
 app = Flask(__name__, template_folder="./templates")
 
 
@@ -164,10 +166,12 @@ def seed():
                             no_kings_royal_slaps, shine])
 
         db.session.commit()
+        app_info_log("Database Seeded")
         click.echo(">>> Songs successfully added to DB")
 
     except Exception as e:
         click.echo(f">>> Unable to add songs to DB: {e}\n\nSongs may have been added already, or an error occurred")
+        error_logger.error("Failed to seed database")
 
 
 

@@ -1,7 +1,8 @@
-from flask import render_template
+from flask import render_template, abort
 from sqlalchemy import text
 
 from config import app, db, User
+from security.logger import critical_logger
 
 
 @app.route("/")
@@ -14,6 +15,11 @@ if __name__ == "__main__":
     print(">>>Flask running on http://127.0.0.1:5000/")
     with app.app_context():
         # checking if DB connected
-        result = db.session.execute(text("SELECT NOW();")).fetchone()
-        print("Database connected:", result[0])
+        try:
+            result = db.session.execute(text("SELECT NOW();")).fetchone()
+            print("Database connected:", result[0])
+        except:
+            critical_logger.critical("Database failed to connect")
+            abort(500)
+
     app.run(host='0.0.0.0', port=5000, debug=False)
