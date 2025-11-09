@@ -1,0 +1,39 @@
+filebeat.inputs:
+  - type: filestream
+    id: app-logs
+    enabled: true
+    paths:
+      - /usr/share/filebeat/logs/app.log
+    fields:
+      log_level: info
+    fields_under_root: true
+
+  - type: filestream
+    enabled: true
+    id: err-logs
+    paths:
+      - /usr/share/filebeat/logs/err.log
+    fields:
+      log_level: error
+    fields_under_root: true
+
+  - type: filestream
+    id: crit-logs
+    enabled: true
+    paths:
+      - /usr/share/filebeat/logs/crit.log
+    fields:
+      log_level: critical
+    fields_under_root: true
+
+output.logstash:
+  hosts: ["logstash:5044"]
+
+
+logging.to_files: true
+logging.files:
+  path: /usr/share/filebeat/filebeat-logs
+  name: filebeat
+  keepfiles: 3
+
+

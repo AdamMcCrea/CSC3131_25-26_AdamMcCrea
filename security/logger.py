@@ -4,6 +4,9 @@ from logging.handlers import RotatingFileHandler
 
 from pythonjsonlogger.json import JsonFormatter
 
+TODO:
+# SET UP ELK STACK TO LOG TO ELK STACK WITH DOCKER
+
 # creating formats so logs can be processed by JSON
 app_log_fields = ['asctime', 'levelname', 'module', 'funcName', 'process', 'message', 'user', 'song', 'playlist']
 app_formatter = JsonFormatter(

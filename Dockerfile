@@ -19,4 +19,6 @@ COPY playlists ./playlists
 COPY templates ./templates
 COPY static ./static
 
+CMD
+
 CMD ["python", "app.py"]
