@@ -48,5 +48,5 @@ services:
       - app
 
   app:
-    image:
+    image: adammccrea/that-record
     scale: 3
