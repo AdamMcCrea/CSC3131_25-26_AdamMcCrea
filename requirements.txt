@@ -28,5 +28,4 @@ mysql-connector-python
 cryptography
 
 # Security Packages
-logging
 python-json-logger

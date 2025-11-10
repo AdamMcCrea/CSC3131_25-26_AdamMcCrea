@@ -4,7 +4,7 @@ FROM python:3.11-slim AS dependency
 WORKDIR /install
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt --target /usr/local/lib/python3.11/site-packages/
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Content Stage - Copies application code, then runs code
 FROM python:3.11-slim AS content
@@ -16,9 +16,8 @@ COPY config.py .
 COPY accounts ./accounts
 COPY songs ./songs
 COPY playlists ./playlists
+COPY security ./security
 COPY templates ./templates
 COPY static ./static
-
-CMD
 
 CMD ["python", "app.py"]
