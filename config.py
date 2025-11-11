@@ -5,11 +5,39 @@ from flask import Flask
 from flask_login import LoginManager, UserMixin
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
+from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
+from opentelemetry.instrumentation.flask import FlaskInstrumentor
+from opentelemetry.instrumentation.requests import RequestsInstrumentor
+from opentelemetry.instrumentation.sqlalchemy import SQLAlchemyInstrumentor
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+from prometheus_client import make_wsgi_app
+from sqlalchemy import create_engine
+from werkzeug.middleware.dispatcher import DispatcherMiddleware
 
 from security.logger import app_info_log, error_logger
 
 app = Flask(__name__, template_folder="./templates")
 
+# setting up tracing
+tracer = TracerProvider()
+otlp_exporter = OTLPSpanExporter(endpoint="tempo:4317", insecure=True)
+span_processor = BatchSpanProcessor(otlp_exporter)
+tracer.add_span_processor(span_processor)
+
+# setting up prometheus metrics
+metrics_app = make_wsgi_app()
+
+# this prevents metrics app overtaking normal flask app, metrics now shown at /metrics
+app.wsgi_app = DispatcherMiddleware(app.wsgi_app, {
+    "/metrics": metrics_app
+})
+
+# setting up instrumentors
+flask_instrumentor = FlaskInstrumentor()
+flask_instrumentor.instrument_app(app)
+external_instrumentor = RequestsInstrumentor()
+external_instrumentor.instrument()
 
 app.config["SECRET_KEY"] = "EXAMPLE, CHANGE LATER"
 app.config["SERVER_NAME"] = "127.0.0.1"
@@ -27,13 +55,18 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "accounts.login"
 
+
 @login_manager.user_loader
 def load_user(user_email: str):
 
     return User.query.get(str(user_email))
 
+# setting up instrumentor on db:
+db_engine = create_engine(app.config["SQLALCHEMY_DATABASE_URI"])
+db_instrumentor = SQLAlchemyInstrumentor()
+db_instrumentor.instrument(engine=db_engine)
 
-db = SQLAlchemy(app)
+db = SQLAlchemy(app, engine_options={"pool_pre_ping": True}) # engine options parameter prevents server has gone away errors
 migrate = Migrate(app, db)
 
 
