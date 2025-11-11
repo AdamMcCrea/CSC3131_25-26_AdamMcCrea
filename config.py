@@ -5,10 +5,13 @@ from flask import Flask
 from flask_login import LoginManager, UserMixin
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
+from opentelemetry import trace, metrics
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
+from opentelemetry.exporter.prometheus import PrometheusMetricReader
 from opentelemetry.instrumentation.flask import FlaskInstrumentor
 from opentelemetry.instrumentation.requests import RequestsInstrumentor
 from opentelemetry.instrumentation.sqlalchemy import SQLAlchemyInstrumentor
+from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from prometheus_client import make_wsgi_app
@@ -21,12 +24,45 @@ app = Flask(__name__, template_folder="./templates")
 
 # setting up tracing
 tracer = TracerProvider()
+trace.set_tracer_provider(tracer)
 otlp_exporter = OTLPSpanExporter(endpoint="tempo:4317", insecure=True)
 span_processor = BatchSpanProcessor(otlp_exporter)
 tracer.add_span_processor(span_processor)
 
 # setting up prometheus metrics
+metric_reader = PrometheusMetricReader()
+meter_provider = MeterProvider(metric_readers=[metric_reader])
+metrics.set_meter_provider(meter_provider)
+
 metrics_app = make_wsgi_app()
+
+# defining custom metrics (n.o. requests made, latency per request)
+meter = metrics.get_meter("app_meter")
+request_counter = meter.create_counter(
+    "http_requests_total",
+    description="Number of HTTP requests"
+)
+request_latency = meter.create_histogram(
+    "http_request_duration_seconds",
+    description="Duration of HTTP requests"
+)
+
+# Middleware to record custom metrics (http requests per
+class MetricsMiddleware:
+    def __init__(self, app):
+        self.app = app
+
+    def __call__(self, environ, start_response):
+        import time
+        start = time.time()
+        def custom_start_response(status, headers, exc_info=None):
+            duration = time.time() - start
+            request_latency.record(duration, {"path": environ.get("PATH_INFO")})
+            request_counter.add(1, {"path": environ.get("PATH_INFO")})
+            return start_response(status, headers, exc_info)
+        return self.app(environ, custom_start_response)
+
+app.wsgi_app = MetricsMiddleware(app.wsgi_app)
 
 # this prevents metrics app overtaking normal flask app, metrics now shown at /metrics
 app.wsgi_app = DispatcherMiddleware(app.wsgi_app, {
