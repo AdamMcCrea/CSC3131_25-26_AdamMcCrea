@@ -5,10 +5,11 @@ distributor:
     otlp:
       protocols:
         grpc:
+          endpoint: 0.0.0.0:4317
         http:
-ingester:
-  wal:
-    enabled: true
+          endpoint: 0.0.0.0:4318
 storage:
   trace:
     backend: local
+    local:
+      path: /trace/tempo
