@@ -36,40 +36,10 @@ metrics.set_meter_provider(meter_provider)
 
 metrics_app = make_wsgi_app()
 
-# defining custom metrics (n.o. requests made, latency per request)
-meter = metrics.get_meter("app_meter")
-request_counter = meter.create_counter(
-    "http_requests_total",
-    description="Number of HTTP requests"
-)
-request_latency = meter.create_histogram(
-    "http_request_duration_seconds",
-    description="Duration of HTTP requests"
-)
-
-# Middleware to record custom metrics (http requests per
-class MetricsMiddleware:
-    def __init__(self, app):
-        self.app = app
-
-    def __call__(self, environ, start_response):
-        import time
-        start = time.time()
-        def custom_start_response(status, headers, exc_info=None):
-            duration = time.time() - start
-            request_latency.record(duration, {"path": environ.get("PATH_INFO")})
-            request_counter.add(1, {"path": environ.get("PATH_INFO")})
-            return start_response(status, headers, exc_info)
-        return self.app(environ, custom_start_response)
-
-app.wsgi_app = MetricsMiddleware(app.wsgi_app)
-
 # this prevents metrics app overtaking normal flask app, metrics now shown at /metrics
-app.wsgi_app = DispatcherMiddleware(app.wsgi_app, {
-    "/metrics": metrics_app
-})
+app.wsgi_app = DispatcherMiddleware(app.wsgi_app, {"/metrics": metrics_app})
 
-# setting up instrumentors
+# instrumenting app
 flask_instrumentor = FlaskInstrumentor()
 flask_instrumentor.instrument_app(app)
 external_instrumentor = RequestsInstrumentor()
