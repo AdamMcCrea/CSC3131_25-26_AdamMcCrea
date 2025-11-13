@@ -22,6 +22,11 @@ from security.logger import app_info_log, error_logger
 
 app = Flask(__name__, template_folder="./templates")
 
+# TODO
+# Build dashboard for metrics and traces once CD set up
+# Add alerts once CD set up
+# Use azure BLOB shared storage for images and audio files for stateless system
+
 # setting up tracing
 tracer = TracerProvider()
 trace.set_tracer_provider(tracer)
