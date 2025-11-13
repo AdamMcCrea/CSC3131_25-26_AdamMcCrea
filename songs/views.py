@@ -80,13 +80,14 @@ def play(song_id):
             "id": song.id,
             "title": song.title,
             "artist": song.artist,
-            "path": url_for("static", filename = song.song)
+            "path": song.song
         }
+
         app_info_log("User played song", song=song.title)
         return redirect(request.referrer)
     except Exception:
         error_logger.error("An error occurred while loading a song to player", extra={"ip": request.remote_addr})
-    abort(500)
+        abort(500)
 
 
 

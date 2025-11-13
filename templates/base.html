@@ -265,7 +265,7 @@
     {% if session.current_song %}
       document.getElementById("song-title").textContent = "{{ session.current_song.title }}";
       document.getElementById("song-artist").textContent = "{{ session.current_song.artist }}";
-      player.src = "{{ session.current_song.path }}";
+      player.src = "{{ session.current_song.path | safe }}";
 
       progressBar.addEventListener("input", () => {
         player.currentTime = (progressBar.value / 100) * player.duration;

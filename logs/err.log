@@ -1,0 +1,7 @@
+{"asctime": "2025-11-13T10:32:02", "module": "config", "funcName": "seed", "lineno": 226, "process": 24380, "message": "Failed to seed database", "ip": null}
+{"asctime": "2025-11-13T10:36:45", "module": "config", "funcName": "seed", "lineno": 226, "process": 18372, "message": "Failed to seed database", "ip": null}
+{"asctime": "2025-11-13T10:40:33", "module": "config", "funcName": "seed", "lineno": 226, "process": 13280, "message": "Failed to seed database", "ip": null}
+{"asctime": "2025-11-13T10:43:52", "module": "config", "funcName": "seed", "lineno": 226, "process": 23208, "message": "Failed to seed database", "ip": null}
+{"asctime": "2025-11-13T10:46:06", "module": "config", "funcName": "seed", "lineno": 226, "process": 14708, "message": "Failed to seed database", "ip": null}
+{"asctime": "2025-11-13T11:08:20", "module": "config", "funcName": "seed", "lineno": 226, "process": 8760, "message": "Failed to seed database", "ip": null}
+{"asctime": "2025-11-13T11:12:22", "module": "config", "funcName": "seed", "lineno": 228, "process": 21904, "message": "Failed to seed database", "ip": null}

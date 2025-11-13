@@ -17,6 +17,7 @@ from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from prometheus_client import make_wsgi_app
 from sqlalchemy import create_engine
 from werkzeug.middleware.dispatcher import DispatcherMiddleware
+from azure.storage.blob import BlobServiceClient
 
 from security.logger import app_info_log, error_logger
 
@@ -67,6 +68,11 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "accounts.login"
 
+# connecting to azure blob storage:
+storage = BlobServiceClient(
+    account_url=f"https://that-record.blob.core.windows.net/",
+    credential= "sp=r&st=2025-11-13T09:58:43Z&se=2025-11-13T18:13:43Z&spr=https&sv=2024-11-04&sr=c&sig=yJzrhZf0U%2BEC5CbjUJ%2Ff7LwXJoW7tuyj6YTJBWKUbt4%3D"
+)
 
 @login_manager.user_loader
 def load_user(user_email: str):
@@ -106,8 +112,8 @@ class Song(db.Model):
     title = db.Column(db.String(100), nullable=False, unique=True)
     artist = db.Column(db.String(100), nullable=False)
     meaning = db.Column(db.String(1000), nullable=True)
-    image = db.Column(db.String(100), nullable=True) # path to image
-    song = db.Column(db.String(100), nullable=False, unique=True) # path to song
+    image = db.Column(db.String(1000), nullable=True) # path to image will be very large because of shared storage urls
+    song = db.Column(db.String(1000), nullable=False) # path to song will be very large because of shared storage urls
     genre = db.Column(db.String(100), nullable=True)
 
     playlists = db.relationship("Playlist", secondary = "playlist_songs", back_populates = "stored_songs")
@@ -174,49 +180,58 @@ app.register_blueprint(playlists_bp)
 def seed():
 
     click.echo(">>> Seed Started")
-    db.drop_all()
-    db.create_all()
 
-    click.echo(">>> DB rebuilt")
+    with app.app_context():
+        db.drop_all()
+        db.create_all()
 
-    #add songs to db
-    try:
-        WHATEVER_I_PLEASE = Song("WHATEVER I PLEASE", "Chris Wolverine Matthew",
-                                 "A Braggadocios rap about taking everything life has to offer in order to "
-                                 "live well, often by force", "media/song_covers/Whatever I please cover.jpeg",
-                                 "media/songs/Chris Wolverine Matthew - WHATEVER I PLEASE.mp3", "Hip Hop")
+        click.echo(">>> DB rebuilt")
 
-        next_stop_planet_earth = Song("Next Stop Planet Earth", "Dirk Dehler",
-                                      "A sci-fi instrumental that inhibits feelings of space travel",
-                                      "media/song_covers/Next Stop Planet Earth Cover.jpeg",
-                                      "media/songs/Dirk Dehler - Next Stop Planet Earth.mp3", "Electronic")
+        #add songs to db
+        try:
+            WHATEVER_I_PLEASE = Song("WHATEVER I PLEASE", "Chris Wolverine Matthew",
+                                     "A Braggadocios rap about taking everything life has to offer in order to "
+                                     "live well, often by force",
+                                    "https://thatrecord.blob.core.windows.net/static/covers/Whatever%20I%20please%20cover.jpeg?sp=r&st=2025-11-13T11:11:47Z&se=2025-11-13T19:26:47Z&sv=2024-11-04&sr=b&sig=oGi%2FIhAJ8YfllFLlHYfDFAKRwOS3s3b2uaziZFXNnyw%3D",
+                                     "https://thatrecord.blob.core.windows.net/static/songs/Chris%20Wolverine%20Matthew%20-%20WHATEVER%20I%20PLEASE.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=vFKja%2FQl8HDtdb7ew7oC6%2FTB%2F2AHixF4CEIWlMZ1P%2FM%3D"
+                                     , "Hip Hop")
 
-        bring_dat = Song("Bring Dat", "Ketsa", "", "", "media/songs/Ketsa - Bring Dat.mp3",
-                         "Hip Hop")
+            next_stop_planet_earth = Song("Next Stop Planet Earth", "Dirk Dehler",
+                                          "A sci-fi instrumental that inhibits feelings of space travel",
+                                          "https://thatrecord.blob.core.windows.net/static/covers/Next%20Stop%20Planet%20Earth%20Cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=l%2FrcqOYn0PaZblcfZo7YYt3YP9Uyxc4TeYBMRN82IoE%3D",
+                                          "https://thatrecord.blob.core.windows.net/static/songs/Dirk%20Dehler%20-%20Next%20Stop%20Planet%20Earth.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=Zh8nxZx9h02n7Wbxwzi1UuUSnaAlkAjPIEAPBA%2FiZ%2F4%3D"
+                                          , "Electronic")
 
-        raboday_savon = Song("Raboday Savon lave", "Kreyol Mizik", "",
-                             "media/song_covers/Raboday Savon lane cover.jpg",
-                             "media/songs/Kreyol Mizik - Raboday Savon lave.mp3", "Electronic")
+            bring_dat = Song("Bring Dat", "Ketsa", "", "",
+                             "https://thatrecord.blob.core.windows.net/static/songs/Ketsa%20-%20Bring%20Dat.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=wlojrkWtwD4nz8cPubQFRQHHWU6JWB8iqoj8ngMZdVw%3D",
+                             "Hip Hop")
 
-        no_kings_royal_slaps = Song("No Kings Royal Slaps", "LOPKERJO",
-                                    "A satirical rock song mocking Trump's alleged 'authoritarian' policies, "
-                                    "with references to the no kings protests",
-                                    "media/song_covers/No Kings Royal Slaps Cover.jpeg",
-                                    "media/songs/LOPKERJO - No Kings Royal Slaps.mp3", "Rock")
+            raboday_savon = Song("Raboday Savon lave", "Kreyol Mizik", "",
+                                 "https://thatrecord.blob.core.windows.net/static/covers/Raboday%20Savon%20lane%20cover.jpg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=u8vOKTBq2bi9EVGKZmnDUS4YNi%2FSNqQArtX6j76og%2FQ%3D",
+                                 "https://thatrecord.blob.core.windows.net/static/songs/Kreyol%20Mizik%20-%20Raboday%20Savon%20lave.mp3?sp=r&st=2025-11-13T11:22:28Z&se=2025-11-13T19:37:28Z&sv=2024-11-04&sr=b&sig=F7LH%2FXAS2B7j1mExZjb%2FRpLUNz4g0KNL%2Bd1xfSzlFHc%3D"
+                                 , "Electronic")
 
-        shine = Song("Shine", "Tiga Maine", "", "media/song_covers/Shine Cover.jpeg",
-                     "media/songs/Tiga Maine - Shine (ft. Mseventy DeeTee).mp3", "Hip Hop")
+            no_kings_royal_slaps = Song("No Kings Royal Slaps", "LOPKERJO",
+                                        "A satirical rock song mocking Donald Trump's alleged 'authoritarian' policies, "
+                                        "with references to the no kings protests in NYC",
+                                        "https://thatrecord.blob.core.windows.net/static/covers/No%20Kings%20Royal%20Slaps%20Cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=FkRR%2F0v89I5J5eb5hgbDo%2BrbyQ7SanK2wf9Ds8uTf64%3D",
+                                        "https://thatrecord.blob.core.windows.net/static/songs/LOPKERJO%20-%20No%20Kings%20Royal%20Slaps.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=qjhYaK74MHP1u5YaXN7lz6inYf5vcIpsWltmYXGCXdY%3D", "Rock")
 
-        db.session.add_all([WHATEVER_I_PLEASE, next_stop_planet_earth, bring_dat, raboday_savon,
-                            no_kings_royal_slaps, shine])
+            shine = Song("Shine", "Tiga Maine", "",
+                        "https://thatrecord.blob.core.windows.net/static/covers/Shine%20Cover.jpeg?sp=r&st=2025-11-13T11:25:29Z&se=2025-11-13T19:40:29Z&sv=2024-11-04&sr=b&sig=PA6bE0exkfQkRpvriJxyHK9zvZD2yaYVZELyY3lA4Bo%3D",
+                         "https://thatrecord.blob.core.windows.net/static/songs/Tiga%20Maine%20-%20Shine%20(ft.%20Mseventy%20DeeTee).mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=hVbaVwnEedtjBnqBhRbYdyELg2mzDH63gKDbQbtUCfY%3D"
+                         , "Hip Hop")
 
-        db.session.commit()
-        app_info_log("Database Seeded")
-        click.echo(">>> Songs successfully added to DB")
+            db.session.add_all([WHATEVER_I_PLEASE, next_stop_planet_earth, bring_dat, raboday_savon,
+                                no_kings_royal_slaps, shine])
 
-    except Exception as e:
-        click.echo(f">>> Unable to add songs to DB: {e}\n\nSongs may have been added already, or an error occurred")
-        error_logger.error("Failed to seed database")
+            db.session.commit()
+            # app_info_log("Database Seeded")
+            click.echo(">>> Songs successfully added to DB")
+
+        except Exception as e:
+            click.echo(f">>> Unable to add songs to DB: {e}\n\nSongs may have been added already, or an error occurred")
+            error_logger.error("Failed to seed database")
 
 
 

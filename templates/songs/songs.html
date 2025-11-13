@@ -201,9 +201,9 @@
     {% for song in songs %}
     <div class="song-container" onclick="location.href='{{ url_for('songs.play', song_id = song.id) }}'">
         {% if song.image %}
-            <img src = "{{url_for('static', filename=song.image) }}" alt = "Song Image" >
+            <img src = "{{ song.image }}" alt = "Song Image" >
         {% else %}
-            <img src = "{{url_for('static', filename='media/song_covers/placeholder.jpg') }}" alt = "Song Image" >
+            <img src = "https://thatrecord.blob.core.windows.net/static/covers/placeholder.jpg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=pjaLtHwsxEM4OJDLBbuxrcHRpRGS3GRJUAHAkhBoOlk%3D" alt = "Song Image" >
         {% endif %}
           <div class="song-title">
               <div>{{ song.title }}</div>
