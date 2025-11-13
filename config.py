@@ -26,8 +26,8 @@ app = Flask(__name__, template_folder="./templates")
 # TODO
 # Build dashboard for metrics and traces once CD set up
 # Add alerts once CD set up
-# Use azure BLOB shared storage for images and audio files for stateless system
 # move tempo to blob storage
+# deal with tempo transcient error
 
 # setting up tracing
 tracer = TracerProvider()

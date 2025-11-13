@@ -96,7 +96,7 @@ def start_playlist(playlist_id):
                 "id": song.id,
                 "title": song.title,
                 "artist": song.artist,
-                "path": url_for("static", filename=song.song)
+                "path": song.song
             })
 
         session["current_playlist"] =  {
@@ -111,7 +111,7 @@ def start_playlist(playlist_id):
                 "id": playlist.stored_songs[0].id,
                 "title": playlist.stored_songs[0].title,
                 "artist": playlist.stored_songs[0].artist,
-                "path": url_for("static", filename=playlist.stored_songs[0].song)
+                "path": playlist.stored_songs[0].song
             }
         else:
             app_warning_log("User attempted to play empty playlist", playlist=playlist.name)
@@ -141,7 +141,7 @@ def next_song():
                 "id": playlist.stored_songs[count].id,
                 "title": playlist.stored_songs[count].title,
                 "artist": playlist.stored_songs[count].artist,
-                "path": url_for("static", filename=playlist.stored_songs[count].song)
+                "path": playlist.stored_songs[count].song
                 }
             app_info_log("User skipped song", song=prev_title, playlist=playlist.name)
         return redirect(request.referrer)
@@ -166,7 +166,7 @@ def last_song():
                 "id": playlist.stored_songs[count].id,
                 "title": playlist.stored_songs[count].title,
                 "artist": playlist.stored_songs[count].artist,
-                "path": url_for("static", filename=playlist.stored_songs[count].song)
+                "path": playlist.stored_songs[count].song
             }
             app_info_log("User backward skipped song", song=prev_title, playlist=playlist.name)
 
