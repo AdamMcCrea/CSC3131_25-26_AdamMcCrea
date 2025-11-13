@@ -1,4 +1,4 @@
-from flask import abort
+from flask import abort, request
 
 from flask import Blueprint, flash, render_template, session, url_for
 from flask_login import current_user, login_user, logout_user
@@ -41,7 +41,7 @@ def registration():
         return render_template("accounts/registration.html", form=form)
 
     except Exception:
-        error_logger.error("An error occurred when registering a user")
+        error_logger.error("An error occurred when registering a user", extra={"ip": request.remote_addr})
         abort(500)
 
 
@@ -78,7 +78,7 @@ def login():
         return render_template("accounts/login.html", form=form)
 
     except Exception:
-        error_logger.error("An error occurred when logging in")
+        error_logger.error("An error occurred when logging in", extra={"ip": request.remote_addr})
         abort(500)
 
 
@@ -90,7 +90,7 @@ def logout():
         logout_user()
         session.pop("current_song", None)
     except Exception:
-        error_logger.error("An error occurred when logging out")
+        error_logger.error("An error occurred when logging out", extra={"ip": request.remote_addr})
         abort(500)
 
     return render_template("home.html")

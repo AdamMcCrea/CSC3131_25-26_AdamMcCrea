@@ -1,8 +1,7 @@
 import logging
-from logging import critical
 from logging.handlers import RotatingFileHandler
 
-from flask import session
+from flask import session, request
 from flask_login import current_user
 from pythonjsonlogger import jsonlogger
 
@@ -10,10 +9,10 @@ from pythonjsonlogger import jsonlogger
 JsonFormatter = jsonlogger.JsonFormatter
 
 # creating formats so logs can be processed by JSON
-app_log_fields = "%(asctime)s %(levelname)s %(module)s %(funcName)s %(process)s %(message)s %(user)s %(song)s %(playlist)s"
+app_log_fields = "%(asctime)s %(levelname)s %(module)s %(funcName)s %(process)s %(message)s %(user)s %(song)s %(playlist)s %(ip)s"
 app_formatter = JsonFormatter(app_log_fields,datefmt='%Y-%m-%dT%H:%M:%S')
 
-err_log_fields = "%(asctime)s %(module)s %(funcName)s %(lineno)s %(process)s %(message)s"
+err_log_fields = "%(asctime)s %(module)s %(funcName)s %(lineno)s %(process)s %(message)s %(ip)s"
 err_formatter = JsonFormatter(err_log_fields,datefmt='%Y-%m-%dT%H:%M:%S')
 
 crit_log_fields = "%(asctime)s %(module)s %(funcName)s %(lineno)s %(process)s %(message)s"
@@ -48,40 +47,40 @@ def app_info_log(message, email="Couldn't get email", song=None, playlist=None):
         if playlist and song:
             app_logger.info(message, extra={"user": current_user.email,
                                             "song": song,
-                                            "playlist": playlist})
+                                            "playlist": playlist, "ip": request.remote_addr})
         elif playlist and not song:
             app_logger.info(message, extra={"user": current_user.email,
                                             "song": session.get("current_song", {}).get("title", "None Selected"),
-                                            "playlist": playlist})
+                                            "playlist": playlist, "ip": request.remote_addr})
         elif song and not playlist:
             app_logger.info(message, extra={"user": current_user.email,
                                             "song": song,
                                             "playlist": session.get("current_playlist", {}).get("name",
-                                                                                                "None Selected")})
+                                                                                                "None Selected"), "ip": request.remote_addr})
         else:
             app_logger.info(message, extra={"user": current_user.email,
                                             "song": session.get("current_song", {}).get("title", "None Selected"),
                                             "playlist": session.get("current_playlist", {}).get("name",
-                                                                                                "None Selected")})
+                                                                                                "None Selected"), "ip": request.remote_addr})
     else:
         if playlist and song:
             app_logger.info(message, extra={"user": email,
                                             "song": song,
-                                            "playlist": playlist})
+                                            "playlist": playlist, "ip": request.remote_addr})
         elif playlist and not song:
             app_logger.info(message, extra={"user": email,
                                             "song": session.get("current_song", {}).get("title", "None Selected"),
-                                            "playlist": playlist})
+                                            "playlist": playlist, "ip": request.remote_addr})
         elif song and not playlist:
             app_logger.info(message, extra={"user": email,
                                             "song": song,
                                             "playlist": session.get("current_playlist", {}).get("name",
-                                                                                                "None Selected")})
+                                                                                                "None Selected"), "ip": request.remote_addr})
         else:
             app_logger.info(message, extra={"user": email,
                                             "song": session.get("current_song", {}).get("title", "None Selected"),
                                             "playlist": session.get("current_playlist", {}).get("name",
-                                                                                                "None Selected")})
+                                                                                                "None Selected"), "ip": request.remote_addr})
 
 def app_warning_log(message, email="Couldn't get email", song=None, playlist=None):
     """Used to log warnings that could lead to a security threat or problem"""
@@ -89,37 +88,37 @@ def app_warning_log(message, email="Couldn't get email", song=None, playlist=Non
         if playlist and song:
             app_logger.warning(message, extra={"user": current_user.email,
                                             "song": song,
-                                            "playlist": playlist})
+                                            "playlist": playlist, "ip": request.remote_addr})
         elif playlist and not song:
             app_logger.warning(message, extra={"user": current_user.email,
                                             "song": session.get("current_song", {}).get("title", "None Selected"),
-                                            "playlist": playlist})
+                                            "playlist": playlist, "ip": request.remote_addr})
         elif song and not playlist:
             app_logger.warning(message, extra={"user": current_user.email,
                                             "song": song,
                                             "playlist": session.get("current_playlist", {}).get("name",
-                                                                                                "None Selected")})
+                                                                                                "None Selected"), "ip": request.remote_addr})
         else:
             app_logger.warning(message, extra={"user": current_user.email,
                                             "song": session.get("current_song", {}).get("title", "None Selected"),
                                             "playlist": session.get("current_playlist", {}).get("name",
-                                                                                                "None Selected")})
+                                                                                                "None Selected"), "ip": request.remote_addr})
     else:
         if playlist and song:
             app_logger.warning(message, extra={"user": email,
                                             "song": song,
-                                            "playlist": playlist})
+                                            "playlist": playlist, "ip": request.remote_addr})
         elif playlist and not song:
             app_logger.warning(message, extra={"user": email,
                                             "song": session.get("current_song", {}).get("title", "None Selected"),
-                                            "playlist": playlist})
+                                            "playlist": playlist, "ip": request.remote_addr})
         elif song and not playlist:
             app_logger.warning(message, extra={"user": email,
                                             "song": song,
                                             "playlist": session.get("current_playlist", {}).get("name",
-                                                                                                "None Selected")})
+                                                                                                "None Selected"), "ip": request.remote_addr})
         else:
             app_logger.warning(message, extra={"user": email,
                                             "song": session.get("current_song", {}).get("title", "None Selected"),
                                             "playlist": session.get("current_playlist", {}).get("name",
-                                                                                                "None Selected")})
+                                                                                                "None Selected"), "ip": request.remote_addr})

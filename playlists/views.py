@@ -37,7 +37,7 @@ def playlists():
         return render_template("playlists/playlists.html", playlists=playlists, form=form)
 
     except Exception:
-        error_logger.error("An error occurred while displaying playlists page")
+        error_logger.error("An error occurred while displaying playlists page", extra={"ip": request.remote_addr})
         abort(500)
 
 @playlists_bp.route("/playlist_details/<playlist_id>",  methods=["GET", "POST"])
@@ -49,7 +49,7 @@ def playlist_details(playlist_id):
         return render_template("playlists/playlist_details.html", name=playlist.name, id=playlist.id,
                                songs=playlist.stored_songs)
     except Exception:
-        error_logger.error("An error occurred while getting playlist details")
+        error_logger.error("An error occurred while getting playlist details", extra={"ip": request.remote_addr})
         abort(500)
 
 @playlists_bp.route("/delete_playlist/<playlist_id>", methods=["GET", "POST"])
@@ -63,7 +63,7 @@ def delete_playlist(playlist_id):
 
         return redirect(url_for("playlists.playlists"))
     except Exception:
-        error_logger.error("An error occurred while deleting a playlist")
+        error_logger.error("An error occurred while deleting a playlist", extra={"ip": request.remote_addr})
         abort(500)
 
 @playlists_bp.route("/remove_song/<song_id>/<playlist_id>")
@@ -81,7 +81,7 @@ def remove_song(song_id, playlist_id):
         return redirect(url_for("playlists.playlist_details", playlist_id=f"{playlist.id}"))
 
     except Exception:
-        error_logger.error("An error occurred while removing a song from a playlist")
+        error_logger.error("An error occurred while removing a song from a playlist", extra={"ip": request.remote_addr})
         abort(500)
 
 @playlists_bp.route("/start_playlist/<playlist_id>", methods=["GET", "POST"])
@@ -122,7 +122,7 @@ def start_playlist(playlist_id):
 
         return redirect(url_for("playlists.playlist_details", playlist_id=f"{playlist.id}"))
     except Exception:
-        error_logger.error("An error occurred while loading a playlist to the player")
+        error_logger.error("An error occurred while loading a playlist to the player", extra={"ip": request.remote_addr})
         abort(500)
 
 @playlists_bp.route("/next_song", methods=["GET", "POST"])
@@ -146,7 +146,7 @@ def next_song():
             app_info_log("User skipped song", song=prev_title, playlist=playlist.name)
         return redirect(request.referrer)
     except Exception:
-        error_logger.error("An error occurred while skipping a song")
+        error_logger.error("An error occurred while skipping a song", extra={"ip": request.remote_addr})
         abort(500)
 
 
@@ -172,7 +172,7 @@ def last_song():
 
         return redirect(request.referrer)
     except Exception:
-        error_logger.error("An error occurred while going back to previous song")
+        error_logger.error("An error occurred while going back to previous song", extra={"ip": request.remote_addr})
 
 
 
