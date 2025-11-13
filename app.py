@@ -1,3 +1,5 @@
+import os
+
 from flask import render_template, abort
 from sqlalchemy import text
 
@@ -22,4 +24,5 @@ if __name__ == "__main__":
             critical_logger.critical("Database failed to connect")
             abort(500)
 
-    app.run(host='0.0.0.0', port=5000, debug=False)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host='0.0.0.0', port=port, debug=False)
