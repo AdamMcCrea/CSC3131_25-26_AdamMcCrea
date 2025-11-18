@@ -79,7 +79,7 @@ db_engine = create_engine(app.config["SQLALCHEMY_DATABASE_URI"])
 db_instrumentor = SQLAlchemyInstrumentor()
 db_instrumentor.instrument(engine=db_engine)
 
-db = SQLAlchemy(app, engine_options={"pool_pre_ping": True}) # engine options parameter prevents server has gone away errors
+db = SQLAlchemy(engine_options={"pool_pre_ping": True}) # engine options parameter prevents server has gone away errors
 migrate = Migrate(app, db)
 
 

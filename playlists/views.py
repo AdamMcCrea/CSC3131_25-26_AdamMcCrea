@@ -2,7 +2,6 @@ from flask import Blueprint, render_template, flash, url_for, session, request, 
 from flask_login import login_required, current_user
 from werkzeug.utils import redirect
 
-from config import Playlist, db, Song
 from playlists.forms import AddForm
 from security.logger import error_logger, app_warning_log, app_info_log
 
@@ -11,6 +10,8 @@ playlists_bp = Blueprint("playlists", __name__, template_folder="templates")
 @playlists_bp.route("/playlists",  methods=["GET", "POST"])
 @login_required
 def playlists():
+    from config import Playlist, db, Song
+
     try:
         playlists = Playlist.query.filter(Playlist.user_email == current_user.email).all()
         form = AddForm()
@@ -43,6 +44,8 @@ def playlists():
 @playlists_bp.route("/playlist_details/<playlist_id>",  methods=["GET", "POST"])
 @login_required
 def playlist_details(playlist_id):
+    from config import Playlist, db, Song
+
     try:
         playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
 
@@ -55,6 +58,8 @@ def playlist_details(playlist_id):
 @playlists_bp.route("/delete_playlist/<playlist_id>", methods=["GET", "POST"])
 @login_required
 def delete_playlist(playlist_id):
+    from config import Playlist, db, Song
+
     try:
         playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
         app_info_log("Playlist Deleted", playlist=playlist.name)
@@ -69,6 +74,8 @@ def delete_playlist(playlist_id):
 @playlists_bp.route("/remove_song/<song_id>/<playlist_id>")
 @login_required
 def remove_song(song_id, playlist_id):
+    from config import Playlist, db, Song
+
     try:
         song = Song.query.filter(Song.id == song_id).first()
         playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
@@ -87,6 +94,8 @@ def remove_song(song_id, playlist_id):
 @playlists_bp.route("/start_playlist/<playlist_id>", methods=["GET", "POST"])
 @login_required
 def start_playlist(playlist_id):
+    from config import Playlist, db, Song
+
     try:
         playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
 
@@ -128,6 +137,8 @@ def start_playlist(playlist_id):
 @playlists_bp.route("/next_song", methods=["GET", "POST"])
 @login_required
 def next_song():
+    from config import Playlist, db, Song
+
     try:
         playlist = Playlist.query.filter(Playlist.id == session["current_playlist"]["id"]).first()
 
@@ -153,6 +164,8 @@ def next_song():
 @playlists_bp.route("/last_song", methods=["GET", "POST"])
 @login_required
 def last_song():
+    from config import Playlist, db, Song
+
     try:
         playlist = Playlist.query.filter(Playlist.id == session["current_playlist"]["id"]).first()
 

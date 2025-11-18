@@ -3,7 +3,6 @@ from flask_login import login_required
 from sqlalchemy import or_
 from werkzeug.utils import redirect
 
-from config import Song, Playlist, db
 from security.logger import error_logger, app_warning_log, app_info_log
 from songs.forms import SongSearch
 
@@ -13,6 +12,7 @@ songs_bp = Blueprint("songs", __name__, template_folder="templates")
 @songs_bp.route("/songs",  methods=["GET", "POST"])
 @login_required
 def songs():
+    from config import Song, Playlist, db
 
     try:
         form = SongSearch()
@@ -39,6 +39,8 @@ def songs():
 @songs_bp.route("/save/<song_id>/<playlist_id>", methods=["GET", "POST"])
 @login_required
 def save(song_id, playlist_id):
+    from config import Song, Playlist, db
+
     try:
         all_songs = Song.query.all()
         form=SongSearch()
@@ -69,6 +71,8 @@ def save(song_id, playlist_id):
 @songs_bp.route("/play/<song_id>", methods=["GET"])
 @login_required
 def play(song_id):
+    from config import Song, Playlist, db
+
     try:
         song = Song.query.filter(Song.id == song_id).first()
 

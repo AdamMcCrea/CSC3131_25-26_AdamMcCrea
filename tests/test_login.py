@@ -1,12 +1,13 @@
 import pytest
 from flask_login import login_user
 
-from config import load_user
-from .test_config import User, db, setup_db, test_app, client
+from .test_config import test_app, client, app
+from config import db, User
+
 
 
 @pytest.fixture
-def test_user(setup_db):
+def test_user():
     user = User("email", "username", "password")
 
     with test_app.app_context():
@@ -15,17 +16,8 @@ def test_user(setup_db):
 
     return user
 
-@pytest.fixture
-def register_blueprints():
-    from accounts.views import accounts_bp
-    from songs.views import songs_bp
-    from playlists.views import playlists_bp
 
-    test_app.register_blueprint(accounts_bp)
-    test_app.register_blueprint(songs_bp)
-    test_app.register_blueprint(playlists_bp)
-
-def test_access_by_authenticated_user(client, setup_db, test_user, register_blueprints):
+def test_access_by_authenticated_user(app, client, test_user):
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -37,3 +29,25 @@ def test_access_by_authenticated_user(client, setup_db, test_user, register_blue
             assert response.status_code == 200
             assert b"You are already logged in" in response.data
             assert b"Welcome" in response.data
+
+def test_invalid_login(app, client, test_user):
+    data = {
+        "email_or_username": "email",
+        "password": "wrongpassword"
+    }
+
+    response = client.post("/login", data=data, follow_redirects=True)
+
+    assert response.status_code == 200
+    assert b"Invalid Login Credentials" in response.data
+    assert b"Login" in response.data
+
+def test_successful_login_username(app, client, test_user):
+    data = {
+        "email_or_username": "email",
+        "password": "password"
+    }
+    response = client.post("/login", data=data, follow_redirects=True)
+
+    assert response.status_code == 200
+    assert b"Welcome" in response.data # checking if redirected to home page
