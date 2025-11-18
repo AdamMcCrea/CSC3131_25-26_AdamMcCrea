@@ -80,6 +80,7 @@ db_instrumentor = SQLAlchemyInstrumentor()
 db_instrumentor.instrument(engine=db_engine)
 
 db = SQLAlchemy(engine_options={"pool_pre_ping": True}) # engine options parameter prevents server has gone away errors
+db.init_app(app)
 migrate = Migrate(app, db)
 
 
