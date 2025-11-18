@@ -40,3 +40,9 @@ opentelemetry.instrumentation.requests
 
 # shared storage
 azure-storage-blob
+
+# Code Standards Enforcing
+black
+flake8-pyproject
+mypy
+pre-commit
