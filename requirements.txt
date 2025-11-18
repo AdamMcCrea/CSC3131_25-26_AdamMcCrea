@@ -46,3 +46,9 @@ black
 flake8-pyproject
 mypy
 pre-commit
+
+# Testing Packages
+pytest
+pytest-mock
+pytest-html
+beautifulsoup4
