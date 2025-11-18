@@ -1,6 +1,7 @@
 import random
 
 import click
+from azure.storage.blob import BlobServiceClient
 from flask import Flask
 from flask_login import LoginManager, UserMixin
 from flask_migrate import Migrate
@@ -17,9 +18,8 @@ from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from prometheus_client import make_wsgi_app
 from sqlalchemy import create_engine
 from werkzeug.middleware.dispatcher import DispatcherMiddleware
-from azure.storage.blob import BlobServiceClient
 
-from security.logger import app_info_log, error_logger
+from security.logger import error_logger
 
 app = Flask(__name__, template_folder="./templates")
 
@@ -74,11 +74,6 @@ storage = BlobServiceClient(
     credential= "sp=r&st=2025-11-13T09:58:43Z&se=2025-11-13T18:13:43Z&spr=https&sv=2024-11-04&sr=c&sig=yJzrhZf0U%2BEC5CbjUJ%2Ff7LwXJoW7tuyj6YTJBWKUbt4%3D"
 )
 
-@login_manager.user_loader
-def load_user(user_email: str):
-
-    return User.query.get(str(user_email))
-
 # setting up instrumentor on db:
 db_engine = create_engine(app.config["SQLALCHEMY_DATABASE_URI"])
 db_instrumentor = SQLAlchemyInstrumentor()
@@ -106,6 +101,11 @@ class User(db.Model, UserMixin):
 
     def verify_pass(self, given_password):
         return self.password == given_password
+
+@login_manager.user_loader
+def load_user(user_email: str):
+
+    return User.query.get(str(user_email))
 
 class Song(db.Model):
     id = db.Column(db.Integer, primary_key=True, nullable=False)
@@ -165,7 +165,6 @@ playlist_songs = db.Table("playlist_songs",
                           db.Column("playlist_id", db.Integer, db.ForeignKey("playlist.id"), primary_key = True),
                           db.Column("song_id", db.Integer, db.ForeignKey("song.id"), primary_key = True),
                           db.Column("position", db.Integer))
-
 
 # blueprint handling
 from accounts.views import accounts_bp
@@ -232,8 +231,6 @@ def seed():
         except Exception as e:
             click.echo(f">>> Unable to add songs to DB: {e}\n\nSongs may have been added already, or an error occurred")
             error_logger.error("Failed to seed database")
-
-
 
 
 

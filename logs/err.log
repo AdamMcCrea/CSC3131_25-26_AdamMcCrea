@@ -5,3 +5,9 @@
 {"asctime": "2025-11-13T10:46:06", "module": "config", "funcName": "seed", "lineno": 226, "process": 14708, "message": "Failed to seed database", "ip": null}
 {"asctime": "2025-11-13T11:08:20", "module": "config", "funcName": "seed", "lineno": 226, "process": 8760, "message": "Failed to seed database", "ip": null}
 {"asctime": "2025-11-13T11:12:22", "module": "config", "funcName": "seed", "lineno": 228, "process": 21904, "message": "Failed to seed database", "ip": null}
+{"asctime": "2025-11-18T16:37:44", "module": "views", "funcName": "login", "lineno": 80, "process": 19740, "message": "An error occurred when logging in", "ip": "127.0.0.1"}
+{"asctime": "2025-11-18T16:53:40", "module": "views", "funcName": "login", "lineno": 80, "process": 22944, "message": "An error occurred when logging in", "ip": "127.0.0.1"}
+{"asctime": "2025-11-18T16:59:09", "module": "views", "funcName": "login", "lineno": 82, "process": 12792, "message": "An error occurred when logging in", "ip": "127.0.0.1"}
+{"asctime": "2025-11-18T17:03:23", "module": "views", "funcName": "login", "lineno": 82, "process": 11044, "message": "An error occurred when logging in", "ip": "127.0.0.1"}
+{"asctime": "2025-11-18T17:08:20", "module": "views", "funcName": "login", "lineno": 82, "process": 9856, "message": "An error occurred when logging in", "ip": "127.0.0.1"}
+{"asctime": "2025-11-18T17:10:23", "module": "views", "funcName": "login", "lineno": 82, "process": 20132, "message": "An error occurred when logging in - Could not build url for endpoint 'songs.songs'. Did you mean 'accounts.login' instead?", "ip": "127.0.0.1"}

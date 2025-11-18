@@ -1,19 +1,18 @@
-from flask import abort, request
-
 from flask import Blueprint, flash, render_template, session, url_for
+from flask import abort, request
 from flask_login import current_user, login_user, logout_user
 from sqlalchemy import or_
 from werkzeug.utils import redirect
-from wtforms.validators import email
 
 from accounts.forms import RegistrationForm, LoginForm
-from config import User, db
 from security.logger import app_warning_log, app_info_log, error_logger
 
 accounts_bp = Blueprint("accounts", __name__, template_folder="templates")
 
 @accounts_bp.route("/registration", methods=["GET", "POST"])
 def registration():
+    from config import User, db
+
     try:
         if current_user.is_authenticated:
             flash("You are already logged in, you do not need to access this page",
@@ -40,8 +39,8 @@ def registration():
 
         return render_template("accounts/registration.html", form=form)
 
-    except Exception:
-        error_logger.error("An error occurred when registering a user", extra={"ip": request.remote_addr})
+    except Exception as e:
+        error_logger.error(f"An error occurred when registering a user - {e}", extra={"ip": request.remote_addr})
         abort(500)
 
 
@@ -50,6 +49,8 @@ def registration():
 
 @accounts_bp.route("/login", methods=["GET", "POST"])
 def login():
+    from config import User
+
     try:
         if current_user.is_authenticated:
             flash("You are already logged in, you do not need to access this page",
@@ -77,8 +78,8 @@ def login():
 
         return render_template("accounts/login.html", form=form)
 
-    except Exception:
-        error_logger.error("An error occurred when logging in", extra={"ip": request.remote_addr})
+    except Exception as e:
+        error_logger.error(f"An error occurred when logging in - {e}", extra={"ip": request.remote_addr})
         abort(500)
 
 
@@ -89,8 +90,8 @@ def logout():
         app_info_log("User logged out")
         logout_user()
         session.pop("current_song", None)
-    except Exception:
-        error_logger.error("An error occurred when logging out", extra={"ip": request.remote_addr})
+    except Exception as e:
+        error_logger.error(f"An error occurred when logging out - {e}", extra={"ip": request.remote_addr})
         abort(500)
 
     return render_template("home.html")

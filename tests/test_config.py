@@ -1,11 +1,12 @@
 import random
 
+import pytest
 from flask import Flask
 from flask_login import UserMixin, LoginManager
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 
-test_app = Flask(__name__, template_folder="./templates")
+test_app = Flask(__name__, template_folder="../templates")
 
 test_app.config["SECRET_KEY"] = "TEST"
 test_app.config["SERVER_NAME"] = "127.0.0.1"
@@ -104,10 +105,16 @@ playlist_songs = db.Table("playlist_songs",
                           db.Column("position", db.Integer))
 
 
-from accounts.views import accounts_bp
-from songs.views import songs_bp
-from playlists.views import playlists_bp
 
-test_app.register_blueprint(accounts_bp)
-test_app.register_blueprint(songs_bp)
-test_app.register_blueprint(playlists_bp)
+@pytest.fixture
+def setup_db():
+    test_app.config["TESTING"] = True
+    with test_app.app_context():
+        db.drop_all()
+        db.create_all()
+
+        return db
+
+@pytest.fixture
+def client():
+    return test_app.test_client()
