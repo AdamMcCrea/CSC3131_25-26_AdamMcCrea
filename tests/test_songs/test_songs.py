@@ -37,17 +37,6 @@ def test_user():
 
     return user
 
-@pytest.fixture
-def test_playlist(test_user):
-    with test_app.app_context():
-        with test_app.test_request_context():
-            test_user = db.session.merge(test_user)
-
-            test_playlist = Playlist("test_playlist", "email@email.com")
-            test_user.playlists.appemd(test_playlist)
-
-    return test_playlist
-
 def test_song_display(app, client, test_songs, test_user):
     with test_app.app_context():
         with test_app.test_request_context():
