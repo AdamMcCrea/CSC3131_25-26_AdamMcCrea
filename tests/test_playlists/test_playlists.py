@@ -104,7 +104,8 @@ def test_add_playlist(app, client, test_user, test_playlists):
 
             assert response.status_code == 200
             assert len(test_user.playlists) == 3
-            assert test_user.playlists[2].name == "new_playlist"
+            playlist_names = [playlist.name for playlist in test_user.playlists]
+            assert "new_playlist" in playlist_names
 
 def test_playlist_details(app, client, test_user, test_songs, test_playlists):
     with test_app.app_context():

@@ -1,0 +1,294 @@
+import logging
+
+import pytest
+from flask import request
+
+from security.logger import app_info_log, app_warning_log, error_logger, critical_logger
+from tests.test_config import test_app, app, client
+
+
+@pytest.fixture(autouse=True)
+def no_file_logging(monkeypatch):
+    for logger_name in ["app_logger", "err_logger", "crit_logger"]:
+        logger = logging.getLogger(logger_name)
+        logger.handlers = []
+
+def test_app_info_log_email(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+
+            caplog.set_level(logging.INFO, logger="app_logger")
+
+            app_info_log("Test Log", email="test_email")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "INFO"
+            assert record.user == "test_email"
+            assert record.playlist == "None Selected"
+            assert record.song == "None Selected"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+def test_app_info_log_song(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+
+            caplog.set_level(logging.INFO, logger="app_logger")
+
+            app_info_log("Test Log", song="test_song")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "INFO"
+            assert record.user == "Couldn't get email"
+            assert record.playlist == "None Selected"
+            assert record.song == "test_song"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+def test_app_info_log_playlist(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+
+            caplog.set_level(logging.INFO, logger="app_logger")
+
+            app_info_log("Test Log", playlist="test_playlist")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "INFO"
+            assert record.user == "Couldn't get email"
+            assert record.playlist == "test_playlist"
+            assert record.song == "None Selected"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+def test_app_info_log_email_and_song(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+
+            caplog.set_level(logging.INFO, logger="app_logger")
+
+            app_info_log("Test Log", email="test_email", song="test_song")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "INFO"
+            assert record.user == "test_email"
+            assert record.playlist == "None Selected"
+            assert record.song == "test_song"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+def test_app_info_log_email_and_playlist(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+
+            caplog.set_level(logging.INFO, logger="app_logger")
+
+            app_info_log("Test Log", email="test_email", playlist="test_playlist")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "INFO"
+            assert record.user == "test_email"
+            assert record.playlist == "test_playlist"
+            assert record.song == "None Selected"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+def test_app_info_log_song_and_playlist(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+
+            caplog.set_level(logging.INFO, logger="app_logger")
+
+            app_info_log("Test Log", song="test_song", playlist="test_playlist")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "INFO"
+            assert record.user == "Couldn't get email"
+            assert record.playlist == "test_playlist"
+            assert record.song == "test_song"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+def test_app_info_log_all(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+
+            caplog.set_level(logging.INFO, logger="app_logger")
+
+            app_info_log("Test Log", song="test_song", playlist="test_playlist", email="test_email")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "INFO"
+            assert record.user == "test_email"
+            assert record.playlist == "test_playlist"
+            assert record.song == "test_song"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+
+def test_app_warning_log_email(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+            caplog.set_level(logging.WARNING, logger="app_logger")
+
+            app_warning_log("Test Log", email="test_email")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "WARNING"
+            assert record.user == "test_email"
+            assert record.playlist == "None Selected"
+            assert record.song == "None Selected"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+
+def test_app_warning_log_song(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+            caplog.set_level(logging.WARNING, logger="app_logger")
+
+            app_warning_log("Test Log", song="test_song")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "WARNING"
+            assert record.user == "Couldn't get email"
+            assert record.playlist == "None Selected"
+            assert record.song == "test_song"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+
+def test_app_warning_log_playlist(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+            caplog.set_level(logging.WARNING, logger="app_logger")
+
+            app_warning_log("Test Log", playlist="test_playlist")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "WARNING"
+            assert record.user == "Couldn't get email"
+            assert record.playlist == "test_playlist"
+            assert record.song == "None Selected"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+
+def test_app_warning_log_email_and_song(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+            caplog.set_level(logging.WARNING, logger="app_logger")
+
+            app_warning_log("Test Log", email="test_email", song="test_song")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "WARNING"
+            assert record.user == "test_email"
+            assert record.playlist == "None Selected"
+            assert record.song == "test_song"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+
+def test_app_warning_log_email_and_playlist(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+            caplog.set_level(logging.WARNING, logger="app_logger")
+
+            app_warning_log("Test Log", email="test_email", playlist="test_playlist")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "WARNING"
+            assert record.user == "test_email"
+            assert record.playlist == "test_playlist"
+            assert record.song == "None Selected"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+
+def test_app_warning_log_song_and_playlist(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+            caplog.set_level(logging.WARNING, logger="app_logger")
+
+            app_warning_log("Test Log", song="test_song", playlist="test_playlist")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "WARNING"
+            assert record.user == "Couldn't get email"
+            assert record.playlist == "test_playlist"
+            assert record.song == "test_song"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+
+def test_app_warning_log_all(app, client, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+            caplog.set_level(logging.WARNING, logger="app_logger")
+
+            app_warning_log("Test Log", song="test_song", playlist="test_playlist", email="test_email")
+
+            assert len(caplog.records) == 1
+            record = caplog.records[0]
+
+            assert record.levelname == "WARNING"
+            assert record.user == "test_email"
+            assert record.playlist == "test_playlist"
+            assert record.song == "test_song"
+            assert record.ip == "10.0.0.1"
+            assert "Test Log" in record.message
+
+def test_error_logger(app, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+
+            caplog.set_level(logging.ERROR, logger="err_logger")
+
+            error_logger.error("Test Log", extra={"ip": request.remote_addr})
+
+            record = caplog.records[0]
+
+            assert record.levelname == "ERROR"
+            assert "Test Log" in record.message
+            assert record.ip == "10.0.0.1"
+
+def test_critical_logger(app, caplog):
+    with test_app.app_context():
+        with test_app.test_request_context("/", environ_base={"REMOTE_ADDR": "10.0.0.1"}):
+
+            caplog.set_level(logging.CRITICAL, logger="crit_logger")
+
+            critical_logger.critical("Test Log", extra={"ip": request.remote_addr})
+
+            record = caplog.records[0]
+
+            assert record.levelname == "CRITICAL"
+            assert "Test Log" in record.message
+            assert record.ip == "10.0.0.1"

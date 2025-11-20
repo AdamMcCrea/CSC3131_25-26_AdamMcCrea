@@ -27,3 +27,9 @@
 {"asctime": "2025-11-20T18:25:38", "module": "views", "funcName": "next_song", "lineno": 164, "process": 17356, "message": "An error occurred while skipping a song - 'NoneType' object has no attribute 'stored_songs'", "ip": "127.0.0.1"}
 {"asctime": "2025-11-20T18:27:54", "module": "views", "funcName": "next_song", "lineno": 164, "process": 22056, "message": "An error occurred while skipping a song - 'NoneType' object has no attribute 'stored_songs'", "ip": "127.0.0.1"}
 {"asctime": "2025-11-20T18:35:08", "module": "views", "funcName": "next_song", "lineno": 166, "process": 2332, "message": "An error occurred while skipping a song - 'NoneType' object has no attribute 'stored_songs'", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T19:14:36", "module": "views", "funcName": "save", "lineno": 52, "process": 19716, "message": "Playlist or song does not exist when saving song", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T19:14:36", "module": "views", "funcName": "save", "lineno": 52, "process": 19716, "message": "Playlist or song does not exist when saving song", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T19:14:36", "module": "views", "funcName": "save", "lineno": 52, "process": 19716, "message": "Playlist or song does not exist when saving song", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T19:17:52", "module": "views", "funcName": "save", "lineno": 52, "process": 6896, "message": "Playlist or song does not exist when saving song", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T19:17:52", "module": "views", "funcName": "save", "lineno": 52, "process": 6896, "message": "Playlist or song does not exist when saving song", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T19:17:52", "module": "views", "funcName": "save", "lineno": 52, "process": 6896, "message": "Playlist or song does not exist when saving song", "ip": "127.0.0.1"}
