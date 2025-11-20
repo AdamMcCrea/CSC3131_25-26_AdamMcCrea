@@ -1,7 +1,7 @@
 import pytest
 from flask_login import login_user
 
-from config import Song, db, User
+from config import Song, db, User, Playlist
 from tests.test_config import test_app, app, client
 
 
@@ -34,15 +34,83 @@ def test_user():
         with test_app.test_request_context():
             db.session.add(user)
             db.session.commit()
-            login_user(user)
 
     return user
 
+@pytest.fixture
+def test_playlist(test_user):
+    with test_app.app_context():
+        with test_app.test_request_context():
+            test_user = db.session.merge(test_user)
+
+            test_playlist = Playlist("test_playlist", "email@email.com")
+            test_user.playlists.appemd(test_playlist)
+
+    return test_playlist
+
 def test_song_display(app, client, test_songs, test_user):
+    with test_app.app_context():
+        with test_app.test_request_context():
+            test_user = db.session.merge(test_user)
+            login_user(test_user)
+            response = client.get("/songs", follow_redirects=True)
+
+            assert response.status_code == 200
+            assert b"test_song" in response.data
+            assert b"test_song_2" in response.data
+
+def test_song_unauthenticated_access(app, client):
+    with test_app.app_context():
+        with test_app.test_request_context():
+            response = client.get("/songs", follow_redirects=True)
+
+            assert response.status_code == 200
+            assert b"Login" in response.data
+            assert b"Please log in to access this page" in response.data
+
+def test_song_search_title(app, client, test_user, test_songs):
+    data = {
+        "search": "test_song"
+    }
+    with test_app.app_context():
+        with test_app.test_request_context():
+            test_user = db.session.merge(test_user)
+            login_user(test_user)
+
+            response = client.post("/songs", data=data, follow_redirects=True)
+
+            assert response.status_code == 200
+            assert b"test_song" in response.data
+            assert not b"test_song_2" in response.data
 
 
-    response = client.get("/songs", follow_redirects=True)
+def test_song_search_genre(app, client, test_user, test_songs):
+    data = {
+        "search": "Hip Hop"
+    }
+    with test_app.app_context():
+        with test_app.test_request_context():
+            test_user = db.session.merge(test_user)
+            login_user(test_user)
 
-    assert response.status_code == 200
-    assert b"test_song" in response.data
-    assert b"test_song_2" in response.data
+            response = client.post("/songs", data=data, follow_redirects=True)
+
+            assert response.status_code == 200
+            assert b"test_song" in response.data
+            assert not b"test_song_2" in response.data
+
+def test_song_search_artist(app, client, test_user, test_songs):
+    data = {
+        "search": "test"
+    }
+    with test_app.app_context():
+        with test_app.test_request_context():
+            test_user = db.session.merge(test_user)
+            login_user(test_user)
+
+            response = client.post("/songs", data=data, follow_redirects=True)
+
+            assert response.status_code == 200
+            assert b"test_song" in response.data
+            assert not b"test_song_2" in response.data
+

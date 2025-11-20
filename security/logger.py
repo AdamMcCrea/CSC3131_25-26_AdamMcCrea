@@ -10,8 +10,8 @@ from pythonjsonlogger import jsonlogger
 JsonFormatter = jsonlogger.JsonFormatter
 
 # using absolute file paths so individual tests can view log files
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-LOG_DIR = os.path.join(BASE_DIR, "logs")
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOG_DIR = os.path.join(PROJECT_ROOT, "logs")
 
 # creating formats so logs can be processed by JSON
 app_log_fields = "%(asctime)s %(levelname)s %(module)s %(funcName)s %(process)s %(message)s %(user)s %(song)s %(playlist)s %(ip)s"
