@@ -1,5 +1,5 @@
 import pytest
-from flask_login import login_user
+from flask_login import login_user, current_user
 
 from .test_config import test_app, client, app
 from config import db, User
@@ -28,7 +28,7 @@ def test_access_by_authenticated_user(app, client, test_user):
 
             assert response.status_code == 200
             assert b"You are already logged in" in response.data
-            assert b"Welcome" in response.data
+            assert b"Welcome" in response.data # checking if redirected to home page
 
 def test_invalid_login(app, client, test_user):
     data = {
@@ -44,10 +44,25 @@ def test_invalid_login(app, client, test_user):
 
 def test_successful_login_username(app, client, test_user):
     data = {
+        "email_or_username": "username",
+        "password": "password"
+    }
+    test_email = "email"
+    with client:
+        response = client.post("/login", data=data, follow_redirects=True)
+
+        assert response.status_code == 200
+        assert b"Welcome" in response.data # checking if redirected to home page
+        assert current_user.email == test_email
+
+def test_successful_login_email(app, client, test_user):
+    data = {
         "email_or_username": "email",
         "password": "password"
     }
-    response = client.post("/login", data=data, follow_redirects=True)
-
-    assert response.status_code == 200
-    assert b"Welcome" in response.data # checking if redirected to home page
+    test_email = "email"
+    with client:
+        response = client.post("/login", data=data, follow_redirects=True)
+        assert response.status_code == 200
+        assert b"Welcome" in response.data # checking if redirected to home page
+        assert current_user.email == test_email
