@@ -19,7 +19,7 @@ from prometheus_client import make_wsgi_app
 from sqlalchemy import create_engine
 from werkzeug.middleware.dispatcher import DispatcherMiddleware
 
-from security.logger import error_logger
+from security.logger import error_logger, critical_logger
 
 app = Flask(__name__, template_folder="./templates")
 
@@ -192,7 +192,7 @@ def seed():
             WHATEVER_I_PLEASE = Song("WHATEVER I PLEASE", "Chris Wolverine Matthew",
                                      "A Braggadocios rap about taking everything life has to offer in order to "
                                      "live well, often by force",
-                                    "https://thatrecord.blob.core.windows.net/static/covers/Whatever%20I%20please%20cover.jpeg?sp=r&st=2025-11-13T11:11:47Z&se=2025-11-13T19:26:47Z&sv=2024-11-04&sr=b&sig=oGi%2FIhAJ8YfllFLlHYfDFAKRwOS3s3b2uaziZFXNnyw%3D",
+                                    "https://thatrecord.blob.core.windows.net/static/covers/Whatever%20I%20please%20cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=eanvQI%2FnFIMUN4fFjeusY0WzjxfBq85FNX6kKrMmzZA%3D",
                                      "https://thatrecord.blob.core.windows.net/static/songs/Chris%20Wolverine%20Matthew%20-%20WHATEVER%20I%20PLEASE.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=vFKja%2FQl8HDtdb7ew7oC6%2FTB%2F2AHixF4CEIWlMZ1P%2FM%3D"
                                      , "Hip Hop")
 
@@ -208,7 +208,7 @@ def seed():
 
             raboday_savon = Song("Raboday Savon lave", "Kreyol Mizik", "",
                                  "https://thatrecord.blob.core.windows.net/static/covers/Raboday%20Savon%20lane%20cover.jpg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=u8vOKTBq2bi9EVGKZmnDUS4YNi%2FSNqQArtX6j76og%2FQ%3D",
-                                 "https://thatrecord.blob.core.windows.net/static/songs/Kreyol%20Mizik%20-%20Raboday%20Savon%20lave.mp3?sp=r&st=2025-11-13T11:22:28Z&se=2025-11-13T19:37:28Z&sv=2024-11-04&sr=b&sig=F7LH%2FXAS2B7j1mExZjb%2FRpLUNz4g0KNL%2Bd1xfSzlFHc%3D"
+                                 "https://thatrecord.blob.core.windows.net/static/songs/Kreyol%20Mizik%20-%20Raboday%20Savon%20lave.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=R6vVeey1MsheQhpVUan3M0DH65%2FTBUiiJ02S983lLWY%3D"
                                  , "Electronic")
 
             no_kings_royal_slaps = Song("No Kings Royal Slaps", "LOPKERJO",
@@ -218,7 +218,7 @@ def seed():
                                         "https://thatrecord.blob.core.windows.net/static/songs/LOPKERJO%20-%20No%20Kings%20Royal%20Slaps.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=qjhYaK74MHP1u5YaXN7lz6inYf5vcIpsWltmYXGCXdY%3D", "Rock")
 
             shine = Song("Shine", "Tiga Maine", "",
-                        "https://thatrecord.blob.core.windows.net/static/covers/Shine%20Cover.jpeg?sp=r&st=2025-11-13T11:25:29Z&se=2025-11-13T19:40:29Z&sv=2024-11-04&sr=b&sig=PA6bE0exkfQkRpvriJxyHK9zvZD2yaYVZELyY3lA4Bo%3D",
+                        "https://thatrecord.blob.core.windows.net/static/covers/Shine%20Cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=whKt3ePeFR5DWD18OAsi9FU25L2JX6bqrhAvW%2FLJ2Rc%3D",
                          "https://thatrecord.blob.core.windows.net/static/songs/Tiga%20Maine%20-%20Shine%20(ft.%20Mseventy%20DeeTee).mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=hVbaVwnEedtjBnqBhRbYdyELg2mzDH63gKDbQbtUCfY%3D"
                          , "Hip Hop")
 
@@ -226,7 +226,7 @@ def seed():
                                 no_kings_royal_slaps, shine])
 
             db.session.commit()
-            # app_info_log("Database Seeded")
+            critical_logger.critical("Database Seeded, all user accounts removed")
             click.echo(">>> Songs successfully added to DB")
 
         except Exception as e:

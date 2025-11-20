@@ -1,1 +1,4 @@
 {"asctime": "2025-11-18T19:00:16", "module": "app", "funcName": "<module>", "lineno": 23, "process": 5220, "message": "Database failed to connect"}
+{"asctime": "2025-11-20T18:11:33", "module": "config", "funcName": "seed", "lineno": 229, "process": 16132, "message": "Database Seeded, all user accounts removed"}
+{"asctime": "2025-11-20T18:13:24", "module": "config", "funcName": "seed", "lineno": 229, "process": 1288, "message": "Database Seeded, all user accounts removed"}
+{"asctime": "2025-11-20T18:15:05", "module": "config", "funcName": "seed", "lineno": 229, "process": 13408, "message": "Database Seeded, all user accounts removed"}

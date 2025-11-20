@@ -20,3 +20,10 @@
 {"asctime": "2025-11-20T16:05:12", "module": "views", "funcName": "save", "lineno": 52, "process": 17224, "message": "Playlist or song does not exist when saving song", "ip": "127.0.0.1"}
 {"asctime": "2025-11-20T16:05:12", "module": "views", "funcName": "save", "lineno": 52, "process": 17224, "message": "Playlist or song does not exist when saving song", "ip": "127.0.0.1"}
 {"asctime": "2025-11-20T16:05:12", "module": "views", "funcName": "save", "lineno": 52, "process": 17224, "message": "Playlist or song does not exist when saving song", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T18:16:56", "module": "views", "funcName": "next_song", "lineno": 160, "process": 6988, "message": "An error occurred while skipping a song", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T18:17:13", "module": "views", "funcName": "last_song", "lineno": 188, "process": 6988, "message": "An error occurred while going back to previous song", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T18:21:41", "module": "views", "funcName": "next_song", "lineno": 159, "process": 9940, "message": "An error occurred while skipping a song - 'NoneType' object has no attribute 'stored_songs'", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T18:24:17", "module": "views", "funcName": "next_song", "lineno": 164, "process": 3472, "message": "An error occurred while skipping a song - 'NoneType' object has no attribute 'stored_songs'", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T18:25:38", "module": "views", "funcName": "next_song", "lineno": 164, "process": 17356, "message": "An error occurred while skipping a song - 'NoneType' object has no attribute 'stored_songs'", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T18:27:54", "module": "views", "funcName": "next_song", "lineno": 164, "process": 22056, "message": "An error occurred while skipping a song - 'NoneType' object has no attribute 'stored_songs'", "ip": "127.0.0.1"}
+{"asctime": "2025-11-20T18:35:08", "module": "views", "funcName": "next_song", "lineno": 166, "process": 2332, "message": "An error occurred while skipping a song - 'NoneType' object has no attribute 'stored_songs'", "ip": "127.0.0.1"}

@@ -37,8 +37,8 @@ def playlists():
 
         return render_template("playlists/playlists.html", playlists=playlists, form=form)
 
-    except Exception:
-        error_logger.error("An error occurred while displaying playlists page", extra={"ip": request.remote_addr})
+    except Exception as e:
+        error_logger.error(f"An error occurred while displaying playlists page - {e}", extra={"ip": request.remote_addr})
         abort(500)
 
 @playlists_bp.route("/playlist_details/<playlist_id>",  methods=["GET", "POST"])
@@ -67,8 +67,8 @@ def delete_playlist(playlist_id):
         db.session.commit()
 
         return redirect(url_for("playlists.playlists"))
-    except Exception:
-        error_logger.error("An error occurred while deleting a playlist", extra={"ip": request.remote_addr})
+    except Exception as e:
+        error_logger.error(f"An error occurred while deleting a playlist - {e}", extra={"ip": request.remote_addr})
         abort(500)
 
 @playlists_bp.route("/remove_song/<song_id>/<playlist_id>")
@@ -87,8 +87,8 @@ def remove_song(song_id, playlist_id):
 
         return redirect(url_for("playlists.playlist_details", playlist_id=f"{playlist.id}"))
 
-    except Exception:
-        error_logger.error("An error occurred while removing a song from a playlist", extra={"ip": request.remote_addr})
+    except Exception as e:
+        error_logger.error(f"An error occurred while removing a song from a playlist - {e}", extra={"ip": request.remote_addr})
         abort(500)
 
 @playlists_bp.route("/start_playlist/<playlist_id>", methods=["GET", "POST"])
@@ -99,23 +99,23 @@ def start_playlist(playlist_id):
     try:
         playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
 
-        songs_serialized = []
-        for song in playlist.stored_songs:
-            songs_serialized.append({
-                "id": song.id,
-                "title": song.title,
-                "artist": song.artist,
-                "path": song.song
-            })
-
-        session["current_playlist"] =  {
-            "id": playlist.id,
-            "name": playlist.name,
-            "songs": songs_serialized,
-            "count": 0
-        }
-
         if len(playlist.stored_songs) > 0:
+            songs_serialized = []
+            for song in playlist.stored_songs:
+                songs_serialized.append({
+                    "id": song.id,
+                    "title": song.title,
+                    "artist": song.artist,
+                    "path": song.song
+                })
+
+            session["current_playlist"] = {
+                "id": playlist.id,
+                "name": playlist.name,
+                "songs": songs_serialized,
+                "count": 0
+            }
+
             session["current_song"] = {
                 "id": playlist.stored_songs[0].id,
                 "title": playlist.stored_songs[0].title,
@@ -130,62 +130,82 @@ def start_playlist(playlist_id):
         app_info_log("User loaded playlist", playlist=playlist.name)
 
         return redirect(url_for("playlists.playlist_details", playlist_id=f"{playlist.id}"))
-    except Exception:
-        error_logger.error("An error occurred while loading a playlist to the player", extra={"ip": request.remote_addr})
+    except Exception as e:
+        error_logger.error(f"An error occurred while loading a playlist to the player - {e}", extra={"ip": request.remote_addr})
         abort(500)
 
 @playlists_bp.route("/next_song", methods=["GET", "POST"])
-@login_required
 def next_song():
     from config import Playlist, db, Song
 
     try:
-        playlist = Playlist.query.filter(Playlist.id == session["current_playlist"]["id"]).first()
+        if current_user.is_authenticated:
+            if "current_playlist" not in session:
+                flash("Please load a playlist to skip songs", category="danger")
+                app_warning_log("User skipped song when no playlist loaded", email=current_user.email)
+                return redirect(request.referrer)
 
-        if int(session["current_playlist"]["count"]) + 1 < len(playlist.stored_songs):
-            prev_title = session["current_song"]["title"]
+            playlist = Playlist.query.filter(Playlist.id == session["current_playlist"]["id"]).first()
+            if playlist is None:
+                flash("Please load a playlist to skip songs", category="danger")
+                app_warning_log("User skipped song with None type playlist", email=current_user.email)
+                return redirect(request.referrer)
 
-            session["current_playlist"]["count"] = int(session["current_playlist"]["count"]) + 1
-            count = int(session["current_playlist"]["count"])
+            if int(session["current_playlist"]["count"]) + 1 < len(playlist.stored_songs):
+                prev_title = session["current_song"]["title"]
 
-            session["current_song"] = {
-                "id": playlist.stored_songs[count].id,
-                "title": playlist.stored_songs[count].title,
-                "artist": playlist.stored_songs[count].artist,
-                "path": playlist.stored_songs[count].song
-                }
-            app_info_log("User skipped song", song=prev_title, playlist=playlist.name)
-        return redirect(request.referrer)
-    except Exception:
-        error_logger.error("An error occurred while skipping a song", extra={"ip": request.remote_addr})
+                session["current_playlist"]["count"] = int(session["current_playlist"]["count"]) + 1
+                count = int(session["current_playlist"]["count"])
+
+                session["current_song"] = {
+                    "id": playlist.stored_songs[count].id,
+                    "title": playlist.stored_songs[count].title,
+                    "artist": playlist.stored_songs[count].artist,
+                    "path": playlist.stored_songs[count].song
+                    }
+                app_info_log("User skipped song", song=prev_title, playlist=playlist.name)
+
+                return redirect(request.referrer)
+
+    except Exception as e:
+        error_logger.error(f"An error occurred while skipping a song - {e}", extra={"ip": request.remote_addr})
         abort(500)
 
 
 @playlists_bp.route("/last_song", methods=["GET", "POST"])
-@login_required
 def last_song():
     from config import Playlist, db, Song
 
     try:
-        playlist = Playlist.query.filter(Playlist.id == session["current_playlist"]["id"]).first()
+        if current_user.is_authenticated:
+            if "current_playlist" not in session:
+                flash("Please load a playlist to back-skip songs", category="danger")
+                app_warning_log("User backward skipped song when no playlist loaded", email=current_user.email)
+                return redirect(request.referrer)
 
-        if int(session["current_playlist"]["count"]) - 1 >= 0:
-            prev_title = session["current_song"]["title"]
+            playlist = Playlist.query.filter(Playlist.id == session["current_playlist"]["id"]).first()
+            if playlist is None:
+                flash("Please load a playlist to back-skip songs", category="danger")
+                app_warning_log("User backward skipped song with None type playlist", email=current_user.email)
+                return redirect(request.referrer)
 
-            session["current_playlist"]["count"] = int(session["current_playlist"]["count"]) - 1
-            count = int(session["current_playlist"]["count"])
+            if int(session["current_playlist"]["count"]) - 1 >= 0:
+                prev_title = session["current_song"]["title"]
 
-            session["current_song"] = {
-                "id": playlist.stored_songs[count].id,
-                "title": playlist.stored_songs[count].title,
-                "artist": playlist.stored_songs[count].artist,
-                "path": playlist.stored_songs[count].song
-            }
-            app_info_log("User backward skipped song", song=prev_title, playlist=playlist.name)
+                session["current_playlist"]["count"] = int(session["current_playlist"]["count"]) - 1
+                count = int(session["current_playlist"]["count"])
 
-        return redirect(request.referrer)
-    except Exception:
-        error_logger.error("An error occurred while going back to previous song", extra={"ip": request.remote_addr})
+                session["current_song"] = {
+                    "id": playlist.stored_songs[count].id,
+                    "title": playlist.stored_songs[count].title,
+                    "artist": playlist.stored_songs[count].artist,
+                    "path": playlist.stored_songs[count].song
+                }
+                app_info_log("User backward skipped song", song=prev_title, playlist=playlist.name)
+
+            return redirect(request.referrer)
+    except Exception as e:
+        error_logger.error(f"An error occurred while going back to previous song - {e}", extra={"ip": request.remote_addr})
 
 
 

@@ -29,8 +29,8 @@ def songs():
 
         return render_template("songs/songs.html", songs=songs, form=form, search=search)
 
-    except Exception:
-        error_logger.error("An error occurred when displaying songs page", extra={"ip": request.remote_addr})
+    except Exception as e:
+        error_logger.error(f"An error occurred when displaying songs page - {e}", extra={"ip": request.remote_addr})
         abort(500)
 
 
@@ -63,8 +63,8 @@ def save(song_id, playlist_id):
         app_info_log("User saved song", song=song.title, playlist=playlist.name)
 
         return render_template("songs/songs.html", songs = all_songs, form=form, search=False)
-    except Exception:
-        error_logger.error("An error occurred when saving a song", extra={"ip": request.remote_addr})
+    except Exception as e:
+        error_logger.error(f"An error occurred when saving a song - {e}", extra={"ip": request.remote_addr})
         abort(500)
 
 
@@ -89,8 +89,8 @@ def play(song_id):
 
         app_info_log("User played song", song=song.title)
         return redirect(request.referrer)
-    except Exception:
-        error_logger.error("An error occurred while loading a song to player", extra={"ip": request.remote_addr})
+    except Exception as e:
+        error_logger.error(f"An error occurred while loading a song to player - {e}", extra={"ip": request.remote_addr})
         abort(500)
 
 
