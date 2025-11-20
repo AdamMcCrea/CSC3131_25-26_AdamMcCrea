@@ -1,4 +1,5 @@
 import logging
+import os
 from logging.handlers import RotatingFileHandler
 
 from flask import session, request
@@ -7,6 +8,10 @@ from pythonjsonlogger import jsonlogger
 
 # define JSON formatter
 JsonFormatter = jsonlogger.JsonFormatter
+
+# using absolute file paths so individual tests can view log files
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+LOG_DIR = os.path.join(BASE_DIR, "logs")
 
 # creating formats so logs can be processed by JSON
 app_log_fields = "%(asctime)s %(levelname)s %(module)s %(funcName)s %(process)s %(message)s %(user)s %(song)s %(playlist)s %(ip)s"
@@ -21,22 +26,25 @@ crit_formatter = JsonFormatter(crit_log_fields,datefmt='%Y-%m-%dT%H:%M:%S')
 
 # setting up 3 loggers, to handle: general app diagnostics up to warning, errors in server side code, and critical events that require immediate action
 app_logger = logging.getLogger("app_logger")
+app_logger_file = os.path.join(LOG_DIR, "app.log")
 app_logger.setLevel(logging.INFO)
-app_file_handler = RotatingFileHandler("./logs/app.log", maxBytes=5000000, backupCount=3, encoding="utf-8")
+app_file_handler = RotatingFileHandler(app_logger_file, maxBytes=5000000, backupCount=3, encoding="utf-8")
 app_file_handler.setFormatter(app_formatter)
 app_file_handler.setLevel(logging.INFO)
 app_logger.addHandler(app_file_handler)
 
 error_logger = logging.getLogger("err_logger")
+err_logger_file = os.path.join(LOG_DIR, "err.log")
 error_logger.setLevel(logging.ERROR)
-err_file_handler = RotatingFileHandler("./logs/err.log", maxBytes=5000000, backupCount=3, encoding="utf-8")
+err_file_handler = RotatingFileHandler(err_logger_file, maxBytes=5000000, backupCount=3, encoding="utf-8")
 err_file_handler.setFormatter(err_formatter)
 err_file_handler.setLevel(logging.ERROR)
 error_logger.addHandler(err_file_handler)
 
 critical_logger = logging.getLogger("crit_logger")
+crit_logger_file = os.path.join(LOG_DIR, "crit.log")
 critical_logger.setLevel(logging.CRITICAL)
-crit_file_handler = RotatingFileHandler("./logs/crit.log", maxBytes=5000000, backupCount=3, encoding="utf-8")
+crit_file_handler = RotatingFileHandler(crit_logger_file, maxBytes=5000000, backupCount=3, encoding="utf-8")
 crit_file_handler.setFormatter(crit_formatter)
 crit_file_handler.setLevel(logging.CRITICAL)
 critical_logger.addHandler(crit_file_handler)

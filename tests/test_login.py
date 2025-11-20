@@ -1,7 +1,7 @@
 import pytest
 from flask_login import login_user, current_user
 
-from .test_config import test_app, client, app
+from tests.test_config import test_app, client, app
 from config import db, User
 
 
