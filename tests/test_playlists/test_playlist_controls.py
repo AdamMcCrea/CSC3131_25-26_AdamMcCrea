@@ -104,16 +104,108 @@ def test_no_next_song(app, client, test_user, test_songs, test_playlists):
             test_songs = [db.session.merge(song) for song in test_songs]
 
             test_playlist = db.session.merge(test_playlists)
-            test_playlist.remove(test_songs[0])
+            test_playlist.stored_songs.remove(test_songs[0])
 
             # loading playlist initially
             client.get(f"/start_playlist/{test_playlist.id}", follow_redirects=True)
             with client.session_transaction() as session:
                 initial_current_song = session["current_song"]
 
-                response = client.get(f"next_song", follow_redirects=True)
+            response = client.get(f"next_song", headers={"Referer": "/"}, follow_redirects=True)
+            with client.session_transaction() as session:
                 assert response.status_code == 200
-                assert
+                assert session["current_song"] == initial_current_song
+
+def test_next_song_no_playlist(app, client, test_user, test_songs, test_playlists):
+    with test_app.app_context():
+        with test_app.test_request_context():
+            test_user = db.session.merge(test_user)
+            login_user(test_user)
+
+            test_songs = [db.session.merge(song) for song in test_songs]
+
+            test_playlist = db.session.merge(test_playlists)
+
+            response = client.get(f"next_song", headers={"Referer": "/"}, follow_redirects=True)
+
+            assert response.status_code == 200
+            assert b"Please load a playlist to skip songs" in response.data
+
+def test_next_song_success(app, client, test_user, test_songs, test_playlists):
+    with test_app.app_context():
+        with test_app.test_request_context():
+            test_user = db.session.merge(test_user)
+            login_user(test_user)
+
+            test_songs = [db.session.merge(song) for song in test_songs]
+
+            test_playlist = db.session.merge(test_playlists)
+
+            # loading playlist initially
+            client.get(f"/start_playlist/{test_playlist.id}", follow_redirects=True)
+            with client.session_transaction() as session:
+                initial_current_song = session["current_song"]
+
+            response = client.get(f"next_song", headers={"Referer": "/"}, follow_redirects=True)
+
+            with client.session_transaction() as session:
+                assert response.status_code == 200
+                assert session["current_playlist"]["count"] == 1
+                assert session["current_song"] != initial_current_song
+
+def test_no_last_song(app, client, test_user, test_songs, test_playlists):
+    with test_app.app_context():
+        with test_app.test_request_context():
+            test_user = db.session.merge(test_user)
+            login_user(test_user)
+
+            test_playlist = db.session.merge(test_playlists)
+
+            # loading playlist initially
+            client.get(f"/start_playlist/{test_playlist.id}", follow_redirects=True)
+            with client.session_transaction() as session:
+                initial_current_song = session["current_song"]
+
+            response = client.get("/last_song", headers={"Referer": "/"}, follow_redirects=True)
+            with client.session_transaction() as session:
+                assert response.status_code == 200
+                assert session["current_song"] == initial_current_song
+
+def test_last_song_no_playlist(app, client, test_user, test_songs, test_playlists):
+    with test_app.app_context():
+        with test_app.test_request_context():
+            test_user = db.session.merge(test_user)
+            login_user(test_user)
+
+            test_songs = [db.session.merge(song) for song in test_songs]
+
+            test_playlist = db.session.merge(test_playlists)
+
+            response = client.get(f"last_song", headers={"Referer": "/"}, follow_redirects=True)
+
+            assert response.status_code == 200
+            assert b"Please load a playlist to back-skip songs" in response.data
 
 
+def test_last_song_success(app, client, test_user, test_songs, test_playlists):
+    with test_app.app_context():
+        with test_app.test_request_context():
+            test_user = db.session.merge(test_user)
+            login_user(test_user)
+
+            test_playlist = db.session.merge(test_playlists)
+
+            # loading playlist and skipping initial song
+            client.get(f"/start_playlist/{test_playlist.id}", follow_redirects=True)
+            with client.session_transaction() as session:
+                first_song = session["current_song"]
+            client.get("/next_song", follow_redirects=True)
+
+
+            response = client.get(f"last_song", headers={"Referer": "/"}, follow_redirects=True)
+
+            with client.session_transaction() as session:
+                assert response.status_code == 200
+                assert session["current_playlist"]["count"] == 0
+                assert session["current_song"] == first_song
 

@@ -165,7 +165,7 @@ def next_song():
                     }
                 app_info_log("User skipped song", song=prev_title, playlist=playlist.name)
 
-                return redirect(request.referrer)
+            return redirect(request.referrer)
 
     except Exception as e:
         error_logger.error(f"An error occurred while skipping a song - {e}", extra={"ip": request.remote_addr})
