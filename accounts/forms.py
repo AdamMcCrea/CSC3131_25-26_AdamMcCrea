@@ -11,7 +11,9 @@ class LoginForm(FlaskForm):
 
 
 class RegistrationForm(FlaskForm):
-    email = StringField(validators=[DataRequired(), Email(message="Email must be valid")])
+    email = StringField(
+        validators=[DataRequired(), Email(message="Email must be valid")]
+    )
     username = StringField(validators=[DataRequired()])
     password = PasswordField(validators=[DataRequired()])
     confirm_password = PasswordField(

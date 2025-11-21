@@ -11,6 +11,7 @@ from security.logger import critical_logger
 def home():
     return render_template("home.html")
 
+
 if __name__ == "__main__":
     # printing server url if flask fails to
     print(">>>Flask running on http://127.0.0.1:5000/")
@@ -24,4 +25,4 @@ if __name__ == "__main__":
             abort(500)
 
     port = int(os.environ.get("PORT", 5000))
-    app.run(host='0.0.0.0', port=port, debug=False)
+    app.run(host="0.0.0.0", port=port, debug=False)

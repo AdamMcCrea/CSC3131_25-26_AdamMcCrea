@@ -56,8 +56,10 @@ app.config["SECRET_KEY"] = "EXAMPLE, CHANGE LATER"
 app.config["SERVER_NAME"] = "127.0.0.1"
 
 # DB config
-app.config["SQLALCHEMY_DATABASE_URI"] = ("mysql+pymysql://avnadmin:AVNS_-epCjblUpmgvSMG_nqt@that-record-"
-                                         "adampatchettmccrea-615a.e.aivencloud.com:16458/defaultdb")
+app.config["SQLALCHEMY_DATABASE_URI"] = (
+    "mysql+pymysql://avnadmin:AVNS_-epCjblUpmgvSMG_nqt@that-record-"
+    "adampatchettmccrea-615a.e.aivencloud.com:16458/defaultdb"
+)
 app.config["DB_USER"] = "avnadmin"
 app.config["DB_PASS"] = "AVNS_-epCjblUpmgvSMG_nqt"
 app.config["DB_HOST"] = "that-record-adampatchettmccrea-615a.e.aivencloud.com"
@@ -71,7 +73,7 @@ login_manager.login_view = "accounts.login"
 # connecting to azure blob storage:
 storage = BlobServiceClient(
     account_url=f"https://that-record.blob.core.windows.net/",
-    credential= "sp=r&st=2025-11-13T09:58:43Z&se=2025-11-13T18:13:43Z&spr=https&sv=2024-11-04&sr=c&sig=yJzrhZf0U%2BEC5CbjUJ%2Ff7LwXJoW7tuyj6YTJBWKUbt4%3D"
+    credential="sp=r&st=2025-11-13T09:58:43Z&se=2025-11-13T18:13:43Z&spr=https&sv=2024-11-04&sr=c&sig=yJzrhZf0U%2BEC5CbjUJ%2Ff7LwXJoW7tuyj6YTJBWKUbt4%3D",
 )
 
 # setting up instrumentor on db:
@@ -79,7 +81,9 @@ db_engine = create_engine(app.config["SQLALCHEMY_DATABASE_URI"])
 db_instrumentor = SQLAlchemyInstrumentor()
 db_instrumentor.instrument(engine=db_engine)
 
-db = SQLAlchemy(engine_options={"pool_pre_ping": True}) # engine options parameter prevents server has gone away errors
+db = SQLAlchemy(
+    engine_options={"pool_pre_ping": True}
+)  # engine options parameter prevents server has gone away errors
 db.init_app(app)
 migrate = Migrate(app, db)
 
@@ -103,21 +107,29 @@ class User(db.Model, UserMixin):
     def verify_pass(self, given_password):
         return self.password == given_password
 
+
 @login_manager.user_loader
 def load_user(user_email: str):
 
     return User.query.get(str(user_email))
+
 
 class Song(db.Model):
     id = db.Column(db.Integer, primary_key=True, nullable=False)
     title = db.Column(db.String(100), nullable=False, unique=True)
     artist = db.Column(db.String(100), nullable=False)
     meaning = db.Column(db.String(1000), nullable=True)
-    image = db.Column(db.String(1000), nullable=True) # path to image will be very large because of shared storage urls
-    song = db.Column(db.String(1000), nullable=False) # path to song will be very large because of shared storage urls
+    image = db.Column(
+        db.String(1000), nullable=True
+    )  # path to image will be very large because of shared storage urls
+    song = db.Column(
+        db.String(1000), nullable=False
+    )  # path to song will be very large because of shared storage urls
     genre = db.Column(db.String(100), nullable=True)
 
-    playlists = db.relationship("Playlist", secondary = "playlist_songs", back_populates = "stored_songs")
+    playlists = db.relationship(
+        "Playlist", secondary="playlist_songs", back_populates="stored_songs"
+    )
 
     def get_all_ids(self):
         ids = [row.id for row in Song.query.all()]
@@ -125,9 +137,9 @@ class Song(db.Model):
 
     def __init__(self, title, artist, meaning, image, song, genre):
         existing_ids = Song.get_all_ids(self)
-        id = random.randint( 100000, 999999)
+        id = random.randint(100000, 999999)
         while id in existing_ids:
-            id = random.randint( 100000, 999999)
+            id = random.randint(100000, 999999)
 
         self.id = id
         self.title = title
@@ -139,13 +151,15 @@ class Song(db.Model):
 
 
 class Playlist(db.Model):
-    id = db.Column(db.Integer, primary_key = True, nullable=False)
+    id = db.Column(db.Integer, primary_key=True, nullable=False)
     name = db.Column(db.String(100), nullable=False)
-    user_email = db.Column(db.String(100), db.ForeignKey("user.email"), nullable = False)
+    user_email = db.Column(db.String(100), db.ForeignKey("user.email"), nullable=False)
 
-    user = db.relationship('User', back_populates='playlists')
+    user = db.relationship("User", back_populates="playlists")
 
-    stored_songs = db.relationship("Song", secondary = "playlist_songs", back_populates = "playlists")
+    stored_songs = db.relationship(
+        "Song", secondary="playlist_songs", back_populates="playlists"
+    )
 
     def get_all_ids(self):
         ids = [row.id for row in Playlist.query.all()]
@@ -153,7 +167,7 @@ class Playlist(db.Model):
 
     def __init__(self, name, user_email):
         existing_ids = Playlist.get_all_ids(self)
-        id = random.randint( 100000, 999999)
+        id = random.randint(100000, 999999)
         while id in existing_ids:
             id = random.randint(100000, 999999)
 
@@ -161,11 +175,16 @@ class Playlist(db.Model):
         self.name = name
         self.user_email = user_email
 
+
 # linking table between Playlist and Song
-playlist_songs = db.Table("playlist_songs",
-                          db.Column("playlist_id", db.Integer, db.ForeignKey("playlist.id"), primary_key = True),
-                          db.Column("song_id", db.Integer, db.ForeignKey("song.id"), primary_key = True),
-                          db.Column("position", db.Integer))
+playlist_songs = db.Table(
+    "playlist_songs",
+    db.Column(
+        "playlist_id", db.Integer, db.ForeignKey("playlist.id"), primary_key=True
+    ),
+    db.Column("song_id", db.Integer, db.ForeignKey("song.id"), primary_key=True),
+    db.Column("position", db.Integer),
+)
 
 # blueprint handling
 from accounts.views import accounts_bp
@@ -175,6 +194,7 @@ from playlists.views import playlists_bp
 app.register_blueprint(accounts_bp)
 app.register_blueprint(songs_bp)
 app.register_blueprint(playlists_bp)
+
 
 @app.cli.command(name="seed")
 def seed():
@@ -187,52 +207,81 @@ def seed():
 
         click.echo(">>> DB rebuilt")
 
-        #add songs to db
+        # add songs to db
         try:
-            WHATEVER_I_PLEASE = Song("WHATEVER I PLEASE", "Chris Wolverine Matthew",
-                                     "A Braggadocios rap about taking everything life has to offer in order to "
-                                     "live well, often by force",
-                                    "https://thatrecord.blob.core.windows.net/static/covers/Whatever%20I%20please%20cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=eanvQI%2FnFIMUN4fFjeusY0WzjxfBq85FNX6kKrMmzZA%3D",
-                                     "https://thatrecord.blob.core.windows.net/static/songs/Chris%20Wolverine%20Matthew%20-%20WHATEVER%20I%20PLEASE.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=vFKja%2FQl8HDtdb7ew7oC6%2FTB%2F2AHixF4CEIWlMZ1P%2FM%3D"
-                                     , "Hip Hop")
+            WHATEVER_I_PLEASE = Song(
+                "WHATEVER I PLEASE",
+                "Chris Wolverine Matthew",
+                "A Braggadocios rap about taking everything life has to offer in order to "
+                "live well, often by force",
+                "https://thatrecord.blob.core.windows.net/static/covers/Whatever%20I%20please%20cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=eanvQI%2FnFIMUN4fFjeusY0WzjxfBq85FNX6kKrMmzZA%3D",
+                "https://thatrecord.blob.core.windows.net/static/songs/Chris%20Wolverine%20Matthew%20-%20WHATEVER%20I%20PLEASE.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=vFKja%2FQl8HDtdb7ew7oC6%2FTB%2F2AHixF4CEIWlMZ1P%2FM%3D",
+                "Hip Hop",
+            )
 
-            next_stop_planet_earth = Song("Next Stop Planet Earth", "Dirk Dehler",
-                                          "A sci-fi instrumental that inhibits feelings of space travel",
-                                          "https://thatrecord.blob.core.windows.net/static/covers/Next%20Stop%20Planet%20Earth%20Cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=l%2FrcqOYn0PaZblcfZo7YYt3YP9Uyxc4TeYBMRN82IoE%3D",
-                                          "https://thatrecord.blob.core.windows.net/static/songs/Dirk%20Dehler%20-%20Next%20Stop%20Planet%20Earth.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=Zh8nxZx9h02n7Wbxwzi1UuUSnaAlkAjPIEAPBA%2FiZ%2F4%3D"
-                                          , "Electronic")
+            next_stop_planet_earth = Song(
+                "Next Stop Planet Earth",
+                "Dirk Dehler",
+                "A sci-fi instrumental that inhibits feelings of space travel",
+                "https://thatrecord.blob.core.windows.net/static/covers/Next%20Stop%20Planet%20Earth%20Cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=l%2FrcqOYn0PaZblcfZo7YYt3YP9Uyxc4TeYBMRN82IoE%3D",
+                "https://thatrecord.blob.core.windows.net/static/songs/Dirk%20Dehler%20-%20Next%20Stop%20Planet%20Earth.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=Zh8nxZx9h02n7Wbxwzi1UuUSnaAlkAjPIEAPBA%2FiZ%2F4%3D",
+                "Electronic",
+            )
 
-            bring_dat = Song("Bring Dat", "Ketsa", "", "",
-                             "https://thatrecord.blob.core.windows.net/static/songs/Ketsa%20-%20Bring%20Dat.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=wlojrkWtwD4nz8cPubQFRQHHWU6JWB8iqoj8ngMZdVw%3D",
-                             "Hip Hop")
+            bring_dat = Song(
+                "Bring Dat",
+                "Ketsa",
+                "",
+                "",
+                "https://thatrecord.blob.core.windows.net/static/songs/Ketsa%20-%20Bring%20Dat.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=wlojrkWtwD4nz8cPubQFRQHHWU6JWB8iqoj8ngMZdVw%3D",
+                "Hip Hop",
+            )
 
-            raboday_savon = Song("Raboday Savon lave", "Kreyol Mizik", "",
-                                 "https://thatrecord.blob.core.windows.net/static/covers/Raboday%20Savon%20lane%20cover.jpg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=u8vOKTBq2bi9EVGKZmnDUS4YNi%2FSNqQArtX6j76og%2FQ%3D",
-                                 "https://thatrecord.blob.core.windows.net/static/songs/Kreyol%20Mizik%20-%20Raboday%20Savon%20lave.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=R6vVeey1MsheQhpVUan3M0DH65%2FTBUiiJ02S983lLWY%3D"
-                                 , "Electronic")
+            raboday_savon = Song(
+                "Raboday Savon lave",
+                "Kreyol Mizik",
+                "",
+                "https://thatrecord.blob.core.windows.net/static/covers/Raboday%20Savon%20lane%20cover.jpg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=u8vOKTBq2bi9EVGKZmnDUS4YNi%2FSNqQArtX6j76og%2FQ%3D",
+                "https://thatrecord.blob.core.windows.net/static/songs/Kreyol%20Mizik%20-%20Raboday%20Savon%20lave.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=R6vVeey1MsheQhpVUan3M0DH65%2FTBUiiJ02S983lLWY%3D",
+                "Electronic",
+            )
 
-            no_kings_royal_slaps = Song("No Kings Royal Slaps", "LOPKERJO",
-                                        "A satirical rock song mocking Donald Trump's alleged 'authoritarian' policies, "
-                                        "with references to the no kings protests in NYC",
-                                        "https://thatrecord.blob.core.windows.net/static/covers/No%20Kings%20Royal%20Slaps%20Cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=FkRR%2F0v89I5J5eb5hgbDo%2BrbyQ7SanK2wf9Ds8uTf64%3D",
-                                        "https://thatrecord.blob.core.windows.net/static/songs/LOPKERJO%20-%20No%20Kings%20Royal%20Slaps.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=qjhYaK74MHP1u5YaXN7lz6inYf5vcIpsWltmYXGCXdY%3D", "Rock")
+            no_kings_royal_slaps = Song(
+                "No Kings Royal Slaps",
+                "LOPKERJO",
+                "A satirical rock song mocking Donald Trump's alleged 'authoritarian' policies, "
+                "with references to the no kings protests in NYC",
+                "https://thatrecord.blob.core.windows.net/static/covers/No%20Kings%20Royal%20Slaps%20Cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=FkRR%2F0v89I5J5eb5hgbDo%2BrbyQ7SanK2wf9Ds8uTf64%3D",
+                "https://thatrecord.blob.core.windows.net/static/songs/LOPKERJO%20-%20No%20Kings%20Royal%20Slaps.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=qjhYaK74MHP1u5YaXN7lz6inYf5vcIpsWltmYXGCXdY%3D",
+                "Rock",
+            )
 
-            shine = Song("Shine", "Tiga Maine", "",
-                        "https://thatrecord.blob.core.windows.net/static/covers/Shine%20Cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=whKt3ePeFR5DWD18OAsi9FU25L2JX6bqrhAvW%2FLJ2Rc%3D",
-                         "https://thatrecord.blob.core.windows.net/static/songs/Tiga%20Maine%20-%20Shine%20(ft.%20Mseventy%20DeeTee).mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=hVbaVwnEedtjBnqBhRbYdyELg2mzDH63gKDbQbtUCfY%3D"
-                         , "Hip Hop")
+            shine = Song(
+                "Shine",
+                "Tiga Maine",
+                "",
+                "https://thatrecord.blob.core.windows.net/static/covers/Shine%20Cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=whKt3ePeFR5DWD18OAsi9FU25L2JX6bqrhAvW%2FLJ2Rc%3D",
+                "https://thatrecord.blob.core.windows.net/static/songs/Tiga%20Maine%20-%20Shine%20(ft.%20Mseventy%20DeeTee).mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=hVbaVwnEedtjBnqBhRbYdyELg2mzDH63gKDbQbtUCfY%3D",
+                "Hip Hop",
+            )
 
-            db.session.add_all([WHATEVER_I_PLEASE, next_stop_planet_earth, bring_dat, raboday_savon,
-                                no_kings_royal_slaps, shine])
+            db.session.add_all(
+                [
+                    WHATEVER_I_PLEASE,
+                    next_stop_planet_earth,
+                    bring_dat,
+                    raboday_savon,
+                    no_kings_royal_slaps,
+                    shine,
+                ]
+            )
 
             db.session.commit()
             critical_logger.critical("Database Seeded, all user accounts removed")
             click.echo(">>> Songs successfully added to DB")
 
         except Exception as e:
-            click.echo(f">>> Unable to add songs to DB: {e}\n\nSongs may have been added already, or an error occurred")
+            click.echo(
+                f">>> Unable to add songs to DB: {e}\n\nSongs may have been added already, or an error occurred"
+            )
             error_logger.error("Failed to seed database")
-
-
-
-

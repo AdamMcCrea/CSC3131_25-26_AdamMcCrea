@@ -7,4 +7,3 @@ class SongSearch(FlaskForm):
     search = StringField(validators=[DataRequired()])
 
     submit = SubmitField()
-
