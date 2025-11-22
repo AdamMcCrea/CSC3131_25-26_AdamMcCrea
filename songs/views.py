@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, flash, request, session, url_for, abort
+from flask import Blueprint, render_template, flash, request, session, abort
 from flask_login import login_required
 from sqlalchemy import or_
 from werkzeug.utils import redirect
@@ -12,7 +12,7 @@ songs_bp = Blueprint("songs", __name__, template_folder="templates")
 @songs_bp.route("/songs", methods=["GET", "POST"])
 @login_required
 def songs():
-    from config import Song, Playlist, db
+    from config import Song
 
     try:
         form = SongSearch()
@@ -92,7 +92,7 @@ def save(song_id, playlist_id):
 @songs_bp.route("/play/<song_id>", methods=["GET"])
 @login_required
 def play(song_id):
-    from config import Song, Playlist, db
+    from config import Song
 
     try:
         song = Song.query.filter(Song.id == song_id).first()

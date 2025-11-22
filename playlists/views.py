@@ -11,7 +11,7 @@ playlists_bp = Blueprint("playlists", __name__, template_folder="templates")
 @playlists_bp.route("/playlists", methods=["GET", "POST"])
 @login_required
 def playlists():
-    from config import Playlist, db, Song
+    from config import Playlist, db
 
     try:
         playlists = Playlist.query.filter(
@@ -60,7 +60,7 @@ def playlists():
 @playlists_bp.route("/playlist_details/<playlist_id>", methods=["GET", "POST"])
 @login_required
 def playlist_details(playlist_id):
-    from config import Playlist, db, Song
+    from config import Playlist
 
     try:
         playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
@@ -82,7 +82,7 @@ def playlist_details(playlist_id):
 @playlists_bp.route("/delete_playlist/<playlist_id>", methods=["GET", "POST"])
 @login_required
 def delete_playlist(playlist_id):
-    from config import Playlist, db, Song
+    from config import Playlist, db
 
     try:
         playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
@@ -130,7 +130,7 @@ def remove_song(song_id, playlist_id):
 @playlists_bp.route("/start_playlist/<playlist_id>", methods=["GET", "POST"])
 @login_required
 def start_playlist(playlist_id):
-    from config import Playlist, db, Song
+    from config import Playlist
 
     try:
         playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
@@ -182,7 +182,7 @@ def start_playlist(playlist_id):
 
 @playlists_bp.route("/next_song", methods=["GET", "POST"])
 def next_song():
-    from config import Playlist, db, Song
+    from config import Playlist
 
     try:
         if current_user.is_authenticated:
@@ -237,7 +237,7 @@ def next_song():
 
 @playlists_bp.route("/last_song", methods=["GET", "POST"])
 def last_song():
-    from config import Playlist, db, Song
+    from config import Playlist
 
     try:
         if current_user.is_authenticated:

@@ -21,6 +21,10 @@ from werkzeug.middleware.dispatcher import DispatcherMiddleware
 
 from security.logger import error_logger, critical_logger
 
+from accounts.views import accounts_bp
+from songs.views import songs_bp
+from playlists.views import playlists_bp
+
 app = Flask(__name__, template_folder="./templates")
 
 # TODO
@@ -72,8 +76,9 @@ login_manager.login_view = "accounts.login"
 
 # connecting to azure blob storage:
 storage = BlobServiceClient(
-    account_url=f"https://that-record.blob.core.windows.net/",
-    credential="sp=r&st=2025-11-13T09:58:43Z&se=2025-11-13T18:13:43Z&spr=https&sv=2024-11-04&sr=c&sig=yJzrhZf0U%2BEC5CbjUJ%2Ff7LwXJoW7tuyj6YTJBWKUbt4%3D",
+    account_url="https://that-record.blob.core.windows.net/",
+    credential="sp=r&st=2025-11-13T09:58:43Z&se=2025-11-13T18:13:43Z&spr=https&sv=2024-11-04&sr=c&sig=yJzrhZf0U%2BEC5C"
+               "bjUJ%2Ff7LwXJoW7tuyj6YTJBWKUbt4%3D",
 )
 
 # setting up instrumentor on db:
@@ -186,10 +191,7 @@ playlist_songs = db.Table(
     db.Column("position", db.Integer),
 )
 
-# blueprint handling
-from accounts.views import accounts_bp
-from songs.views import songs_bp
-from playlists.views import playlists_bp
+# blueprint registering
 
 app.register_blueprint(accounts_bp)
 app.register_blueprint(songs_bp)
@@ -214,8 +216,11 @@ def seed():
                 "Chris Wolverine Matthew",
                 "A Braggadocios rap about taking everything life has to offer in order to "
                 "live well, often by force",
-                "https://thatrecord.blob.core.windows.net/static/covers/Whatever%20I%20please%20cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=eanvQI%2FnFIMUN4fFjeusY0WzjxfBq85FNX6kKrMmzZA%3D",
-                "https://thatrecord.blob.core.windows.net/static/songs/Chris%20Wolverine%20Matthew%20-%20WHATEVER%20I%20PLEASE.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=vFKja%2FQl8HDtdb7ew7oC6%2FTB%2F2AHixF4CEIWlMZ1P%2FM%3D",
+                "https://thatrecord.blob.core.windows.net/static/covers/Whatever%20I%20please%20cover.jpeg?si=that"
+                "-record-song-access&sv=2024-11-04&sr=b&sig=eanvQI%2FnFIMUN4fFjeusY0WzjxfBq85FNX6kKrMmzZA%3D",
+                "https://thatrecord.blob.core.windows.net/static/songs/Chris%20Wolverine%20Matthew%20-%20WHATEVER%"
+                "20I%20PLEASE.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=vFKja%2FQl8HDtdb7ew7oC6%2FTB%2F2AHi"
+                "xF4CEIWlMZ1P%2FM%3D",
                 "Hip Hop",
             )
 
@@ -223,8 +228,11 @@ def seed():
                 "Next Stop Planet Earth",
                 "Dirk Dehler",
                 "A sci-fi instrumental that inhibits feelings of space travel",
-                "https://thatrecord.blob.core.windows.net/static/covers/Next%20Stop%20Planet%20Earth%20Cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=l%2FrcqOYn0PaZblcfZo7YYt3YP9Uyxc4TeYBMRN82IoE%3D",
-                "https://thatrecord.blob.core.windows.net/static/songs/Dirk%20Dehler%20-%20Next%20Stop%20Planet%20Earth.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=Zh8nxZx9h02n7Wbxwzi1UuUSnaAlkAjPIEAPBA%2FiZ%2F4%3D",
+                "https://thatrecord.blob.core.windows.net/static/covers/Next%20Stop%20Planet%20Earth%20Cover.jpeg"
+                "?si=that-record-song-access&sv=2024-11-04&sr=b&sig=l%2FrcqOYn0PaZblcfZo7YYt3YP9Uyxc4TeYBMRN82IoE%3D",
+                "https://thatrecord.blob.core.windows.net/static/songs/Dirk%20Dehler%20-%20Next%20Stop%20Planet%20"
+                "Earth.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=Zh8nxZx9h02n7Wbxwzi1UuUSnaAlkAjPIEAPBA%2Fi"
+                "Z%2F4%3D",
                 "Electronic",
             )
 
@@ -233,7 +241,8 @@ def seed():
                 "Ketsa",
                 "",
                 "",
-                "https://thatrecord.blob.core.windows.net/static/songs/Ketsa%20-%20Bring%20Dat.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=wlojrkWtwD4nz8cPubQFRQHHWU6JWB8iqoj8ngMZdVw%3D",
+                "https://thatrecord.blob.core.windows.net/static/songs/Ketsa%20-%20Bring%20Dat.mp3?si=that-record-"
+                "song-access&sv=2024-11-04&sr=b&sig=wlojrkWtwD4nz8cPubQFRQHHWU6JWB8iqoj8ngMZdVw%3D",
                 "Hip Hop",
             )
 
@@ -241,8 +250,11 @@ def seed():
                 "Raboday Savon lave",
                 "Kreyol Mizik",
                 "",
-                "https://thatrecord.blob.core.windows.net/static/covers/Raboday%20Savon%20lane%20cover.jpg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=u8vOKTBq2bi9EVGKZmnDUS4YNi%2FSNqQArtX6j76og%2FQ%3D",
-                "https://thatrecord.blob.core.windows.net/static/songs/Kreyol%20Mizik%20-%20Raboday%20Savon%20lave.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=R6vVeey1MsheQhpVUan3M0DH65%2FTBUiiJ02S983lLWY%3D",
+                "https://thatrecord.blob.core.windows.net/static/covers/Raboday%20Savon%20lane%20cover.jpg?si=tha"
+                "t-record-song-access&sv=2024-11-04&sr=b&sig=u8vOKTBq2bi9EVGKZmnDUS4YNi%2FSNqQArtX6j76og%2FQ%3D",
+                "https://thatrecord.blob.core.windows.net/static/songs/Kreyol%20Mizik%20-%20Raboday%20Savon%20lave"
+                ".mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=R6vVeey1MsheQhpVUan3M0DH65%2FTBUiiJ02S983lL"
+                "WY%3D",
                 "Electronic",
             )
 
@@ -251,8 +263,10 @@ def seed():
                 "LOPKERJO",
                 "A satirical rock song mocking Donald Trump's alleged 'authoritarian' policies, "
                 "with references to the no kings protests in NYC",
-                "https://thatrecord.blob.core.windows.net/static/covers/No%20Kings%20Royal%20Slaps%20Cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=FkRR%2F0v89I5J5eb5hgbDo%2BrbyQ7SanK2wf9Ds8uTf64%3D",
-                "https://thatrecord.blob.core.windows.net/static/songs/LOPKERJO%20-%20No%20Kings%20Royal%20Slaps.mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=qjhYaK74MHP1u5YaXN7lz6inYf5vcIpsWltmYXGCXdY%3D",
+                "https://thatrecord.blob.core.windows.net/static/covers/No%20Kings%20Royal%20Slaps%20Cover.jpeg?s"
+                "i=that-record-song-access&sv=2024-11-04&sr=b&sig=FkRR%2F0v89I5J5eb5hgbDo%2BrbyQ7SanK2wf9Ds8uTf64%3D",
+                "https://thatrecord.blob.core.windows.net/static/songs/LOPKERJO%20-%20No%20Kings%20Royal%20Slaps.mp"
+                "3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=qjhYaK74MHP1u5YaXN7lz6inYf5vcIpsWltmYXGCXdY%3D",
                 "Rock",
             )
 
@@ -260,8 +274,11 @@ def seed():
                 "Shine",
                 "Tiga Maine",
                 "",
-                "https://thatrecord.blob.core.windows.net/static/covers/Shine%20Cover.jpeg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=whKt3ePeFR5DWD18OAsi9FU25L2JX6bqrhAvW%2FLJ2Rc%3D",
-                "https://thatrecord.blob.core.windows.net/static/songs/Tiga%20Maine%20-%20Shine%20(ft.%20Mseventy%20DeeTee).mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=hVbaVwnEedtjBnqBhRbYdyELg2mzDH63gKDbQbtUCfY%3D",
+                "https://thatrecord.blob.core.windows.net/static/covers/Shine%20Cover.jpeg?si=that-record-song-ac"
+                "cess&sv=2024-11-04&sr=b&sig=whKt3ePeFR5DWD18OAsi9FU25L2JX6bqrhAvW%2FLJ2Rc%3D",
+                "https://thatrecord.blob.core.windows.net/static/songs/Tiga%20Maine%20-%20Shine%20(ft.%20Mseventy%"
+                "20DeeTee).mp3?si=that-record-song-access&sv=2024-11-04&sr=b&sig=hVbaVwnEedtjBnqBhRbYdyELg2mzDH63gKDbQb"
+                "tUCfY%3D",
                 "Hip Hop",
             )
 

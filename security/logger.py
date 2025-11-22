@@ -14,7 +14,8 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG_DIR = os.path.join(PROJECT_ROOT, "logs")
 
 # creating formats so logs can be processed by JSON
-app_log_fields = "%(asctime)s %(levelname)s %(module)s %(funcName)s %(process)s %(message)s %(user)s %(song)s %(playlist)s %(ip)s"
+app_log_fields = ("%(asctime)s %(levelname)s %(module)s %(funcName)s %(process)s %(message)s %(user)s %(song)s "
+                  "%(playlist)s %(ip)s")
 app_formatter = JsonFormatter(app_log_fields, datefmt="%Y-%m-%dT%H:%M:%S")
 
 err_log_fields = (
@@ -28,7 +29,8 @@ crit_log_fields = (
 
 crit_formatter = JsonFormatter(crit_log_fields, datefmt="%Y-%m-%dT%H:%M:%S")
 
-# setting up 3 loggers, to handle: general app diagnostics up to warning, errors in server side code, and critical events that require immediate action
+# setting up 3 loggers, to handle: general app diagnostics up to warning, errors in server side code,
+# and critical events that require immediate action
 app_logger = logging.getLogger("app_logger")
 app_logger_file = os.path.join(LOG_DIR, "app.log")
 app_logger.setLevel(logging.INFO)

@@ -3,7 +3,7 @@ import os
 from flask import render_template, abort
 from sqlalchemy import text
 
-from config import app, db, User
+from config import app, db
 from security.logger import critical_logger
 
 
@@ -20,8 +20,8 @@ if __name__ == "__main__":
         try:
             result = db.session.execute(text("SELECT NOW();")).fetchone()
             print("Database connected:", result[0])
-        except:
-            critical_logger.critical("Database failed to connect")
+        except Exception as e:
+            critical_logger.critical(f"Database failed to connect - {e}")
             abort(500)
 
     port = int(os.environ.get("PORT", 5000))
