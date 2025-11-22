@@ -42,14 +42,39 @@ jobs:
             .
             !antenv/
 
+  deploy-staging:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+        - name: Download artifact from build job
+          uses: actions/download-artifact@v4
+          with:
+            name: python-app
+
+        - name: Deploy to Azure Web App - Staging
+          uses: azure/webapps-deploy@v3
+          with:
+            app-name: 'that-record'
+            slot-name: 'staging'
+            publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_4066B556947C4F7498E518483DAB7842 }}
+
+  approval:
+    runs-on: ubuntu-latest
+    needs: deploy-staging
+    if: false
+    steps:
+      - name: "Await manual approval before production"
+        uses: hmarr/auto-approve-action@v2
+
       # 🚫 Opting Out of Oryx Build
       # If you prefer to disable the Oryx build process during deployment, follow these steps:
       # 1. Remove the SCM_DO_BUILD_DURING_DEPLOYMENT app setting from your Azure App Service Environment variables.
       # 2. Refer to sample workflows for alternative deployment strategies: https://github.com/Azure/actions-workflow-samples/tree/master/AppService
 
-  deploy:
+  deploy-production:
     runs-on: ubuntu-latest
-    needs: build
+    needs: [build, deploy-staging, approval]
 
     steps:
       - name: Download artifact from build job
