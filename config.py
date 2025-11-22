@@ -48,7 +48,7 @@ metrics.set_meter_provider(meter_provider)
 metrics_app = make_wsgi_app()
 
 # this prevents metrics app overtaking normal flask app, metrics now shown at /metrics
-app.wsgi_app = DispatcherMiddleware(app.wsgi_app, {"/metrics": metrics_app})
+app.wsgi_app = DispatcherMiddleware(app.wsgi_app, {"/metrics": metrics_app})  # type: ignore
 
 # instrumenting app
 flask_instrumentor = FlaskInstrumentor()
@@ -78,7 +78,7 @@ login_manager.login_view = "accounts.login"
 storage = BlobServiceClient(
     account_url="https://that-record.blob.core.windows.net/",
     credential="sp=r&st=2025-11-13T09:58:43Z&se=2025-11-13T18:13:43Z&spr=https&sv=2024-11-04&sr=c&sig=yJzrhZf0U%2BEC5C"
-               "bjUJ%2Ff7LwXJoW7tuyj6YTJBWKUbt4%3D",
+    "bjUJ%2Ff7LwXJoW7tuyj6YTJBWKUbt4%3D",
 )
 
 # setting up instrumentor on db:
@@ -93,7 +93,7 @@ db.init_app(app)
 migrate = Migrate(app, db)
 
 
-class User(db.Model, UserMixin):
+class User(db.Model, UserMixin):  # type: ignore
     email = db.Column(db.String(100), primary_key=True, nullable=False)
     username = db.Column(db.String(50), nullable=False)
     password = db.Column(db.String(120), nullable=False)
@@ -119,7 +119,7 @@ def load_user(user_email: str):
     return User.query.get(str(user_email))
 
 
-class Song(db.Model):
+class Song(db.Model):  # type: ignore
     id = db.Column(db.Integer, primary_key=True, nullable=False)
     title = db.Column(db.String(100), nullable=False, unique=True)
     artist = db.Column(db.String(100), nullable=False)
@@ -155,7 +155,7 @@ class Song(db.Model):
         self.genre = genre
 
 
-class Playlist(db.Model):
+class Playlist(db.Model):  # type: ignore
     id = db.Column(db.Integer, primary_key=True, nullable=False)
     name = db.Column(db.String(100), nullable=False)
     user_email = db.Column(db.String(100), db.ForeignKey("user.email"), nullable=False)

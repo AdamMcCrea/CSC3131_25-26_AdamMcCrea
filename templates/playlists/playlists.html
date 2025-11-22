@@ -63,21 +63,21 @@
 <div class="form-area">
   <form method="POST" class="add-form">
     {{ form.hidden_tag() }}
-      <div> Enter new playlist name {{ form.name }}</div>
+    <div>Enter new playlist name {{ form.name }}</div>
     {{ form.submit(class="search-btn", value="Go") }}
   </form>
 </div>
 {% if playlists %}
-  <div class="playlist-container">
-    {% for playlist in playlists %}
-      <div class="playlist-box" onclick="location.href='{{ url_for('playlists.playlist_details', playlist_id=playlist.id) }}'">
-        {{ playlist.name }}
-      </div>
-    {% endfor %}
+<div class="playlist-container">
+  {% for playlist in playlists %}
+  <div
+    class="playlist-box"
+    onclick="location.href='{{ url_for('playlists.playlist_details', playlist_id=playlist.id) }}'"
+  >
+    {{ playlist.name }}
   </div>
+  {% endfor %}
+</div>
 {% else %}
-  <div>You have no playlists</div>
-{% endif %}
-
-
-{% endblock %}
+<div>You have no playlists</div>
+{% endif %} {% endblock %}

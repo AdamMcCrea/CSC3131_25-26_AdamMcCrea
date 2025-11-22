@@ -1,170 +1,198 @@
 {% extends "base.html" %} {% block content %}
 <style>
-      .song-container {
-        width: 150px;
-        padding: 1.5rem;
-        background-color: #e6e6fa;
-        border: 1px solid #dee2e6;
-        border-radius: 0.5rem;
-        box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
+    .song-container {
+      width: 150px;
+      padding: 1.5rem;
+      background-color: #e6e6fa;
+      border: 1px solid #dee2e6;
+      border-radius: 0.5rem;
+      box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      gap: 10px;
+    }
+    .song-container img {
+      width: 100%;
+      height: 150px;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .song-title {
+      font-size: 1.5rem;
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .song-title div {
+      flex: 1;
+      text-align: center;
+    }
+    .song-artist {
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .song-artist div {
+      flex: 1;
+      text-align: center;
+    }
+    .song-description {
+      font-family: sans-serif;
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      color: #333;
+      text-align: center;
+    }
+    .song-genre {
+      font-family: 'Orbitron', sans-serif;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-align: center;
+      color: #555;
+    }
+    .songs-wrapper {
         display: flex;
         flex-direction: column;
         align-items: center;
-        cursor: pointer;
-        gap: 10px;
-      }
-      .song-container img {
-        width: 100%;
-        height: 150px;
-        border-radius: 0.5rem;
-        margin-bottom: 1rem;
-      }
-      .song-title {
-        font-size: 1.5rem;
-        font-family: 'Orbitron', sans-serif;
-        display: flex;
-        justify-content: space-between;
-        width: 100%;
-        font-weight: bold;
-        display: block;
-        margin-bottom: 0.25rem;
-      }
-      .song-title div {
-        flex: 1;
-        text-align: center;
-      }
-      .song-artist {
-        font-family: 'Orbitron', sans-serif;
-        display: flex;
-        justify-content: space-between;
-        width: 100%;
-        display: block;
-        margin-bottom: 0.25rem;
-      }
-      .song-artist div {
-        flex: 1;
-        text-align: center;
-      }
-      .song-description {
-        font-family: sans-serif;
-        margin-top: 0.5rem;
-        font-size: 0.7rem;
-        color: #333;
-        text-align: center;
-      }
-      .song-genre {
-        font-family: 'Orbitron', sans-serif;
-        margin-top: 0.5rem;
-        font-size: 0.95rem;
-        font-weight: bold;
-        text-align: center;
-        color: #555;
-      }
-      .songs-wrapper {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 1.5rem;
-          margin-top: 2rem;
-      }
-      .song-container:hover {
-        background-color: #b19cd9;
-        transform: scale(1.05);
-      }
-    .playlist-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 1rem 2rem;
-      position: relative;
+        gap: 1.5rem;
+        margin-top: 2rem;
     }
-    .deleteBtn {
-      background-color: #ffcccc;
+    .song-container:hover {
+      background-color: #b19cd9;
+      transform: scale(1.05);
+    }
+  .playlist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 2rem;
+    position: relative;
+  }
+  .deleteBtn {
+    background-color: #ffcccc;
+    color: black;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    font-family: sans-serif
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 1px solid #ff9999;
+  }
+  .deleteBtn:hover {
+    background-color: #ff6666;
+  }
+  .removeBtn {
+    background-color: #ffcccc;
+    color: black;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    font-family: sans-serif
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 1px solid #ff9999;
+  }
+  .deleteBtn:hover {
+    background-color: #ff6666;
+  }
+  .loadBtn {
+      display: block;
+      margin: 1rem auto 2rem auto; /* top, horizontal center, bottom */
+      padding: 0.5rem 1.5rem;
+      background-color: #ffe5b4;
       color: black;
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
       font-weight: bold;
-      font-family: sans-serif
+      font-family: 'Orbitron', sans-serif;
       text-decoration: none;
-      transition: all 0.2s ease;
       border: 1px solid #ff9999;
-    }
-    .deleteBtn:hover {
-      background-color: #ff6666;
-    }
-    .removeBtn {
-      background-color: #ffcccc;
-      color: black;
-      padding: 0.5rem 1rem;
       border-radius: 8px;
-      font-weight: bold;
-      font-family: sans-serif
-      text-decoration: none;
-      transition: all 0.2s ease;
-      border: 1px solid #ff9999;
-    }
-    .deleteBtn:hover {
-      background-color: #ff6666;
-    }
-    .loadBtn {
-        display: block;
-        margin: 1rem auto 2rem auto; /* top, horizontal center, bottom */
-        padding: 0.5rem 1.5rem;
-        background-color: #ffe5b4;
-        color: black;
-        font-weight: bold;
-        font-family: 'Orbitron', sans-serif;
-        text-decoration: none;
-        border: 1px solid #ff9999;
-        border-radius: 8px;
-        transition: background-color 0.2s ease;
-        text-align: center;
-        max-width: 150px;
-    }
+      transition: background-color 0.2s ease;
+      text-align: center;
+      max-width: 150px;
+  }
 
-    .loadBtn:hover {
-        background-color: #ffcc80; /* darker orange on hover */
-    }
-
+  .loadBtn:hover {
+      background-color: #ffcc80; /* darker orange on hover */
+  }
 </style>
 <div class="playlist-header">
-    <h1 style="text-align: center; font-weight: bold; font-family: 'Orbitron', sans-serif; flex: 1;">{{name}}</h1>
-    <a href = "{{url_for('playlists.delete_playlist', playlist_id = id)}}" class="deleteBtn"><h2>Delete Playlist</h2></a>
+  <h1
+    style="
+      text-align: center;
+      font-weight: bold;
+      font-family: 'Orbitron', sans-serif;
+      flex: 1;
+    "
+  >
+    {{name}}
+  </h1>
+  <a
+    href="{{url_for('playlists.delete_playlist', playlist_id = id)}}"
+    class="deleteBtn"
+  >
+    <h2>Delete Playlist</h2>
+  </a>
 </div>
 
-<a href="{{url_for('playlists.start_playlist', playlist_id=id)}}" class="loadBtn">Load</a>
+<a
+  href="{{url_for('playlists.start_playlist', playlist_id=id)}}"
+  class="loadBtn"
+>
+  Load
+</a>
 
 {% if not songs %}
-    <h3 style="text-align: center; font-family: sans-serif;">No Songs in Playlist</h3>
+<h3 style="text-align: center; font-family: sans-serif">
+  No Songs in Playlist
+</h3>
 {% else %}
-    <div class="songs-wrapper">
-        {% for song in songs %}
-            <div class="song-container" onclick="location.href='{{ url_for('songs.play', song_id = song.id) }}'">
-            {% if song.image %}
-                <img src = "{{ song.image }}" alt = "Song Image" >
-            {% else %}
-                <img src = "https://thatrecord.blob.core.windows.net/static/covers/placeholder.jpg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=pjaLtHwsxEM4OJDLBbuxrcHRpRGS3GRJUAHAkhBoOlk%3D" alt = "Song Image" >
-            {% endif %}
-              <div class="song-title">
-                  <div>{{ song.title }}</div>
-              </div>
-            <div class="song-artist">
-                  <div>{{ song.artist }}</div>
-            </div>
-            {% if song.meaning %}
-                <div class="song-description"> {{ song.meaning }}</div>
-            {% else %}
-                <div class="song-description"> No meaning is available</div>
-            {% endif %}
-            <div class="song-genre">
-                <div>{{ song.genre }}</div>
-            </div>
-            <div class="removeBtn">
-                <a href="{{ url_for('playlists.remove_song', song_id=song.id, playlist_id=id) }}">Remove</a>
-            </div>
-        </div>
-        {% endfor %}
+<div class="songs-wrapper">
+  {% for song in songs %}
+  <div
+    class="song-container"
+    onclick="location.href='{{ url_for('songs.play', song_id = song.id) }}'"
+  >
+    {% if song.image %}
+    <img src="{{ song.image }}" alt="Song Image" />
+    {% else %}
+    <img
+      src="https://thatrecord.blob.core.windows.net/static/covers/placeholder.jpg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=pjaLtHwsxEM4OJDLBbuxrcHRpRGS3GRJUAHAkhBoOlk%3D"
+      alt="Song Image"
+    />
+    {% endif %}
+    <div class="song-title">
+      <div>{{ song.title }}</div>
     </div>
-{% endif %}
-
-{% endblock %}
+    <div class="song-artist">
+      <div>{{ song.artist }}</div>
+    </div>
+    {% if song.meaning %}
+    <div class="song-description">{{ song.meaning }}</div>
+    {% else %}
+    <div class="song-description">No meaning is available</div>
+    {% endif %}
+    <div class="song-genre">
+      <div>{{ song.genre }}</div>
+    </div>
+    <div class="removeBtn">
+      <a
+        href="{{ url_for('playlists.remove_song', song_id=song.id, playlist_id=id) }}"
+      >
+        Remove
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %} {% endblock %}

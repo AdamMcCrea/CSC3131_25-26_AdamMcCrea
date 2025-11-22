@@ -52,3 +52,4 @@ pytest
 pytest-mock
 pytest-html
 beautifulsoup4
+types-WTForms

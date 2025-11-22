@@ -14,8 +14,10 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG_DIR = os.path.join(PROJECT_ROOT, "logs")
 
 # creating formats so logs can be processed by JSON
-app_log_fields = ("%(asctime)s %(levelname)s %(module)s %(funcName)s %(process)s %(message)s %(user)s %(song)s "
-                  "%(playlist)s %(ip)s")
+app_log_fields = (
+    "%(asctime)s %(levelname)s %(module)s %(funcName)s %(process)s %(message)s %(user)s %(song)s "
+    "%(playlist)s %(ip)s"
+)
 app_formatter = JsonFormatter(app_log_fields, datefmt="%Y-%m-%dT%H:%M:%S")
 
 err_log_fields = (

@@ -1,259 +1,272 @@
 {% extends "base.html" %} {% block content %}
 <style xmlns="http://www.w3.org/1999/html">
-      .song-container {
-        width: 300px;
-        padding: 1.5rem;
-        background-color: #e6e6fa;
-        border: 1px solid #dee2e6;
-        border-radius: 0.5rem;
-        box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        cursor: pointer;
-      }
-      .song-container img {
-        width: 100%;
-        height: auto;
-        border-radius: 0.5rem;
-        margin-bottom: 1rem;
-      }
-      .song-title {
-        font-size: 2rem;
-        font-family: 'Orbitron', sans-serif;
-        display: flex;
-        justify-content: space-between;
-        width: 100%;
-        font-weight: bold;
-        display: block;
-        margin-bottom: 0.25rem;
-      }
-      .song-title div {
-        flex: 1;
-        text-align: center;
-      }
-      .song-artist {
-        font-family: 'Orbitron', sans-serif;
-        display: flex;
-        justify-content: space-between;
-        width: 100%;
-        display: block;
-        margin-bottom: 0.25rem;
-      }
-      .song-artist div {
-        flex: 1;
-        text-align: center;
-      }
-      .song-description {
-        font-family: sans-serif;
-        margin-top: 0.5rem;
-        font-size: 0.7rem;
-        color: #333;
-        text-align: center;
-      }
-      .song-genre {
-        font-family: 'Orbitron', sans-serif;
-        margin-top: 0.5rem;
-        font-size: 0.95rem;
-        font-weight: bold;
-        text-align: center;
-        color: #555;
-      }
-      .songs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            justify-items: center;
-        }
-
-      .form-area {
-        position: sticky;
-        top: 1rem;
-        left: 1rem;
-        z-index: 100;
-        display: inline-flex;
-        gap: 1rem;
-        padding: 0.5rem;
-        border: 2px solid #000000;
-        background-color: #ffe5b4;
-        border-radius: 0.5rem;
-        box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.1);
-        margin-bottom: 2rem;
-        align-items: center;
-        width: auto;
-      }
-      .search-form; {
-        padding: 0.5rem 1rem;
-        font-size: 1rem;
-        margin-left: 0.5rem;
-        border-radius: 0.25rem;
-        border: 1px solid #ffffff;
-        background-color: #ffe5b4;
-      }
-      .search-form div {
-        font-family: sans-serif;
-        margin-top: 0.5rem;
-        font-size: 0.95rem;
-        font-weight: bold;
-        text-align: left;
-      }
-      .back-btn {
-          padding: 0.5rem .5rem;
-          font-size: 1.25rem;
-          font-weight: bold;
-          border-radius: 0.25rem;
-          background-color: #d8b6f7;
-          cursor: pointer;
-      }
-      .back-btn:hover {
-        background-color: #a64ca6;
-      }
-      .song-container:hover {
-        background-color: #b19cd9;
-        transform: scale(1.05);
-      }
-    .popup {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        overflow: auto;
-        background-color: rgba(0,0,0,0.5);
-    }
-    .popup-content {
-    background-color: #e6e6fa;
-    margin: 15% auto;
-    padding: 20px;
-    border-radius: 8px;
-    width: 300px;
-    text-align: center;
-    }
-
-    .popup-content h3 {
-      margin-bottom: 1rem;
-      color: #5a3ea6;
-      font-weight: bold;
-      font-family: 'orbitron', sans serif;
-    }
-    .close {
-    float: right;
-    font-size: 24px;
-    cursor: pointer;
-    }
-    .saveBtn {
-      background-color: #ffe5b4;
-      color: black;
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      font-weight: bold;
-      font-family: sans-serif
-      text-decoration: none;
-      transition: all 0.2s ease;
-      border: 1px solid #ff9999;
-    }
-    .saveBtn:hover {
-      background-color: #ff9900;
-    }
-
-    .playlist-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    .song-container {
+      width: 300px;
+      padding: 1.5rem;
+      background-color: #e6e6fa;
+      border: 1px solid #dee2e6;
+      border-radius: 0.5rem;
+      box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .playlist-list li {
-      background-color: #b19cd9;
-      color: black;
-      padding: 0.6rem 1rem;
-      border-radius: 8px;
-      font-weight: bold;
-      font-family: 'orbitron', sans serif;
+      align-items: center;
       cursor: pointer;
-      border: 2px solid transparent;
     }
-    .playlist-list li:hover {
-      background-color: #9b84d2;
+    .song-container img {
+      width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .song-title {
+      font-size: 2rem;
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .song-title div {
+      flex: 1;
+      text-align: center;
+    }
+    .song-artist {
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .song-artist div {
+      flex: 1;
+      text-align: center;
+    }
+    .song-description {
+      font-family: sans-serif;
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      color: #333;
+      text-align: center;
+    }
+    .song-genre {
+      font-family: 'Orbitron', sans-serif;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-align: center;
+      color: #555;
+    }
+    .songs-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+          gap: 2rem;
+          justify-items: center;
+      }
+
+    .form-area {
+      position: sticky;
+      top: 1rem;
+      left: 1rem;
+      z-index: 100;
+      display: inline-flex;
+      gap: 1rem;
+      padding: 0.5rem;
+      border: 2px solid #000000;
+      background-color: #ffe5b4;
+      border-radius: 0.5rem;
+      box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+      align-items: center;
+      width: auto;
+    }
+    .search-form; {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      margin-left: 0.5rem;
+      border-radius: 0.25rem;
+      border: 1px solid #ffffff;
+      background-color: #ffe5b4;
+    }
+    .search-form div {
+      font-family: sans-serif;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-align: left;
+    }
+    .back-btn {
+        padding: 0.5rem .5rem;
+        font-size: 1.25rem;
+        font-weight: bold;
+        border-radius: 0.25rem;
+        background-color: #d8b6f7;
+        cursor: pointer;
+    }
+    .back-btn:hover {
+      background-color: #a64ca6;
+    }
+    .song-container:hover {
+      background-color: #b19cd9;
       transform: scale(1.05);
     }
+  .popup {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.5);
+  }
+  .popup-content {
+  background-color: #e6e6fa;
+  margin: 15% auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 300px;
+  text-align: center;
+  }
 
+  .popup-content h3 {
+    margin-bottom: 1rem;
+    color: #5a3ea6;
+    font-weight: bold;
+    font-family: 'orbitron', sans serif;
+  }
+  .close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+  }
+  .saveBtn {
+    background-color: #ffe5b4;
+    color: black;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    font-family: sans-serif
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 1px solid #ff9999;
+  }
+  .saveBtn:hover {
+    background-color: #ff9900;
+  }
 
+  .playlist-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 
+  .playlist-list li {
+    background-color: #b19cd9;
+    color: black;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    font-family: 'orbitron', sans serif;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .playlist-list li:hover {
+    background-color: #9b84d2;
+    transform: scale(1.05);
+  }
 </style>
 
 <div class="form-area">
   <form method="POST" class="search-form">
     {{ form.hidden_tag() }}
-      <div> Enter Song , Artist or Genre {{ form.search }}</div>
+    <div>Enter Song , Artist or Genre {{ form.search }}</div>
     {{ form.submit(class="search-btn", value="🔍") }}
   </form>
-    {% if search %}
-    <button class="back-btn" onclick="location.href='{{ url_for('songs.songs') }}'">Back to All Songs </button>
-    {% endif %}
+  {% if search %}
+  <button
+    class="back-btn"
+    onclick="location.href='{{ url_for('songs.songs') }}'"
+  >
+    Back to All Songs
+  </button>
+  {% endif %}
 </div>
 
 <div class="songs-grid">
-    {% for song in songs %}
-    <div class="song-container" onclick="location.href='{{ url_for('songs.play', song_id = song.id) }}'">
-        {% if song.image %}
-            <img src = "{{ song.image }}" alt = "Song Image" >
-        {% else %}
-            <img src = "https://thatrecord.blob.core.windows.net/static/covers/placeholder.jpg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=pjaLtHwsxEM4OJDLBbuxrcHRpRGS3GRJUAHAkhBoOlk%3D" alt = "Song Image" >
-        {% endif %}
-          <div class="song-title">
-              <div>{{ song.title }}</div>
-          </div>
-        <div class="song-artist">
-              <div>{{ song.artist }}</div>
-        </div>
-        {% if song.meaning %}
-            <div class="song-description"> {{ song.meaning }}</div>
-        {% else %}
-            <div class="song-description"> No meaning is available</div>
-        {% endif %}
-        <div class="song-genre">
-            <div>{{ song.genre }}</div>
-        </div>
-        <div class="saveBtn" onclick="openPlaylistPopup({{ song.id }}); event.stopPropagation();">
-            +
-        </div>
+  {% for song in songs %}
+  <div
+    class="song-container"
+    onclick="location.href='{{ url_for('songs.play', song_id = song.id) }}'"
+  >
+    {% if song.image %}
+    <img src="{{ song.image }}" alt="Song Image" />
+    {% else %}
+    <img
+      src="https://thatrecord.blob.core.windows.net/static/covers/placeholder.jpg?si=that-record-song-access&sv=2024-11-04&sr=b&sig=pjaLtHwsxEM4OJDLBbuxrcHRpRGS3GRJUAHAkhBoOlk%3D"
+      alt="Song Image"
+    />
+    {% endif %}
+    <div class="song-title">
+      <div>{{ song.title }}</div>
     </div>
-    {% endfor %}
+    <div class="song-artist">
+      <div>{{ song.artist }}</div>
+    </div>
+    {% if song.meaning %}
+    <div class="song-description">{{ song.meaning }}</div>
+    {% else %}
+    <div class="song-description">No meaning is available</div>
+    {% endif %}
+    <div class="song-genre">
+      <div>{{ song.genre }}</div>
+    </div>
+    <div
+      class="saveBtn"
+      onclick="openPlaylistPopup({{ song.id }}); event.stopPropagation();"
+    >
+      +
+    </div>
+  </div>
+  {% endfor %}
 
-    <div id="playlistPopup" class="popup">
+  <div id="playlistPopup" class="popup">
     <div class="popup-content">
-        <h3>Select Playlist</h3>
-            <ul class="playlist-list">
-                {% for playlist in current_user.playlists %}
-                <li onclick="location.href='/save/' + songId + '/' + {{ playlist.id }}">{{ playlist.name }}</li>
-                {% endfor %}
-            </ul>
+      <h3>Select Playlist</h3>
+      <ul class="playlist-list">
+        {% for playlist in current_user.playlists %}
+        <li onclick="location.href='/save/' + songId + '/' + {{ playlist.id }}">
+          {{ playlist.name }}
+        </li>
+        {% endfor %}
+      </ul>
     </div>
-</div>
+  </div>
 </div>
 
 <script>
-    let songId = null;
+  let songId = null;
 
-    function openPlaylistPopup(id) {
-        songId = id;
-        document.getElementById("playlistPopup").style.display = "block";
-    }
+  function openPlaylistPopup(id) {
+    songId = id;
+    document.getElementById('playlistPopup').style.display = 'block';
+  }
 
-    function closePlaylistPopup() {
-        document.getElementById("playlistPopup").style.display = "none";
-    }
+  function closePlaylistPopup() {
+    document.getElementById('playlistPopup').style.display = 'none';
+  }
 
-    window.onclick = function(event) {
-        let popup = document.getElementById("playlistPopup");
-        if (event.target === popup) {
-            closePlaylistPopup();
-        }
+  window.onclick = function (event) {
+    let popup = document.getElementById('playlistPopup');
+    if (event.target === popup) {
+      closePlaylistPopup();
     }
+  };
 </script>
 {% endblock %}

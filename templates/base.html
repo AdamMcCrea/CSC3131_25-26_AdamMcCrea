@@ -8,15 +8,16 @@
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
-
     />
 
     <!-- JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
 
-
     <!-- fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
 
     <style>
       main.content {
@@ -45,7 +46,7 @@
         display: flex;
         align-items: center;
         padding: 0.5rem 1rem;
-        box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
         z-index: 2000;
       }
       .music-player .controls {
@@ -164,31 +165,29 @@
       nav.sidebar:hover .sidebar-footer {
         display: block;
       }
-      </style>
-
+    </style>
   </head>
   <body>
     <!-- flashed messages -->
-    <div style="z-index: 3000; position: relative;">
-    {% with messages = get_flashed_messages(with_categories=true) %} {% for
-    category, message in messages %}
-        <div
-          style="text-align: center, z-index=3000"
-          class="alert alert-{{ category }} mt-3 alert-dismissible"
-          role="alert"
+    <div style="z-index: 3000; position: relative">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% for
+      category, message in messages %}
+      <div
+        style="text-align: center, z-index=3000"
+        class="alert alert-{{ category }} mt-3 alert-dismissible"
+        role="alert"
+      >
+        {{ message }}
+        <button
+          type="button"
+          class="btn-close"
+          onclick="this.parentElement.remove()"
         >
-          {{ message }}
-          <button
-            type="button"
-            class="btn-close"
-            onclick="this.parentElement.remove()"
-          >
-            &times;
-          </button>
-        </div>
+          &times;
+        </button>
+      </div>
     </div>
     {% endfor %} {% endwith %}
-
 
     <!-- sidebar -->
     <nav class="sidebar">
@@ -200,7 +199,7 @@
           </a>
         </li>
 
-      {% if current_user.is_authenticated %}
+        {% if current_user.is_authenticated %}
         <li>
           <a href="{{ url_for('songs.songs') }}">
             <span class="icon">💿</span>
@@ -220,7 +219,7 @@
           </a>
         </li>
 
-      {% else %}
+        {% else %}
         <li>
           <a href="{{ url_for('accounts.login') }}">
             <span class="icon">🚪</span>
@@ -233,19 +232,26 @@
             <span class="text">Registration</span>
           </a>
         </li>
-      {% endif %}
+        {% endif %}
       </ul>
     </nav>
-    <main class="content">
-      {% block content %}{% endblock %}
-    </main>
+    <main class="content">{% block content %}{% endblock %}</main>
 
     <!-- player -->
     <div class="music-player">
       <div class="song-info">
-        <span id="song-title">No song playing</span> - <span id="song-artist"></span>
+        <span id="song-title">No song playing</span>
+        -
+        <span id="song-artist"></span>
       </div>
-      <input type="range" id="progress-bar" value="0" min="0" max="100" step="0.1">
+      <input
+        type="range"
+        id="progress-bar"
+        value="0"
+        min="0"
+        max="100"
+        step="0.1"
+      />
       <div class="controls-container">
         <div class="controls">
           <button id="prevBtn"><i class="fas fa-backward"></i></button>
@@ -257,53 +263,52 @@
       <audio id="audio-player" controls></audio>
     </div>
 
-  <script>
-    const player = document.getElementById('audio-player');
-    const playBtn = document.getElementById('playBtn');
-    const progressBar = document.getElementById('progress-bar');
+    <script>
+      const player = document.getElementById('audio-player');
+      const playBtn = document.getElementById('playBtn');
+      const progressBar = document.getElementById('progress-bar');
 
-    {% if session.current_song %}
-      document.getElementById("song-title").textContent = "{{ session.current_song.title }}";
-      document.getElementById("song-artist").textContent = "{{ session.current_song.artist }}";
-      player.src = "{{ session.current_song.path | safe }}";
+      {% if session.current_song %}
+        document.getElementById("song-title").textContent = "{{ session.current_song.title }}";
+        document.getElementById("song-artist").textContent = "{{ session.current_song.artist }}";
+        player.src = "{{ session.current_song.path | safe }}";
 
-      progressBar.addEventListener("input", () => {
-        player.currentTime = (progressBar.value / 100) * player.duration;
-      });
-
-
-      {% if session.current_playlist %}
-        document.getElementById("nextBtn").addEventListener("click", () => {
-          window.location.href = "{{url_for('playlists.next_song')}}";
+        progressBar.addEventListener("input", () => {
+          player.currentTime = (progressBar.value / 100) * player.duration;
         });
 
-        document.getElementById("prevBtn").addEventListener("click", () => {
-          window.location.href = "{{url_for('playlists.last_song')}}";
-        });
 
-        player.addEventListener("ended", () => {
-          window.location.href = "{{url_for('playlists.next_song')}}";
-        });
+        {% if session.current_playlist %}
+          document.getElementById("nextBtn").addEventListener("click", () => {
+            window.location.href = "{{url_for('playlists.next_song')}}";
+          });
+
+          document.getElementById("prevBtn").addEventListener("click", () => {
+            window.location.href = "{{url_for('playlists.last_song')}}";
+          });
+
+          player.addEventListener("ended", () => {
+            window.location.href = "{{url_for('playlists.next_song')}}";
+          });
+
+        {% endif %}
 
       {% endif %}
 
-    {% endif %}
+      playBtn.addEventListener("click", () => {
+        if(player.paused){
+          player.play();
+          playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        } else {
+          player.pause();
+          playBtn.innerHTML = '<i class="fas fa-play"></i>';
+        }
+        });
 
-    playBtn.addEventListener("click", () => {
-      if(player.paused){
-        player.play();
-        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
-      } else {
-        player.pause();
-        playBtn.innerHTML = '<i class="fas fa-play"></i>';
-      }
+      player.addEventListener("timeupdate", () => {
+        const percent = (player.currentTime / player.duration) * 100;
+        progressBar.value = percent || 0;
       });
-
-    player.addEventListener("timeupdate", () => {
-      const percent = (player.currentTime / player.duration) * 100;
-      progressBar.value = percent || 0;
-    });
-
-  </script>
+    </script>
   </body>
 </html>

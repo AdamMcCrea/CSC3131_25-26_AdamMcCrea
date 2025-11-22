@@ -19,7 +19,8 @@ if __name__ == "__main__":
         # checking if DB connected
         try:
             result = db.session.execute(text("SELECT NOW();")).fetchone()
-            print("Database connected:", result[0])
+            if result:
+                print("Database connected:", result[0])
         except Exception as e:
             critical_logger.critical(f"Database failed to connect - {e}")
             abort(500)

@@ -21,19 +21,25 @@
   }
 </style>
 <div class="welcome-container">
-<h1>Welcome to the That Record music player</h1>
-{% if current_user.is_authenticated %}
-    <h3>Hello, {{ current_user.username }} </h3>
+  <h1>Welcome to the That Record music player</h1>
+  {% if current_user.is_authenticated %}
+  <h3>Hello, {{ current_user.username }}</h3>
 
-    <h3>please browse songs on the songs page, songs can be played by clicking them, and saved to playlists by clicking the + button</h3>
+  <h3>
+    please browse songs on the songs page, songs can be played by clicking them,
+    and saved to playlists by clicking the + button
+  </h3>
 
+  <h3>
+    View and create playlists on the playlists page, view songs on playlists by
+    clicking them, load songs by pressing the load button
+  </h3>
 
-    <h3>View and create playlists on the playlists page, view songs on playlists by clicking them, load songs by pressing the load button</h3>
-
-
-    <h3>Songs can be controlled via the player at the bottom of the page</h3>
-{% else %}
-    <h3>Hello, please login, or make an account using the login and registration pages</h3>
-{% endif %}
-{% endblock %}
+  <h3>Songs can be controlled via the player at the bottom of the page</h3>
+  {% else %}
+  <h3>
+    Hello, please login, or make an account using the login and registration
+    pages
+  </h3>
+  {% endif %} {% endblock %}
 </div>
