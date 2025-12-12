@@ -32,7 +32,7 @@ crit_log_fields = (
 crit_formatter = JsonFormatter(crit_log_fields, datefmt="%Y-%m-%dT%H:%M:%S")
 
 # setting up 3 loggers, to handle: general app diagnostics up to warning, errors in server side code,
-# and critical events that require immediate action
+# and critical events that require immediate action, each with a rotating file handler to avoid logs becoming too large
 app_logger = logging.getLogger("app_logger")
 app_logger_file = os.path.join(LOG_DIR, "app.log")
 app_logger.setLevel(logging.INFO)
@@ -65,7 +65,8 @@ critical_logger.addHandler(crit_file_handler)
 
 
 def app_info_log(message, email="Couldn't get email", song=None, playlist=None):
-    """Used to log important, non-problematic info"""
+    """Wrapper for info logger, used to log important, non-problematic info in correct format to represent variables
+    defined as parameters, with default values if not available"""
     if current_user.is_authenticated:
         if playlist and song:
             app_logger.info(
@@ -167,7 +168,8 @@ def app_info_log(message, email="Couldn't get email", song=None, playlist=None):
 
 
 def app_warning_log(message, email="Couldn't get email", song=None, playlist=None):
-    """Used to log warnings that could lead to a security threat or problem"""
+    """Wrapper for warning logger, used to log warnings that could lead to a security threat or problem in correct
+    format, storing variables defined as parameters, with default values if not accessible"""
     if current_user.is_authenticated:
         if playlist and song:
             app_logger.warning(

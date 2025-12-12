@@ -1,3 +1,4 @@
+# Dockerfile for app, copies app to docker image
 # Dependency Stage - installs python dependencies
 
 FROM python:3.11-slim AS dependency
@@ -10,6 +11,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 FROM python:3.11-slim AS content
 WORKDIR /app
 COPY --from=dependency /usr/local/lib/python3.11/site-packages/ /usr/local/lib/python3.11/site-packages/
+COPY --from=dependency /usr/local/bin/ /usr/local/bin/
 
 COPY app.py .
 COPY config.py .
@@ -21,4 +23,6 @@ COPY templates ./templates
 COPY logs ./logs
 COPY static ./static
 
-CMD ["python", "app.py"]
+# Running Stage - Running App
+EXPOSE 5000
+CMD ["gunicorn", "app:app", "-b", "0.0.0.0:5000", "--workers=2", "--threads=2", "--timeout=120"]

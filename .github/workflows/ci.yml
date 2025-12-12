@@ -20,13 +20,14 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Installing requirements in requirements.txt using pip
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           echo "PYTHONPATH=$PYTHONPATH:." >> $GITHUB_ENV
           
-
+      # Installing HTML linters using npm
       - name: Install Node.js for Prettier and HTMLHint
         uses: actions/setup-node@v3
         with:
@@ -36,12 +37,12 @@ jobs:
         run: |
           npm install --global prettier htmlhint
           
-
+      # Running pre commit pipeline defined in pre-commit-config.yaml
       - name: Run pre-commit hooks
         run: |
           pre-commit run --all-files
           
-
+      # Running unit tests
       - name: Run tests
         run: |
               pytest

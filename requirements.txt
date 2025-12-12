@@ -53,3 +53,6 @@ pytest-mock
 pytest-html
 beautifulsoup4
 types-WTForms
+
+# production server
+gunicorn
