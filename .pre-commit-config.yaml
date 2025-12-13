@@ -30,7 +30,7 @@ repos:
     hooks:
       - id: prettier
         name: Prettier
-        entry: npx prettier --write
+        entry: npx prettier --write "./templates"
         language: system
         files: ^templates/.*\.(html|css|js|json)$
 
