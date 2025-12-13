@@ -7,6 +7,7 @@ from tests.test_config import test_app, client, app
 
 @pytest.fixture
 def test_songs():
+    """adds two test songs to test db"""
     test_song = Song("test_song", "test",
                             "test_description",
                             "https://thatrecord.blob.core.windows.net/static/covers/Whatever%20I%20please%20cover.jpeg?sp=r&st=2025-11-13T11:11:47Z&se=2025-11-13T19:26:47Z&sv=2024-11-04&sr=b&sig=oGi%2FIhAJ8YfllFLlHYfDFAKRwOS3s3b2uaziZFXNnyw%3D",
@@ -28,6 +29,7 @@ def test_songs():
 
 @pytest.fixture
 def test_user():
+    """adds test user to test db"""
     user = User("email", "username", "password")
 
     with test_app.app_context():
@@ -39,6 +41,7 @@ def test_user():
 
 @pytest.fixture
 def test_playlists(test_user, test_songs):
+    """adds two test playlists to test db"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -55,6 +58,7 @@ def test_playlists(test_user, test_songs):
     return test_playlist
 
 def test_unauthenticated_access(app, client):
+    """ensures page cannot be accessed by unauthenticated user"""
     with test_app.app_context():
         with test_app.test_request_context():
             response = client.get("/songs", follow_redirects=True)
@@ -64,6 +68,7 @@ def test_unauthenticated_access(app, client):
             assert b"Please log in to access this page" in response.data
 
 def test_playlists_display(app, client, test_user, test_playlists):
+    """tests that all playlists assigned to user are displayed on playlists page"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -77,6 +82,7 @@ def test_playlists_display(app, client, test_user, test_playlists):
             assert b"test_playlist_2" in response.data
 
 def test_adding_existing_playlist(app, client, test_user, test_playlists):
+    """tests that the user cannot add a playlist with the same name as an existing playlist"""
     data = {
         "name": "test_playlist"
     }
@@ -92,6 +98,7 @@ def test_adding_existing_playlist(app, client, test_user, test_playlists):
             assert len(test_user.playlists) == 2
 
 def test_add_playlist(app, client, test_user, test_playlists):
+    """tests that the user can add a new playlist to their account if the name is new"""
     data = {
         "name": "new_playlist"
     }
@@ -108,6 +115,7 @@ def test_add_playlist(app, client, test_user, test_playlists):
             assert "new_playlist" in playlist_names
 
 def test_playlist_details(app, client, test_user, test_songs, test_playlists):
+    """tests that playlist details (name and songs in playlist) are correctly displayed in playlist details page"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -123,6 +131,7 @@ def test_playlist_details(app, client, test_user, test_songs, test_playlists):
             assert b"test_song_2" in response.data
 
 def test_delete_playlist(app, client, test_user, test_songs, test_playlists):
+    """tests that a playlist is successfully removed from the user's account in test db"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -137,6 +146,7 @@ def test_delete_playlist(app, client, test_user, test_songs, test_playlists):
             assert test_playlist not in test_user.playlists
 
 def test_remove_song(app, client, test_user, test_songs, test_playlists):
+    """tests that a song is successfully removed from specified playlist in test db"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)

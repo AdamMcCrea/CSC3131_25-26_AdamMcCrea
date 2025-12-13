@@ -1,6 +1,8 @@
 services:
 
   # logging:
+
+  # Elasticsearch - centralised storage for logs across all servers and containers
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
     container_name: elasticsearch
@@ -10,6 +12,7 @@ services:
     ports:
       - "9200:9200"
 
+  # Kibana - Used to visualise the logs that are sent to it, can also be used to visualise metrics and traces
   kibana:
     image: docker.elastic.co/kibana/kibana:8.12.0
     container_name: kibana
@@ -20,6 +23,7 @@ services:
     depends_on:
       - elasticsearch
 
+  # Filebeat - monitors log files and copies new / existing data to logstash
   filebeat:
     container_name: filebeat
     image: docker.elastic.co/beats/filebeat:9.2.0
@@ -31,6 +35,7 @@ services:
     depends_on:
       - logstash
 
+  # Logstash - enables processing of logs before visualisation
   logstash:
     image: docker.elastic.co/logstash/logstash:8.12.0
     container_name: logstash
@@ -42,6 +47,7 @@ services:
       - elasticsearch
 
   # Metrics and Tracing:
+  # Prometheus - Collects and stores metrics scraped from sidecar app defined in config
   prometheus:
     image: prom/prometheus:latest
     container_name: prometheus
@@ -50,6 +56,7 @@ services:
     ports:
       - "9090:9090"
 
+  # Grafana - Used to build dashboards, setup alerts, and visualise metrics and traces
   grafana:
     image: grafana/grafana:latest
     container_name: grafana
@@ -61,6 +68,7 @@ services:
       - prometheus
       - tempo
 
+  # Tempo - receives and sends traces from OpenTelemetry to grafana for visualisation
   tempo:
     image: grafana/tempo:latest
     container_name: tempo
@@ -73,6 +81,7 @@ services:
       - "4318:4318"
     command: [ "-config.file=/etc/tempo.yaml" ]
 
+  # Cadvisor - Monitors container metrics in real time and send to grafana for visualisation
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:latest
     container_name: cadvisor
@@ -85,6 +94,7 @@ services:
       - /var/lib/docker/:/var/lib/docker:ro
 
   # Scaling:
+  # Nginx - reverse proxy to forward requests to multiple app instances (which could be hosted on other servers)
   web:
     image: nginx:latest
     container_name: nginx
@@ -95,6 +105,8 @@ services:
     depends_on:
       - app
 
+  # App - container for the web app with 3 instances, more instances could be defined to handle more requests,
+  # but require more resources
   app:
     image: adammccrea/that-record:latest
     scale: 3

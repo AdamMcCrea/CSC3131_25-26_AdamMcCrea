@@ -33,14 +33,14 @@ app = Flask(__name__, template_folder="./templates")
 # move tempo to blob storage
 # deal with tempo transcient error
 
-# setting up tracing
+# setting up tracing, collects traces using OpenTelemetry, then send it to tempo
 tracer = TracerProvider()
 trace.set_tracer_provider(tracer)
 otlp_exporter = OTLPSpanExporter(endpoint="tempo:4317", insecure=True)
 span_processor = BatchSpanProcessor(otlp_exporter)
 tracer.add_span_processor(span_processor)
 
-# setting up prometheus metrics
+# setting up prometheus metrics using a prometheus metrics reader, and making sidecar app to track metrics
 metric_reader = PrometheusMetricReader()
 meter_provider = MeterProvider(metric_readers=[metric_reader])
 metrics.set_meter_provider(meter_provider)
@@ -50,16 +50,17 @@ metrics_app = make_wsgi_app()
 # this prevents metrics app overtaking normal flask app, metrics now shown at /metrics
 app.wsgi_app = DispatcherMiddleware(app.wsgi_app, {"/metrics": metrics_app})  # type: ignore
 
-# instrumenting app
+# instrumenting app so traces are automatically collected
 flask_instrumentor = FlaskInstrumentor()
 flask_instrumentor.instrument_app(app)
 external_instrumentor = RequestsInstrumentor()
 external_instrumentor.instrument()
 
-app.config["SECRET_KEY"] = "EXAMPLE, CHANGE LATER"
+# App config, should use env file for security
+app.config["SECRET_KEY"] = "secret"
 app.config["SERVER_NAME"] = "127.0.0.1"
 
-# DB config
+# DB config and account info
 app.config["SQLALCHEMY_DATABASE_URI"] = (
     "mysql+pymysql://avnadmin:AVNS_-epCjblUpmgvSMG_nqt@that-record-"
     "adampatchettmccrea-615a.e.aivencloud.com:16458/defaultdb"
@@ -70,30 +71,34 @@ app.config["DB_HOST"] = "that-record-adampatchettmccrea-615a.e.aivencloud.com"
 app.config["DB_PORT"] = "16458"
 app.config["DB_NAME"] = "defaultdb"
 
+# setting up login manager to track current_user
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "accounts.login"
 
-# connecting to azure blob storage:
+# connecting to azure blob storage for static files:
 storage = BlobServiceClient(
     account_url="https://that-record.blob.core.windows.net/",
     credential="sp=r&st=2025-11-13T09:58:43Z&se=2025-11-13T18:13:43Z&spr=https&sv=2024-11-04&sr=c&sig=yJzrhZf0U%2BEC5C"
     "bjUJ%2Ff7LwXJoW7tuyj6YTJBWKUbt4%3D",
 )
 
-# setting up instrumentor on db:
+# setting up instrumentor on db to collect traces of DB queries:
 db_engine = create_engine(app.config["SQLALCHEMY_DATABASE_URI"])
 db_instrumentor = SQLAlchemyInstrumentor()
 db_instrumentor.instrument(engine=db_engine)
 
+# initialising db and migrating, so db tables defined below are created
 db = SQLAlchemy(
     engine_options={"pool_pre_ping": True}
-)  # engine options parameter prevents server has gone away errors
+)  # engine options parameter prevents 'server has gone away' errors
 db.init_app(app)
 migrate = Migrate(app, db)
 
 
 class User(db.Model, UserMixin):  # type: ignore
+    """User class, stores account information and assigned playlists, user email is used as PK"""
+
     email = db.Column(db.String(100), primary_key=True, nullable=False)
     username = db.Column(db.String(50), nullable=False)
     password = db.Column(db.String(120), nullable=False)
@@ -105,21 +110,25 @@ class User(db.Model, UserMixin):  # type: ignore
         self.username = username
         self.password = password
 
-    # overriding usermixin
+    # overriding usermixin by using email as id
     def get_id(self):
         return self.email
 
     def verify_pass(self, given_password):
+        """verifies inputted password matches user password"""
         return self.password == given_password
 
 
 @login_manager.user_loader
 def load_user(user_email: str):
-
+    """loads user to login manager so they are authenticated"""
     return User.query.get(str(user_email))
 
 
 class Song(db.Model):  # type: ignore
+    """Song class, stores information about each song, with a string path to the file for song cover and audio, so it
+    can be displayed and played, uses id as PK"""
+
     id = db.Column(db.Integer, primary_key=True, nullable=False)
     title = db.Column(db.String(100), nullable=False, unique=True)
     artist = db.Column(db.String(100), nullable=False)
@@ -132,6 +141,7 @@ class Song(db.Model):  # type: ignore
     )  # path to song will be very large because of shared storage urls
     genre = db.Column(db.String(100), nullable=True)
 
+    # many to many relationship between playlist and song tables
     playlists = db.relationship(
         "Playlist", secondary="playlist_songs", back_populates="stored_songs"
     )
@@ -141,7 +151,9 @@ class Song(db.Model):  # type: ignore
         return ids
 
     def __init__(self, title, artist, meaning, image, song, genre):
+        """creates new song with inputted information and randomised id"""
         existing_ids = Song.get_all_ids(self)
+        # randomly generates new song id iteratively, until one is found that does not already exist
         id = random.randint(100000, 999999)
         while id in existing_ids:
             id = random.randint(100000, 999999)
@@ -156,12 +168,17 @@ class Song(db.Model):  # type: ignore
 
 
 class Playlist(db.Model):  # type: ignore
+    """Playlist class, stores information about playlist and the email of the user as FK,
+    it is assigned to, uses ID as PK"""
+
     id = db.Column(db.Integer, primary_key=True, nullable=False)
     name = db.Column(db.String(100), nullable=False)
+    # one to many relationship between user and playlist tables
     user_email = db.Column(db.String(100), db.ForeignKey("user.email"), nullable=False)
 
     user = db.relationship("User", back_populates="playlists")
 
+    # many to many relationship between song and playlist tables
     stored_songs = db.relationship(
         "Song", secondary="playlist_songs", back_populates="playlists"
     )
@@ -171,7 +188,9 @@ class Playlist(db.Model):  # type: ignore
         return ids
 
     def __init__(self, name, user_email):
+        """creates new playlist with inputted information and randomised id"""
         existing_ids = Playlist.get_all_ids(self)
+        # iteratively generates a new id until one is found that does not already exist in db
         id = random.randint(100000, 999999)
         while id in existing_ids:
             id = random.randint(100000, 999999)
@@ -181,7 +200,7 @@ class Playlist(db.Model):  # type: ignore
         self.user_email = user_email
 
 
-# linking table between Playlist and Song
+# linking table between Playlist and Song for one to many relationship
 playlist_songs = db.Table(
     "playlist_songs",
     db.Column(
@@ -200,6 +219,7 @@ app.register_blueprint(playlists_bp)
 
 @app.cli.command(name="seed")
 def seed():
+    """seeds db by removing all current contents and adding all songs back to DB, removes user accounts and playlists"""
 
     click.echo(">>> Seed Started")
 
@@ -294,10 +314,12 @@ def seed():
             )
 
             db.session.commit()
+            # logging that seed is successful
             critical_logger.critical("Database Seeded, all user accounts removed")
             click.echo(">>> Songs successfully added to DB")
 
         except Exception as e:
+            # logging that seed failed
             click.echo(
                 f">>> Unable to add songs to DB: {e}\n\nSongs may have been added already, or an error occurred"
             )

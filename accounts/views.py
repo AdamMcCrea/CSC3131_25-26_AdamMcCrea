@@ -12,8 +12,9 @@ accounts_bp = Blueprint("accounts", __name__, template_folder="templates")
 
 @accounts_bp.route("/registration", methods=["GET", "POST"])
 def registration():
-    """Allows user to define a new account, validating that the account doesn't already exist, and pushing account to DB"""
-    from config import User, db # lazy imports to avoid circular import error
+    """Allows user to define a new account, validating that the account doesn't already exist, and pushing account
+    to DB"""
+    from config import User, db  # lazy imports to avoid circular import error
 
     try:
         # prevents authenticated user accessing registration page, logging if so

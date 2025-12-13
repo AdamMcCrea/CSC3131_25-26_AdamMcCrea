@@ -54,5 +54,5 @@ pytest-html
 beautifulsoup4
 types-WTForms
 
-# production server
+# production flask server
 gunicorn

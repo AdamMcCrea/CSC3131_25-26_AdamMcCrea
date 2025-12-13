@@ -12,7 +12,7 @@ playlists_bp = Blueprint("playlists", __name__, template_folder="templates")
 @login_required
 def playlists():
     """Page to display the playlists assigned to a user's account, and allow them to add more via the add form"""
-    from config import Playlist, db # lazy import to avoid circular import
+    from config import Playlist, db  # lazy import to avoid circular import
 
     try:
         # getting user's playlists from DB
@@ -22,7 +22,8 @@ def playlists():
         form = AddForm()
 
         if form.validate_on_submit():
-            # Assigning new user playlist when add form used, as long as a playlist with that name is not already defined
+            # Assigning new user playlist when add form used, as long as a playlist with that name is not already
+            # defined
             new_playlist = Playlist(f"{form.name.data}", current_user.email)
             duplicate = False
             for playlist in playlists:
@@ -68,7 +69,7 @@ def playlists():
 @login_required
 def playlist_details(playlist_id):
     """displays the details of a particular playlist (name and songs in playlist), defined by playlist_id"""
-    from config import Playlist # lazy import to avoid circular import
+    from config import Playlist  # lazy import to avoid circular import
 
     try:
         # get playlist defined by playlist_id and passes into template so it can be rendered
@@ -92,7 +93,7 @@ def playlist_details(playlist_id):
 @login_required
 def delete_playlist(playlist_id):
     """deletes the playlist defined by playlist_id"""
-    from config import Playlist, db # lazy import to avoid circular import
+    from config import Playlist, db  # lazy import to avoid circular import
 
     try:
         # querying defined playlist from DB and removes it
@@ -116,7 +117,7 @@ def remove_song(song_id, playlist_id):
     """
     removes a song defined by song_id from a playlist defined by playlist_id, song must appear in DB as it is displayed
     by playlist_details()"""
-    from config import Playlist, db, Song # lazy import to avoid circular import
+    from config import Playlist, db, Song  # lazy import to avoid circular import
 
     try:
         # queries song and playlist defined by id parameters
@@ -149,12 +150,13 @@ def remove_song(song_id, playlist_id):
 @login_required
 def start_playlist(playlist_id):
     """loads playlist to session so songs in playlist can be played in order"""
-    from config import Playlist # lazy import to avoid circular import
+    from config import Playlist  # lazy import to avoid circular import
 
     try:
         playlist = Playlist.query.filter(Playlist.id == playlist_id).first()
 
-        # if there are songs in the playlist, serialise songs in the playlist and store it in user session, so songs can be accessed
+        # if there are songs in the playlist, serialise songs in the playlist and store it in user session, so songs
+        # can be accessed
         if len(playlist.stored_songs) > 0:
             songs_serialized = []
             for song in playlist.stored_songs:
@@ -171,7 +173,7 @@ def start_playlist(playlist_id):
                 "id": playlist.id,
                 "name": playlist.name,
                 "songs": songs_serialized,
-                "count": 0, # position of song being played in playlist
+                "count": 0,  # position of song being played in playlist
             }
 
             # updating current song session variable
@@ -206,7 +208,7 @@ def start_playlist(playlist_id):
 @playlists_bp.route("/next_song", methods=["GET", "POST"])
 def next_song():
     """Uses stored playlist in user session to play the next song in playlist (count+1)"""
-    from config import Playlist # lazy import to avoid circular import
+    from config import Playlist  # lazy import to avoid circular import
 
     try:
         # ensures skip not used when playlist isn't loaded, and user is authenticated, logging if playlist not loaded
@@ -217,7 +219,7 @@ def next_song():
                     "User skipped song when no playlist loaded",
                     email=current_user.email,
                 )
-                return redirect(request.referrer) # reloading page to update player
+                return redirect(request.referrer)  # reloading page to update player
 
             playlist = Playlist.query.filter(
                 Playlist.id == session["current_playlist"]["id"]
@@ -229,16 +231,17 @@ def next_song():
                     "User skipped song with None type playlist",
                     email=current_user.email,
                 )
-                return redirect(request.referrer) # reloading page to update player
+                return redirect(request.referrer)  # reloading page to update player
 
             # skips to next song if another song exists in DB by updating song session variable
             if int(session["current_playlist"]["count"]) + 1 < len(
                 playlist.stored_songs
             ):
-                prev_title = session["current_song"]["title"] # used for logging
+                prev_title = session["current_song"]["title"]  # used for logging
 
                 session["current_playlist"]["count"] = (
-                    int(session["current_playlist"]["count"]) + 1 # increasing count by one to current song position
+                    int(session["current_playlist"]["count"])
+                    + 1  # increasing count by one to current song position
                 )
                 count = int(session["current_playlist"]["count"])
 
@@ -253,7 +256,7 @@ def next_song():
                     "User skipped song", song=prev_title, playlist=playlist.name
                 )
 
-            return redirect(request.referrer) # reloading page to update player
+            return redirect(request.referrer)  # reloading page to update player
 
     except Exception as e:
         # logging errors that occur in code
@@ -267,7 +270,7 @@ def next_song():
 @playlists_bp.route("/last_song", methods=["GET", "POST"])
 def last_song():
     """Uses  playlist session variable to play the previous song"""
-    from config import Playlist # lazy import to avoid circular import
+    from config import Playlist  # lazy import to avoid circular import
 
     try:
         # ensures skip not used when playlist isn't loaded, and user is authenticated, logging if playlist not loaded
@@ -290,14 +293,15 @@ def last_song():
                     "User backward skipped song with None type playlist",
                     email=current_user.email,
                 )
-                return redirect(request.referrer) # reloading page to update player
+                return redirect(request.referrer)  # reloading page to update player
 
             # storing previous song in DB as session variable, if previous song exists in playlist
             if int(session["current_playlist"]["count"]) - 1 >= 0:
-                prev_title = session["current_song"]["title"] # for logging
+                prev_title = session["current_song"]["title"]  # for logging
 
                 session["current_playlist"]["count"] = (
-                    int(session["current_playlist"]["count"]) - 1 # decrementing count variable to represent new song position
+                    int(session["current_playlist"]["count"])
+                    - 1  # decrementing count variable to represent new song position
                 )
                 count = int(session["current_playlist"]["count"])
 
@@ -315,7 +319,7 @@ def last_song():
                     playlist=playlist.name,
                 )
 
-            return redirect(request.referrer) # reloading page to update player
+            return redirect(request.referrer)  # reloading page to update player
     except Exception as e:
         # logging errors that occur in code
         error_logger.error(

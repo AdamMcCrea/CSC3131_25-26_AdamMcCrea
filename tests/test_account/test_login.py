@@ -8,6 +8,7 @@ from config import db, User
 
 @pytest.fixture
 def test_user():
+    """Adds test user to test DB"""
     user = User("email", "username", "password")
 
     with test_app.app_context():
@@ -18,6 +19,7 @@ def test_user():
 
 
 def test_access_by_authenticated_user(app, client, test_user):
+    """tests that user cannot access login page while logged in"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -31,6 +33,7 @@ def test_access_by_authenticated_user(app, client, test_user):
             assert b"Welcome" in response.data # checking if redirected to home page
 
 def test_invalid_login(app, client, test_user):
+    """tests that login is unsuccessful if credentials incorrect"""
     data = {
         "email_or_username": "email",
         "password": "wrongpassword"
@@ -43,6 +46,7 @@ def test_invalid_login(app, client, test_user):
     assert b"Login" in response.data
 
 def test_successful_login_username(app, client, test_user):
+    """tests that login is successful with valid username"""
     data = {
         "email_or_username": "username",
         "password": "password"
@@ -56,6 +60,7 @@ def test_successful_login_username(app, client, test_user):
         assert current_user.email == test_email
 
 def test_successful_login_email(app, client, test_user):
+    """tests that login is successful with valid email"""
     data = {
         "email_or_username": "email",
         "password": "password"

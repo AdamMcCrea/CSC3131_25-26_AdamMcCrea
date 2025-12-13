@@ -8,6 +8,7 @@ from tests.test_config import test_app, app, client
 
 @pytest.fixture
 def test_user():
+    """Adds test user to test DB"""
     user = User("email@email.com", "username", "password")
 
     with test_app.app_context():
@@ -17,6 +18,7 @@ def test_user():
     return user
 
 def test_access_by_authenticated_user(app, client, test_user):
+    """tests that authenticated user cannot access login page"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -30,6 +32,7 @@ def test_access_by_authenticated_user(app, client, test_user):
             assert b"Welcome" in response.data # checking if redirected to home page
 
 def test_existing_email(app, client, test_user):
+    """tests that user cannot create a new account with an already existing email"""
     data = {
         "email": "email@email.com", # same as test_user
         "username": "user",
@@ -45,6 +48,7 @@ def test_existing_email(app, client, test_user):
             assert b"Registration" in response.data
 
 def test_successful_registration(app, client):
+    """tests that account registration is successful with valid credentials"""
     data = {
         "email": "email@email.com",
         "username": "user",
@@ -60,6 +64,7 @@ def test_successful_registration(app, client):
             assert User.query.filter_by(email="email@email.com").first()
 
 def test_registration_form_bad_passwords():
+    """tests that registration fails when password fields mismatch"""
     form = RegistrationForm(data = {
         "email": "email@email.com",
         "username": "username",
@@ -71,6 +76,7 @@ def test_registration_form_bad_passwords():
     assert "Both passwords must be equal!" in form.confirm_password.errors
 
 def test_registration_form_success():
+    """tests that registration form validates with valid data"""
     form = RegistrationForm(data={
         "email": "email@email.com",
         "username": "username",
@@ -81,6 +87,7 @@ def test_registration_form_success():
     assert form.validate()
 
 def test_registration_form_bad_email():
+    """tests that registration form fails if an email is not given"""
     form = RegistrationForm(data={
         "email": "not an email",
         "username": "username",

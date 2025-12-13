@@ -1,5 +1,5 @@
 repos:
-  # Black for Python formatting
+  # Black for Python formatting - automatically formats python into PEP8
   - repo: https://github.com/psf/black
     rev: 24.3.0
     hooks:
@@ -8,7 +8,7 @@ repos:
         exclude: '(^|/)(venv|tests|test_).*\.py$'
         args: ["--quiet"]
 
-  # Flake8 for Python linting
+  # Flake8 for Python linting - flags warnings / syntax errors in code, and flags PEP8 style violations
   - repo: https://github.com/pycqa/flake8
     rev: 7.0.0
     hooks:
@@ -16,7 +16,7 @@ repos:
         args: ["--max-line-length=120"]
         exclude: "tests/.*"
 
-  # Mypy for Python type checking
+  # Mypy for Python type checking - checks functions receive and return correct types
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v1.10.0
     hooks:
@@ -25,7 +25,7 @@ repos:
         exclude: '(^\.venv/|^tests/|/tests/|_test\.py$|test_.*\.py$)'
 
 
-  # Prettier for formatting HTML, CSS, JS, JSON
+  # Prettier for formatting HTML, CSS, JS, JSON - automatically formats HTML files
   - repo: local
     hooks:
       - id: prettier
@@ -34,7 +34,7 @@ repos:
         language: system
         files: ^templates/.*\.(html|css|js|json)$
 
-  # HTMLHint for linting HTML files
+  # HTMLHint for linting HTML files - flags warnings / syntax errors in code, and flags style violations
   - repo: local
     hooks:
       - id: htmlhint

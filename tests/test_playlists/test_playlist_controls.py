@@ -11,6 +11,7 @@ from tests.test_config import test_app, app, client
 
 @pytest.fixture
 def test_songs():
+    """Adds 2 test songs to test DB"""
     test_song = Song("test_song", "test",
                             "test_description",
                             "https://thatrecord.blob.core.windows.net/static/covers/Whatever%20I%20please%20cover.jpeg?sp=r&st=2025-11-13T11:11:47Z&se=2025-11-13T19:26:47Z&sv=2024-11-04&sr=b&sig=oGi%2FIhAJ8YfllFLlHYfDFAKRwOS3s3b2uaziZFXNnyw%3D",
@@ -32,6 +33,7 @@ def test_songs():
 
 @pytest.fixture
 def test_user():
+    """adds test user to test DB"""
     user = User("email", "username", "password")
 
     with test_app.app_context():
@@ -43,6 +45,7 @@ def test_user():
 
 @pytest.fixture
 def test_playlists(test_user, test_songs):
+    """Adds two test playlists to test db"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -59,6 +62,7 @@ def test_playlists(test_user, test_songs):
     return test_playlist
 
 def test_empty_playlist_loading(app, client, test_user, test_songs, test_playlists):
+    """tests that the user cannot load an empty playlist"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -75,6 +79,7 @@ def test_empty_playlist_loading(app, client, test_user, test_songs, test_playlis
                 assert "current_playlist" not in session
 
 def test_playlist_loading(app, client, test_user, test_songs, test_playlists):
+    """Tests that a user can successfully load a playlist into a session"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -96,6 +101,7 @@ def test_playlist_loading(app, client, test_user, test_songs, test_playlists):
                 assert session["current_song"]["title"] == "test_song" or session["current_song"]["title"] == "test_song_2"
 
 def test_no_next_song(app, client, test_user, test_songs, test_playlists):
+    """tests that, after a playlist is loaded, if a song is skipped with no new song, nothing happens"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -117,6 +123,7 @@ def test_no_next_song(app, client, test_user, test_songs, test_playlists):
                 assert session["current_song"] == initial_current_song
 
 def test_next_song_no_playlist(app, client, test_user, test_songs, test_playlists):
+    """tests that the user cannot skip a song when a playlist is not loaded"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -132,6 +139,7 @@ def test_next_song_no_playlist(app, client, test_user, test_songs, test_playlist
             assert b"Please load a playlist to skip songs" in response.data
 
 def test_next_song_success(app, client, test_user, test_songs, test_playlists):
+    """tests that the user can skip to the next song when a playlist is loaded and next song exists"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -154,6 +162,7 @@ def test_next_song_success(app, client, test_user, test_songs, test_playlists):
                 assert session["current_song"] != initial_current_song
 
 def test_no_last_song(app, client, test_user, test_songs, test_playlists):
+    """tests that the user cannot backward skip if there is no previous song in a loaded playlist"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -172,6 +181,7 @@ def test_no_last_song(app, client, test_user, test_songs, test_playlists):
                 assert session["current_song"] == initial_current_song
 
 def test_last_song_no_playlist(app, client, test_user, test_songs, test_playlists):
+    """tests that the user cannot backward skip a song if no playlist is loaded"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)
@@ -188,6 +198,7 @@ def test_last_song_no_playlist(app, client, test_user, test_songs, test_playlist
 
 
 def test_last_song_success(app, client, test_user, test_songs, test_playlists):
+    """tests that the user can backward skip a if a previous song exists and playlist is loaded"""
     with test_app.app_context():
         with test_app.test_request_context():
             test_user = db.session.merge(test_user)

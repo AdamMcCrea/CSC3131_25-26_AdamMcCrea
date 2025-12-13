@@ -13,11 +13,11 @@ songs_bp = Blueprint("songs", __name__, template_folder="templates")
 @login_required
 def songs():
     """Page to display all songs in DB, with option to store song in DB, and search form to find individual songs"""
-    from config import Song # lazy import to avoid circular import error
+    from config import Song  # lazy import to avoid circular import error
 
     try:
         form = SongSearch()
-        songs = Song.query.all() # querying all songs in DB
+        songs = Song.query.all()  # querying all songs in DB
         search = False
         # querying DB to find songs that match search given in search form, updating song variable
         if form.validate_on_submit():
@@ -51,7 +51,7 @@ def songs():
 @login_required
 def save(song_id, playlist_id):
     """stores song represented by song_id in playlist defined by playlist_id"""
-    from config import Song, Playlist, db # lazy import to avoid circular import error
+    from config import Song, Playlist, db  # lazy import to avoid circular import error
 
     try:
         all_songs = Song.query.all()
@@ -102,10 +102,12 @@ def save(song_id, playlist_id):
 def play(song_id):
     """Plays a song represented by song_id by updating song session variable to point to song being played and reloads
     page, this plays song via JS player"""
-    from config import Song # lazy import to avoid circular import error
+    from config import Song  # lazy import to avoid circular import error
 
     try:
-        song = Song.query.filter(Song.id == song_id).first() # querying song represented by song id
+        song = Song.query.filter(
+            Song.id == song_id
+        ).first()  # querying song represented by song id
 
         # alerting and logging if non-existent song is played
         if not song:
@@ -120,7 +122,7 @@ def play(song_id):
         }
 
         app_info_log("User played song", song=song.title)
-        return redirect(request.referrer) # reloading page to update player
+        return redirect(request.referrer)  # reloading page to update player
     except Exception as e:
         # logging errors that appear in the code
         error_logger.error(

@@ -169,7 +169,8 @@ def app_info_log(message, email="Couldn't get email", song=None, playlist=None):
 
 def app_warning_log(message, email="Couldn't get email", song=None, playlist=None):
     """Wrapper for warning logger, used to log warnings that could lead to a security threat or problem in correct
-    format, storing variables defined as parameters, with default values if not accessible"""
+    format, storing variables defined as parameters, with default values if not accessible
+    """
     if current_user.is_authenticated:
         if playlist and song:
             app_logger.warning(

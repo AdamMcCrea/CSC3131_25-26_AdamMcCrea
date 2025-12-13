@@ -4,6 +4,7 @@ from flask_login import LoginManager
 
 from config import db, User
 
+# setup for test app
 test_app = Flask(__name__, template_folder="../templates")
 
 test_app.config["SECRET_KEY"] = "TEST"
@@ -20,9 +21,12 @@ login_manager.login_view = "accounts.login"
 
 @login_manager.user_loader
 def load_user(user_email: str):
+    """loads test user from test db"""
 
     return User.query.get(str(user_email))
 
+
+# setting up initialising app and registering blueprints
 db.init_app(test_app)
 
 from accounts.views import accounts_bp
@@ -35,10 +39,13 @@ test_app.register_blueprint(playlists_bp)
 
 @test_app.route("/")
 def home():
+    """test route for home page"""
     return render_template("home.html")
 
 @pytest.fixture(autouse=True)
 def app():
+    """pytest fixture automatically used for all pytests, resets db and session and yields test app so requests can be
+    made"""
 
     with test_app.app_context():
         db.drop_all()
@@ -51,5 +58,6 @@ def app():
 
 @pytest.fixture(autouse=True)
 def client():
+    """yields test client so requests can be made"""
     return test_app.test_client()
 
