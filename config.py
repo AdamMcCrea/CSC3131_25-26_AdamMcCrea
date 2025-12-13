@@ -1,4 +1,5 @@
 import random
+import subprocess
 
 import click
 from azure.storage.blob import BlobServiceClient
@@ -30,8 +31,8 @@ app = Flask(__name__, template_folder="./templates")
 # TODO
 # Build dashboard for metrics and traces once CD set up
 # Add alerts once CD set up
-# move tempo to blob storage
-# deal with tempo transcient error
+# Add reports for tests
+# store reports for tests using tool
 
 # setting up tracing, collects traces using OpenTelemetry, then send it to tempo
 tracer = TracerProvider()
@@ -324,3 +325,20 @@ def seed():
                 f">>> Unable to add songs to DB: {e}\n\nSongs may have been added already, or an error occurred"
             )
             error_logger.error("Failed to seed database")
+
+
+@app.cli.command(name="prod")
+def prod_server():
+    """Runs flask using a server suitable for production (gunicorn), able to handle requests more effectively"""
+
+    # command to run gunicorn server
+    cmd = [
+        "waitress-serve",
+        "--host=0.0.0.0",  # IP address of host
+        "--port=5000",  # port number
+        "app.app",  # where app is defined
+    ]
+
+    print(">>> Running Flask on Production Server")
+    print(">>>Flask running on http://127.0.0.1:5000")
+    subprocess.run(cmd, check=True)

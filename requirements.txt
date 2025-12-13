@@ -55,4 +55,5 @@ beautifulsoup4
 types-WTForms
 
 # production flask server
-gunicorn
+gunicorn # prod server for linux OS (docker)
+waitress # prod server for windows OS (local)
