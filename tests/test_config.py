@@ -1,5 +1,5 @@
 import pytest
-from flask import Flask, render_template
+from flask import Flask, render_template, abort
 from flask_login import LoginManager
 
 from config import db, User
@@ -14,6 +14,43 @@ test_app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 test_app.config["WTF_CSRF_ENABLED"] = False
 test_app.config["TESTING"] = True
 
+# route to raise error used in tests
+@test_app.route("/raise_error/<code>")
+def raise_error(code):
+    abort(int(code))
+
+# custom error messages
+@test_app.errorhandler(404)
+def not_found_error(error):
+    return render_template('errors/404.html'), 404
+
+@test_app.errorhandler(400)
+def not_found_error(error):
+    return render_template('errors/400.html'), 400
+
+@test_app.errorhandler(401)
+def not_found_error(error):
+    return render_template('errors/401.html'), 401
+
+@test_app.errorhandler(403)
+def not_found_error(error):
+    return render_template('errors/403.html'), 403
+
+@test_app.errorhandler(405)
+def not_found_error(error):
+    return render_template('errors/405.html'), 405
+
+@test_app.errorhandler(408)
+def not_found_error(error):
+    return render_template('errors/408.html'), 408
+
+@test_app.errorhandler(429)
+def not_found_error(error):
+    return render_template('errors/429.html'), 429
+
+@test_app.errorhandler(500)
+def not_found_error(error):
+    return render_template('errors/500.html'), 500
 
 login_manager = LoginManager()
 login_manager.init_app(test_app)

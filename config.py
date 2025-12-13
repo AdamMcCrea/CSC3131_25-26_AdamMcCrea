@@ -1,9 +1,12 @@
 import random
 import subprocess
+from http.client import HTTPException
 
 import click
 from azure.storage.blob import BlobServiceClient
-from flask import Flask
+from flask import Flask, render_template
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from flask_login import LoginManager, UserMixin
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
@@ -125,6 +128,54 @@ def load_user(user_email: str):
     """loads user to login manager so they are authenticated"""
     return User.query.get(str(user_email))
 
+# Rendering HTML templates for common error messages
+@app.errorhandler(404)
+def not_found_error(error: HTTPException) -> tuple:
+
+    return render_template("errors/404.html"), 404
+
+
+@app.errorhandler(400)
+def bad_request_error(error: HTTPException) -> tuple:
+
+    return render_template("errors/400.html"), 400
+
+
+@app.errorhandler(401)
+def unauthorised_error(error: HTTPException) -> tuple:
+
+    return render_template("errors/401.html"), 401
+
+
+@app.errorhandler(403)
+def forbidden_error(error: HTTPException) -> tuple:
+
+    return render_template("errors/403.html"), 403
+
+
+@app.errorhandler(405)
+def method_not_allowed_error(error: HTTPException) -> tuple:
+
+    return render_template("errors/405.html"), 405
+
+
+@app.errorhandler(408)
+def timeout_error(error: HTTPException) -> tuple:
+
+    return render_template("errors/408.html"), 408
+
+
+@app.errorhandler(429)
+def too_meany_requests_error(error: HTTPException) -> tuple:
+
+    return render_template("errors/429.html"), 429
+
+
+@app.errorhandler(500)
+def internal_server_error(error: HTTPException) -> tuple:
+
+    return render_template("errors/500.html"), 500
+
 
 class Song(db.Model):  # type: ignore
     """Song class, stores information about each song, with a string path to the file for song cover and audio, so it
@@ -210,6 +261,10 @@ playlist_songs = db.Table(
     db.Column("song_id", db.Integer, db.ForeignKey("song.id"), primary_key=True),
     db.Column("position", db.Integer),
 )
+
+# Setting rate limiter
+limiter = Limiter(key_func=get_remote_address, default_limits=["500 per minute"])
+limiter.init_app(app)
 
 # blueprint registering
 

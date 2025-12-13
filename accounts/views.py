@@ -5,6 +5,7 @@ from sqlalchemy import or_
 from werkzeug.utils import redirect
 
 from accounts.forms import RegistrationForm, LoginForm
+from config import limiter
 from security.logger import app_warning_log, app_info_log, error_logger
 
 accounts_bp = Blueprint("accounts", __name__, template_folder="templates")
@@ -57,7 +58,7 @@ def registration():
         )
         abort(500)
 
-
+@limiter.limit("20 per minute", error_message="Too many requests")
 @accounts_bp.route("/login", methods=["GET", "POST"])
 def login():
     """Logs a user into their account stored in DB, if it exists, and login credentials are correct"""
