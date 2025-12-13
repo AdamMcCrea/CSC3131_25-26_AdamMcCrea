@@ -1,3 +1,4 @@
+import logging
 import pytest
 from flask_login import login_user
 
@@ -5,6 +6,12 @@ from accounts.forms import RegistrationForm
 from config import User, db
 from tests.test_config import test_app, app, client
 
+@pytest.fixture(autouse=True)
+def no_file_logging(monkeypatch):
+    """patches loggers so they do not actually write to logger files"""
+    for logger_name in ["app_logger", "err_logger", "crit_logger"]:
+        logger = logging.getLogger(logger_name)
+        logger.handlers = []
 
 @pytest.fixture
 def test_user():
@@ -47,13 +54,46 @@ def test_existing_email(app, client, test_user):
             assert response.status_code == 200
             assert b"Registration" in response.data
 
-def test_successful_registration(app, client):
-    """tests that account registration is successful with valid credentials"""
+def test_bad_password(app, client):
+    """tests that accounts cannot be created with insecure passwords"""
     data = {
         "email": "email@email.com",
         "username": "user",
         "password": "password",
         "confirm_password": "password"
+    }
+    with test_app.app_context():
+        with test_app.test_request_context():
+            response = client.post("/registration", data=data, follow_redirects=True)
+
+            assert response.status_code == 200
+            assert b"Password must include" in response.data
+            assert not User.query.filter_by(email="email@email.com").first()
+
+def test_password_encryption(app, client):
+    """tests that user passwords are encrypted when their account is created"""
+    data = {
+        "email": "email@email.com",
+        "username": "user",
+        "password": "Password#1",
+        "confirm_password": "Password#1"
+    }
+    with test_app.app_context():
+        with test_app.test_request_context():
+            response = client.post("/registration", data=data, follow_redirects=True)
+
+            assert response.status_code == 200
+            assert User.query.filter_by(email="email@email.com").first()
+            user = User.query.filter_by(email="email@email.com").first()
+            assert user.password != "Password#1"
+
+def test_successful_registration(app, client):
+    """tests that account registration is successful with valid credentials"""
+    data = {
+        "email": "email@email.com",
+        "username": "user",
+        "password": "Password#1",
+        "confirm_password": "Password#1"
     }
     with test_app.app_context():
         with test_app.test_request_context():

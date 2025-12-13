@@ -14,21 +14,42 @@ Flask-Migrate
 Flask-Script
 Flask-SQLAlchemy
 Flask-WTF
-Flask-Admin==2.0.0a2
+Flask-Admin
 Flask-Bcrypt
 Flask-Mail
 WTForms
 Flask-Limiter
 email-validator
 
+# Networking packages
+dnspython
+PySocks
+requests
+idna
 
-#MySQL packages
+# Concurrency Packages
+trio
+greenlet
+
+# MySQL packages
 pymysql
 mysql-connector-python
 cryptography
+SQLAlchemy
+alembic
 
 # Security Packages
 python-json-logger
+logging
+
+# Packaging / Dependancy management tools
+pip
+packaging
+importlib_metadata
+filelock
+
+# typing utils:
+typing_extensions
 
 # open-telemetry observability instruments
 opentelemetry-sdk
@@ -37,9 +58,11 @@ opentelemetry-exporter-prometheus
 opentelemetry-exporter-otlp
 opentelemetry-instrumentation-sqlalchemy
 opentelemetry.instrumentation.requests
+prometheus_client
 
 # shared storage
 azure-storage-blob
+azure-core
 
 # Code Standards Enforcing
 black
@@ -57,3 +80,26 @@ types-WTForms
 # production flask server
 gunicorn # prod server for linux OS (docker)
 waitress # prod server for windows OS (local)
+
+# Security 
+flask_bcrypt
+flask_limiter
+bcrypt
+flask-talisman
+
+# Utils / Helpers
+attrs
+wrapt
+limits
+Deprecated
+ordered-set
+
+# Markdown
+Mako
+Pygments
+rich
+markdown-it-py
+mdurl
+
+# Messaging utils
+blinker

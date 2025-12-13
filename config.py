@@ -1,15 +1,18 @@
 import random
+import re
 import subprocess
 from http.client import HTTPException
 
 import click
 from azure.storage.blob import BlobServiceClient
-from flask import Flask, render_template
+from flask import Flask, render_template, request, abort
+from flask_bcrypt import Bcrypt
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_login import LoginManager, UserMixin
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
+from flask_talisman import Talisman
 from opentelemetry import trace, metrics
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
 from opentelemetry.exporter.prometheus import PrometheusMetricReader
@@ -23,11 +26,10 @@ from prometheus_client import make_wsgi_app
 from sqlalchemy import create_engine
 from werkzeug.middleware.dispatcher import DispatcherMiddleware
 
-from security.logger import error_logger, critical_logger
-
 from accounts.views import accounts_bp
-from songs.views import songs_bp
 from playlists.views import playlists_bp
+from security.logger import error_logger, critical_logger, app_warning_log
+from songs.views import songs_bp
 
 app = Flask(__name__, template_folder="./templates")
 
@@ -99,6 +101,18 @@ db = SQLAlchemy(
 db.init_app(app)
 migrate = Migrate(app, db)
 
+bcrypt = Bcrypt()
+
+# defining Content Security Policy and talisman to control what can be loaded and add security headers
+csp = {
+    "xyz-src": "'self'",
+    "style-src": "https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css",
+    "script-src": [
+        "https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"
+    ],
+}
+talisman = Talisman(app, content_security_policy=csp)
+
 
 class User(db.Model, UserMixin):  # type: ignore
     """User class, stores account information and assigned playlists, user email is used as PK"""
@@ -112,7 +126,9 @@ class User(db.Model, UserMixin):  # type: ignore
     def __init__(self, email, username, password):
         self.email = email
         self.username = username
-        self.password = password
+        self.password = bcrypt.generate_password_hash(password=password).decode(
+            "utf-8"
+        )  # encrypts user password
 
     # overriding usermixin by using email as id
     def get_id(self):
@@ -120,7 +136,9 @@ class User(db.Model, UserMixin):  # type: ignore
 
     def verify_pass(self, given_password):
         """verifies inputted password matches user password"""
-        return self.password == given_password
+        return bcrypt.check_password_hash(
+            self.password, given_password
+        )  # hashes given password to compare to stored password
 
 
 @login_manager.user_loader
@@ -128,53 +146,73 @@ def load_user(user_email: str):
     """loads user to login manager so they are authenticated"""
     return User.query.get(str(user_email))
 
-# Rendering HTML templates for common error messages
+
+# Rendering HTML templates for common error messages, logging that errors occurred
 @app.errorhandler(404)
 def not_found_error(error: HTTPException) -> tuple:
-
+    error_logger.error("A 404 error occurred")
     return render_template("errors/404.html"), 404
 
 
 @app.errorhandler(400)
 def bad_request_error(error: HTTPException) -> tuple:
-
+    app_warning_log("A bad request error occurred")
     return render_template("errors/400.html"), 400
 
 
 @app.errorhandler(401)
 def unauthorised_error(error: HTTPException) -> tuple:
-
+    app_warning_log("An unauthorised error occurred")
     return render_template("errors/401.html"), 401
 
 
 @app.errorhandler(403)
 def forbidden_error(error: HTTPException) -> tuple:
-
+    app_warning_log("A forbidden request error occurred")
     return render_template("errors/403.html"), 403
 
 
 @app.errorhandler(405)
 def method_not_allowed_error(error: HTTPException) -> tuple:
-
+    app_warning_log("A method not allowed error occurred")
     return render_template("errors/405.html"), 405
 
 
 @app.errorhandler(408)
 def timeout_error(error: HTTPException) -> tuple:
-
+    app_warning_log("A timeout occurred")
     return render_template("errors/408.html"), 408
 
 
 @app.errorhandler(429)
-def too_meany_requests_error(error: HTTPException) -> tuple:
-
+def too_many_requests_error(error: HTTPException) -> tuple:
+    app_warning_log("Too many requests occurred")
     return render_template("errors/429.html"), 429
 
 
 @app.errorhandler(500)
 def internal_server_error(error: HTTPException) -> tuple:
-
+    # no logging needed here, every function logs a 500 error if it occurs
     return render_template("errors/500.html"), 500
+
+
+@app.before_request
+def validate_inputs():
+    """Validates inputs so they do not include suspicious patterns that could suggest an attack"""
+
+    # defining suspicious patterns
+    SUSPICIOUS_PATTERNS = [
+        r"<\s*script\b",  # XSS
+        r"on\w+=['\"].*?['\"]",  # Inline event handlers
+        r"(union|select|insert|delete|update|drop)\s",  # SQLi keywords
+        r"(--|;|/\*|\*/)",  # SQL comments
+    ]
+    SUSPICIOUS_REGEX = re.compile("|".join(SUSPICIOUS_PATTERNS), re.IGNORECASE)
+
+    for key, value in request.form.items():
+        if SUSPICIOUS_REGEX.search(str(value)) is not None:
+            app_warning_log(f"Malicious input detected in field: {key}")
+            abort(400, description=f"Malicious input detected in field '{key}'")
 
 
 class Song(db.Model):  # type: ignore

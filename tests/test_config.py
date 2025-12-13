@@ -1,8 +1,11 @@
+import re
+
 import pytest
-from flask import Flask, render_template, abort
+from flask import Flask, render_template, abort, request
 from flask_login import LoginManager
 
 from config import db, User
+from security.logger import app_warning_log
 
 # setup for test app
 test_app = Flask(__name__, template_folder="../templates")
@@ -51,6 +54,25 @@ def not_found_error(error):
 @test_app.errorhandler(500)
 def not_found_error(error):
     return render_template('errors/500.html'), 500
+
+# input validation
+@test_app.before_request
+def validate_inputs():
+    """Validates inputs so they do not include suspicious patterns that could suggest an attack"""
+
+    # defining suspicious patterns
+    SUSPICIOUS_PATTERNS = [
+        r"<\s*script\b",  # XSS
+        r"on\w+=['\"].*?['\"]",  # Inline event handlers
+        r"(union|select|insert|delete|update|drop)\s",  # SQLi keywords
+        r"(--|;|/\*|\*/)",  # SQL comments
+    ]
+    SUSPICIOUS_REGEX = re.compile("|".join(SUSPICIOUS_PATTERNS), re.IGNORECASE)
+
+    for key, value in request.form.items():
+        if SUSPICIOUS_REGEX.search(str(value)) is not None:
+            app_warning_log(f"Malicious input detected in field: {key}")
+            abort(400, description=f"Malicious input detected in field '{key}'")
 
 login_manager = LoginManager()
 login_manager.init_app(test_app)

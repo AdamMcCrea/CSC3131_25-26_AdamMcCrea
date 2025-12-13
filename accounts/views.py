@@ -5,7 +5,6 @@ from sqlalchemy import or_
 from werkzeug.utils import redirect
 
 from accounts.forms import RegistrationForm, LoginForm
-from config import limiter
 from security.logger import app_warning_log, app_info_log, error_logger
 
 accounts_bp = Blueprint("accounts", __name__, template_folder="templates")
@@ -40,6 +39,20 @@ def registration():
                 )
                 return render_template("accounts/registration.html", form=form)
 
+            # enforcing a password policy on acccounts, passwords must have 8-15 chars, at least 1 uppercase and
+            # lowercase letter, one number, and a special char
+            if not strong_password(form.password.data):
+                flash(
+                    "Password must include: between 8 and 15 characters, at least 1 uppercase letter, at least 1 "
+                    "lowercase letter, at least 1 digit and at least 1 special (non-word) character",
+                    category="danger",
+                )
+                app_warning_log(
+                    "User attempted to create account with insecure password",
+                    email=form.email.data,
+                )
+                return render_template("accounts/registration.html", form=form)
+
             # defining new user based on information defined in the registration form
             new_user = User(form.email.data, form.username.data, form.password.data)
             db.session.add(new_user)
@@ -58,7 +71,7 @@ def registration():
         )
         abort(500)
 
-@limiter.limit("20 per minute", error_message="Too many requests")
+
 @accounts_bp.route("/login", methods=["GET", "POST"])
 def login():
     """Logs a user into their account stored in DB, if it exists, and login credentials are correct"""
@@ -127,3 +140,21 @@ def logout():
         abort(500)
 
     return render_template("home.html")
+
+
+def strong_password(password: str) -> bool:
+    """checks if the given password is sufficiently strong (is between 8 and 15 chars, has a capital letter, lower case
+    letter, number, and special character)"""
+    if len(password) < 8 or len(password) > 15:  # Length check
+        return False
+    if not any(x.isupper() for x in password):  # Checks for a capital letter
+        return False
+    if not any(x.islower() for x in password):  # Checks for a lowercase letter
+        return False
+    if not any(x.isdigit() for x in password):  # Number check
+        return False
+    if not any(
+        not x.isdigit() and not x.isalpha() for x in password
+    ):  # Checks for a special character
+        return False
+    return True

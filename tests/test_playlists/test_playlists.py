@@ -1,9 +1,16 @@
+import logging
 import pytest
 from flask_login import login_user
 
 from config import Song, db, User, Playlist, playlist_songs
 from tests.test_config import test_app, client, app
 
+@pytest.fixture(autouse=True)
+def no_file_logging(monkeypatch):
+    """patches loggers so they do not actually write to logger files"""
+    for logger_name in ["app_logger", "err_logger", "crit_logger"]:
+        logger = logging.getLogger(logger_name)
+        logger.handlers = []
 
 @pytest.fixture
 def test_songs():
