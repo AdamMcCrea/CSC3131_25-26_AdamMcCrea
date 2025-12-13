@@ -9,3 +9,5 @@ No Kings Royal Slaps by LOPKERJO, from Free Music Archive (https://freemusicarch
 Next Stop Planet Earth by Dirk Dehler, from Free Music Archive (https://freemusicarchive.org/music/dirk-dehler/single/next-stop-planet-earth/), licensed under CC BY 4.0
 Raboday Savon lave by Kreyol Mizik, from Free Music Archive (https://freemusicarchive.org/music/kreyol-mizik/single/raboday-savon-lave/), licensed under CC BY 4.0
 WHATEVER I PLEASE by Chris Wolverine Matthew, from Free Music Archive (https://freemusicarchive.org/music/chris-wolverine-matthew/aint-no-holding-back/whatever-i-please/), licensed under CC BY 4.0
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.en

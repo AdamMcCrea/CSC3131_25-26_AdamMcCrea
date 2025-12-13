@@ -168,15 +168,24 @@ The backend for the pages of the application can be found in the 'accounts', 'so
 with view functions to define the behaviour of each page and link in the 'views.py' files, and with the flask forms
 used for each page in the 'forms.py' files, pages are defined using blueprints defined in views.py.
 
-The frontend for the pages of the application can be found in the 'templates' directory, which contains the HTML files
-used to render each page, JINJA2 is used to enable communication between the frontend and backend, and Javascript is embedded
-directly in these HTML files. Each template builds on 'base.html' using JINJA2, so that a sidebar and media player are rendered on every page
-
 Loggers, and the functions that wrap them, can be found [here](security/logger.py)
 
 Unit tests for the backend code can be found in the 'tests' package, which is separated into packages that mirror the 
 packages used in the backend, the app configuration for tests can be found [here](tests/test_config.py)
 
+### Frontend:
+The frontend for the pages of the application can be found in the 'templates' directory, which contains the HTML files
+used to render each page, JINJA2 is used to enable communication between the frontend and backend, and Javascript is embedded
+directly in these HTML files. Each template builds on 'base.html' using JINJA2, so that a sidebar and media player are rendered on every page
+
+### Tools / other:
+
 Config files for code formatting tools, and Nginx when run locally can be found in the project root
 
 Dockerfiles and config files for each devops tool can be found in the 'tools' directory, this enables the creation of container apps for each tool
+
+## Licences 
+
+Licenses and credits for the songs used are shown [here](LICENSE.md)
+
+All songs were sourced from https://freemusicarchive.org/, and  each have CC BY 4.0 licences, so can be freely shared with credit
