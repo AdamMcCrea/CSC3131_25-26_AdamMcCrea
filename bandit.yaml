@@ -12,6 +12,7 @@ skips:
   - B404
   - B603
   - B106
+  - B104 # supressing running on all ports required by CD
 
 # flags medium and above vulnerabilities with medium and above confidence
 severity_level: medium

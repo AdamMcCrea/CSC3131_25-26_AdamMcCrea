@@ -33,3 +33,4 @@
 {"asctime": "2025-11-20T19:17:52", "module": "views", "funcName": "save", "lineno": 52, "process": 6896, "message": "Playlist or song does not exist when saving song", "ip": "127.0.0.1"}
 {"asctime": "2025-11-20T19:17:52", "module": "views", "funcName": "save", "lineno": 52, "process": 6896, "message": "Playlist or song does not exist when saving song", "ip": "127.0.0.1"}
 {"asctime": "2025-11-20T19:17:52", "module": "views", "funcName": "save", "lineno": 52, "process": 6896, "message": "Playlist or song does not exist when saving song", "ip": "127.0.0.1"}
+{"asctime": "2025-12-14T19:45:11", "module": "config", "funcName": "not_found_error", "lineno": 212, "process": 12036, "message": "A 404 error occurred", "ip": null}

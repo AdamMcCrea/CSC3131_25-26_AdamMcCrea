@@ -43,10 +43,6 @@ app = Flask(__name__, template_folder="./templates")
 # Add reports for tests
 # store reports for tests using tool
 
-# SAST testing with bandit in CI/CD
-# dependancy scanning in CI/CD
-# Containr security - scanning docker containers using Trivy for example
-
 # setting up tracing, collects traces using OpenTelemetry, then send it to tempo
 tracer = TracerProvider()
 trace.set_tracer_provider(tracer)
