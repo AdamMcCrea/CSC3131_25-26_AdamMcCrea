@@ -73,9 +73,6 @@ def get_secret(key, path="that-record", mount_point="secret"):
     return secret["data"]["data"].get(key)
 
 
-# setting default URI to avoid errors in pre commit hooks
-app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+pymysql://avnadmin:AVNS_-epCjblUpmgvSMG_nqt@that-record-adampatchettmccrea-615a.e.aivencloud.com:16458/defaultdb"
-
 # tries to get secret info from vault, if docker compose is active
 try:
     # Defining secrets vault to securely store secret values, interfacing with vault tool
@@ -115,6 +112,10 @@ except (
     app.config["DB_HOST"] = os.getenv("DB_HOST")
     app.config["DB_PORT"] = os.getenv("DB_PORT")
     app.config["DB_NAME"] = os.getenv("DB_NAME")
+
+# Fallback in case secrets not set by either vault or .env file
+if not app.config["SQLALCHEMY_DATABASE_URI"]:
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
 
 # setting up login manager to track current_user
 login_manager = LoginManager()
