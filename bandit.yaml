@@ -1,0 +1,12 @@
+# excluding tests and migrations as these are performed locally
+exclude_dirs:
+  - tests
+  - migrations
+
+# skips assert statements
+skips:
+  - B101
+
+# flags medium and above vunerabilities
+severity: medium
+confidence: medium

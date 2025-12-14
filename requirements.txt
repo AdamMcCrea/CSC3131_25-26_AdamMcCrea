@@ -65,6 +65,7 @@ black
 flake8-pyproject
 mypy
 pre-commit
+bandit
 
 # Testing Packages
 pytest
@@ -73,6 +74,7 @@ pytest-html
 beautifulsoup4
 types-WTForms
 types-requests
+pre-commit
 
 # production flask server
 gunicorn # prod server for linux OS (docker)

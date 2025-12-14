@@ -97,6 +97,7 @@ To adhere to PEP 8 code standards, and to ensure valid and readable code, the fo
 |   Mypy   |          python type checking          |
 | Prettier | Automatically formats HTML, CSS and JS |
 | HTMLHint |         linting for HTML files         |
+|  Bandit  |   Scans for security vunerabilities    |  
 
 Individual tools can be run using the following respectively:
 

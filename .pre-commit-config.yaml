@@ -42,3 +42,16 @@ repos:
         entry: npx htmlhint
         language: system
         files: \.(html)$
+
+  # Bandit to scan for security vulnerabilities
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.7
+    hooks:
+      - id: bandit
+        args: ["-c", "bandit.yaml", "-r", "."]
+        exclude: |
+          (?x)^(
+            tests/|
+            migrations/|
+            .*_test\.py
+          )$
