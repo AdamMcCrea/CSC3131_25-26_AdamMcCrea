@@ -1,10 +1,10 @@
 # Flask Framework Packages
 click
-Flask
+Flask>=2.3
 itsdangerous
 Jinja2
 MarkupSafe
-Werkzeug
+Werkzeug>=2.3
 pyotp
 
 
@@ -82,7 +82,6 @@ waitress # prod server for windows OS (local)
 
 # Security
 python-json-logger
-logging
 flask_bcrypt
 flask_limiter
 bcrypt
