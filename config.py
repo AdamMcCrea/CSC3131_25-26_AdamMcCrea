@@ -88,7 +88,7 @@ try:
     app.config["DB_HOST"] = get_secret("DB_HOST")
     app.config["DB_PORT"] = get_secret("DB_PORT")
     app.config["DB_NAME"] = get_secret("DB_NAME")
-# If vault cannot be accessed (docker compose inactive), using .env file
+# If vault cannot be accessed (docker compose inactive), using .env file or github secrets
 except (
     hvac.exceptions.Forbidden,
     hvac.exceptions.InvalidPath,
@@ -114,7 +114,8 @@ except (
     app.config["DB_NAME"] = os.getenv("DB_NAME")
 
 # Fallback in case secrets not set by either vault or .env file
-if not app.config["SQLALCHEMY_DATABASE_URI"]:
+db_uri = app.config.get("SQLALCHEMY_DATABASE_URI")
+if not db_uri:
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
 
 # setting up login manager to track current_user
