@@ -4,7 +4,7 @@ import pytest
 from flask import Flask, render_template, abort, request
 from flask_login import LoginManager
 
-from config import db, User
+from config import db, User, app
 from security.logger import app_warning_log
 
 # setup for test app

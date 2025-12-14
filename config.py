@@ -6,7 +6,7 @@ from http.client import HTTPException
 
 import click
 import hvac
-import requests
+import requests  # type: ignore
 from azure.storage.blob import BlobServiceClient
 from dotenv import load_dotenv
 from flask import Flask, render_template, request, abort
@@ -77,6 +77,9 @@ def get_secret(key, path="that-record", mount_point="secret"):
     return secret["data"]["data"].get(key)
 
 
+# setting default URI to avoid errors in pre commit hooks
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
+
 # tries to get secret info from vault, if docker compose is active
 try:
     # Defining secrets vault to securely store secret values, interfacing with vault tool
@@ -98,13 +101,19 @@ except (
     hvac.exceptions.InvalidPath,
     requests.exceptions.ConnectionError,
 ):
+    # Building absolute file path for .env file
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    dotenv_path = os.path.join(BASE_DIR, "secrets.env")
     # Loading .env file if vault fails
-    load_dotenv("secrets.env")
+    load_dotenv(dotenv_path)
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
     app.config["SERVER_NAME"] = os.getenv("SERVER_NAME")
 
     # DB config and account info
-    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("SQLALCHEMY_DATABASE_URI")
+
+    # avoiding error in pre commit hooks by not setting database URI when .env does not exist
+    if os.getenv("SQLALCHEMY_DATABASE_URI") is not None:
+        app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("SQLALCHEMY_DATABASE_URI")
     app.config["DB_USER"] = os.getenv("DB_USER")
     app.config["DB_PASS"] = os.getenv("DB_PASS")
     app.config["DB_HOST"] = os.getenv("DB_HOST")
