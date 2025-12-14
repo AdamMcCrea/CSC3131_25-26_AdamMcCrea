@@ -6,3 +6,4 @@ migrations
 tempo
 instance
 tests/instance
+*.exe
