@@ -60,7 +60,7 @@ jobs:
       - name: "Configure env variables for web app"
         uses: azure/CLI@v1
         with:
-          azcliversion: '2.88.0'
+          azcliversion: latest
           inlineScript: |
             az webapp config appsettings set \
               --name that-record \
