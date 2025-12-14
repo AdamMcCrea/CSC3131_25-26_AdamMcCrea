@@ -54,4 +54,5 @@ repos:
             tests/|
             migrations/|
             .*_test\.py
+            .venv/
           )$
