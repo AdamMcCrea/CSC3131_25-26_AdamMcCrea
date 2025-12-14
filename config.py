@@ -1,10 +1,14 @@
+import os
 import random
 import re
 import subprocess
 from http.client import HTTPException
 
 import click
+import hvac
+import requests
 from azure.storage.blob import BlobServiceClient
+from dotenv import load_dotenv
 from flask import Flask, render_template, request, abort
 from flask_bcrypt import Bcrypt
 from flask_limiter import Limiter
@@ -39,6 +43,10 @@ app = Flask(__name__, template_folder="./templates")
 # Add reports for tests
 # store reports for tests using tool
 
+# SAST testing with bandit in CI/CD
+# dependancy scanning in CI/CD
+# Containr security - scanning docker containers using Trivy for example
+
 # setting up tracing, collects traces using OpenTelemetry, then send it to tempo
 tracer = TracerProvider()
 trace.set_tracer_provider(tracer)
@@ -62,20 +70,46 @@ flask_instrumentor.instrument_app(app)
 external_instrumentor = RequestsInstrumentor()
 external_instrumentor.instrument()
 
-# App config, should use env file for security
-app.config["SECRET_KEY"] = "secret"
-app.config["SERVER_NAME"] = "127.0.0.1"
 
-# DB config and account info
-app.config["SQLALCHEMY_DATABASE_URI"] = (
-    "mysql+pymysql://avnadmin:AVNS_-epCjblUpmgvSMG_nqt@that-record-"
-    "adampatchettmccrea-615a.e.aivencloud.com:16458/defaultdb"
-)
-app.config["DB_USER"] = "avnadmin"
-app.config["DB_PASS"] = "AVNS_-epCjblUpmgvSMG_nqt"
-app.config["DB_HOST"] = "that-record-adampatchettmccrea-615a.e.aivencloud.com"
-app.config["DB_PORT"] = "16458"
-app.config["DB_NAME"] = "defaultdb"
+def get_secret(key, path="that-record", mount_point="secret"):
+    """gets secret values from hashicorp vault, so we only get individual data we need"""
+    secret = vault.secrets.kv.v2.read_secret_version(path=path, mount_point=mount_point)
+    return secret["data"]["data"].get(key)
+
+
+# tries to get secret info from vault, if docker compose is active
+try:
+    # Defining secrets vault to securely store secret values, interfacing with vault tool
+    vault = hvac.Client(url="http://localhost:8200", token="root")
+
+    app.config["SECRET_KEY"] = get_secret("SECRET_KEY")
+    app.config["SERVER_NAME"] = get_secret("SERVER_NAME")
+
+    # DB config and account info
+    app.config["SQLALCHEMY_DATABASE_URI"] = get_secret("SQLALCHEMY_DATABASE_URI")
+    app.config["DB_USER"] = get_secret("DB_USER")
+    app.config["DB_PASS"] = get_secret("DB_PASS")
+    app.config["DB_HOST"] = get_secret("DB_HOST")
+    app.config["DB_PORT"] = get_secret("DB_PORT")
+    app.config["DB_NAME"] = get_secret("DB_NAME")
+# If vault cannot be accessed (docker compose inactive), using .env file
+except (
+    hvac.exceptions.Forbidden,
+    hvac.exceptions.InvalidPath,
+    requests.exceptions.ConnectionError,
+):
+    # Loading .env file if vault fails
+    load_dotenv("secrets.env")
+    app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
+    app.config["SERVER_NAME"] = os.getenv("SERVER_NAME")
+
+    # DB config and account info
+    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("SQLALCHEMY_DATABASE_URI")
+    app.config["DB_USER"] = os.getenv("DB_USER")
+    app.config["DB_PASS"] = os.getenv("DB_PASS")
+    app.config["DB_HOST"] = os.getenv("DB_HOST")
+    app.config["DB_PORT"] = os.getenv("DB_PORT")
+    app.config["DB_NAME"] = os.getenv("DB_NAME")
 
 # setting up login manager to track current_user
 login_manager = LoginManager()
@@ -105,13 +139,29 @@ bcrypt = Bcrypt()
 
 # defining Content Security Policy and talisman to control what can be loaded and add security headers
 csp = {
-    "xyz-src": "'self'",
-    "style-src": "https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css",
-    "script-src": [
-        "https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"
+    "default-src": "'self'",
+    "style-src": [
+        "'self'",
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com",
+        "'unsafe-inline'",  # allows your inline <style> block
     ],
+    "script-src": [
+        "'self'",
+        "https://cdn.jsdelivr.net",
+        "'unsafe-inline'",  # if you use inline scripts
+    ],
+    "font-src": [
+        "https://fonts.gstatic.com",
+        "https://cdnjs.cloudflare.com",
+    ],
+    "img-src": [
+        "'self'",
+        "data:",
+        "https://that-record.blob.core.windows.net",
+    ],  # allow your storage images
 }
-talisman = Talisman(app, content_security_policy=csp)
+talisman = Talisman(app, content_security_policy=csp, force_https=False)
 
 
 class User(db.Model, UserMixin):  # type: ignore

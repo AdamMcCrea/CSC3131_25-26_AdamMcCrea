@@ -93,6 +93,32 @@ services:
       - /sys:/sys:ro
       - /var/lib/docker/:/var/lib/docker:ro
 
+  # Security:
+  # Hashicorp Vault - Securely stores secret values
+  vault:
+    image: hashicorp/vault:1.15
+    container_name: vault
+    ports:
+      - "8200:8200"
+    cap_add:
+      - "IPC_LOCK"
+    environment:
+      VAULT_DEV_LISTEN_ADDRESS: 0.0.0.0:8200
+      VAULT_ADDR: http://0.0.0.0:8200
+      VAULT_TOKEN: hvs.KLI01iDrI9clBzpVApNS9wTF
+    command: >
+      /bin/sh -c "
+        vault server -config=/vault/config/vault.hcl &
+        sleep 5 &&
+        /vault/config/unseal.sh &&
+        vault login hvs.KLI01iDrI9clBzpVApNS9wTF &&
+        /vault/config/populate.sh &&
+        wait
+      "
+    volumes:
+      - ./vault-config:/vault/config
+      - vault-data:/vault/file
+
   # Scaling:
   # Nginx - reverse proxy to forward requests to multiple app instances (which could be hosted on other servers)
   web:
@@ -110,3 +136,7 @@ services:
   app:
     image: adammccrea/that-record:latest
     scale: 3
+
+# Defining volumes
+volumes:
+  vault-data:

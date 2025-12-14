@@ -24,7 +24,7 @@ email-validator
 # Networking packages
 dnspython
 PySocks
-requests
+requests==2.32.4
 idna
 
 # Concurrency Packages
@@ -38,12 +38,8 @@ cryptography
 SQLAlchemy
 alembic
 
-# Security Packages
-python-json-logger
-logging
-
 # Packaging / Dependancy management tools
-pip
+pip==25.3
 packaging
 importlib_metadata
 filelock
@@ -81,11 +77,15 @@ types-WTForms
 gunicorn # prod server for linux OS (docker)
 waitress # prod server for windows OS (local)
 
-# Security 
+# Security
+python-json-logger
+logging
 flask_bcrypt
 flask_limiter
 bcrypt
 flask-talisman
+hvac
+python-dotenv
 
 # Utils / Helpers
 attrs

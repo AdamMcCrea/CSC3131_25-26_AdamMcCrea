@@ -46,18 +46,19 @@ contains the songs, to do this, simply run the following in the terminal:
 
 This application is designed to run alongside the tools detailed below:
 
-|   **Tool**    |                        **Purpose**                         | **Port number** |  
-|:-------------:|:----------------------------------------------------------:|:---------------:|
-| Elasticsearch |          centralised storage for application logs          |      9200       |
-|    Kibana     |                visualisation tool for logs                 |      5601       |
-|   Filebeat    |                 sends log files to Kibana                  |       N/A       |
-|   Logstash    |            Processes logs before visualisation             |      5044       |
-|  Prometheus   |        Scrapes and stores metrics from application         |      9090       |
-|    Grafana    |         visualisation tool for metrics and traces          |      3000       |
-|     Tempo     |             Receives and sends traces from app             |      3200       |
-|   Cadvisor    |                 monitors container metrics                 |      8080       |
-|     Nginx     | reverse proxy to direct requests to multiple app instances |       80        |
-|      app      | Application set up with 3 app instances to handle requests |       N/A       |
+|    **Tool**     |                        **Purpose**                         | **Port number** |  
+|:---------------:|:----------------------------------------------------------:|:---------------:|
+|  Elasticsearch  |          centralised storage for application logs          |      9200       |
+|     Kibana      |                visualisation tool for logs                 |      5601       |
+|    Filebeat     |                 sends log files to Kibana                  |       N/A       |
+|    Logstash     |            Processes logs before visualisation             |      5044       |
+|   Prometheus    |        Scrapes and stores metrics from application         |      9090       |
+|     Grafana     |         visualisation tool for metrics and traces          |      3000       |
+|      Tempo      |             Receives and sends traces from app             |      3200       |
+|    Cadvisor     |                 monitors container metrics                 |      8080       |
+|      Nginx      | reverse proxy to direct requests to multiple app instances |       80        |
+|       app       | Application set up with 3 app instances to handle requests |       N/A       |
+| Hashicorp Vault |               Securely stores secret values                |      8200       | 
 
 To run the application with these tools, simply run the following in the terminal to the run tools and application in 
 docker
@@ -184,8 +185,16 @@ Config files for code formatting tools, and Nginx when run locally can be found 
 
 Dockerfiles and config files for each devops tool can be found in the 'tools' directory, this enables the creation of container apps for each tool
 
-## Licences 
+## Licences:
 
 Licenses and credits for the songs used are shown [here](LICENSE.md)
 
 All songs were sourced from https://freemusicarchive.org/, and  each have CC BY 4.0 licences, so can be freely shared with credit
+
+## Secrets:
+
+Sensitive, secret values are defined in a .env file and stored in a hashicorp vault, to store secrets or update secret values,
+simply run the following:
+
+        flask secrets
+
