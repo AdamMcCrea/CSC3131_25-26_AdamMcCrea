@@ -64,3 +64,13 @@ jobs:
           app-name: 'that-record'
           slot-name: 'Production'
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_4066B556947C4F7498E518483DAB7842 }}
+          # Inclding secret values
+          configuration-settings: |
+            SQLALCHEMY_DATABASE_URI=${{ secrets.SQLALCHEMY_DATABASE_URI }}
+            SERVER_NAME=${{ secrets.SERVER_NAME }}
+            SECRET_KEY=${{ secrets.SECRET_KEY }}
+            DB_USER=${{ secrets.DB_USER }}
+            DB_PORT=${{ secrets.DB_PORT }}
+            DB_PASS=${{ secrets.DB_PASS }}
+            DB_NAME=${{ secrets.DB_NAME }}
+            DB_HOST=${{ secrets.DB_HOST }}
