@@ -1,0 +1,12 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "sites_that_record_name": {
+            "value": "that-record"
+        },
+        "serverfarms_ASP_c3025412_a3e1_externalid": {
+            "value": "/subscriptions/20ac7c6d-4bee-433d-b31e-cec29aa7261a/resourceGroups/c3025412/providers/Microsoft.Web/serverFarms/ASP-c3025412-a3e1"
+        }
+    }
+}
