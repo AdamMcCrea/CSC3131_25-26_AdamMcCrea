@@ -19,7 +19,12 @@ spec:
         - name: logstash
           image: docker.elastic.co/logstash/logstash:9.2.0
           ports:
-            - containerPort: 5044  # Beats input
+            - containerPort: 5044
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              cpu: 500m
           volumeMounts:
             - name: logstash-config
               mountPath: /usr/share/logstash/pipeline/

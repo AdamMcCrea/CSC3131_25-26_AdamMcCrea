@@ -18,3 +18,8 @@ spec:
           image: adammccrea/that-record:latest
           ports:
             - containerPort: 5000
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              cpu: 500m
