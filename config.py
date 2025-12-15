@@ -43,7 +43,6 @@ app = Flask(__name__, template_folder="./templates")
 # Add reports for tests
 # store reports for tests using tool
 
-# extend scalability - KEDA for events based scaling
 # extend observability
 
 # setting up tracing, collects traces using OpenTelemetry, then send it to tempo
