@@ -1,0 +1,16 @@
+# Staging deployment for app, used to deploy app to staging environment without scaling
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: that-record
+  namespace: staging
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: app
+          image: adammccrea/that-record:latest
+          env:
+            - name: ENV
+              value: staging

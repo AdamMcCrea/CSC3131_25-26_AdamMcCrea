@@ -1,11 +1,13 @@
+# Elasticsearch service that can communicate to other services in cluster
 apiVersion: v1
 kind: Service
 metadata:
   name: elasticsearch
-  namespace: observability
+  namespace: observability # in observability namespace
 spec:
   clusterIP: None
   selector:
     app: elasticsearch
+  # exposing port to other services
   ports:
     - port: 9200

@@ -1,3 +1,4 @@
+# Service for app which can communicate with other serices via defined ports
 apiVersion: v1
 kind: Service
 metadata:
@@ -6,6 +7,7 @@ metadata:
 spec:
   selector:
     app: app
+  # defining ports accessible in cluster
   ports:
     - port: 80
       targetPort: 5000

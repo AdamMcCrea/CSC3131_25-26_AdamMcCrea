@@ -43,7 +43,7 @@ app = Flask(__name__, template_folder="./templates")
 # Add reports for tests
 # store reports for tests using tool
 
-# extend observability
+# extend observability - automate collection in CI/CD if needed
 
 # setting up tracing, collects traces using OpenTelemetry, then send it to tempo
 tracer = TracerProvider()
@@ -153,12 +153,13 @@ csp = {
         "'self'",
         "https://cdn.jsdelivr.net",
         "https://fonts.googleapis.com",
-        "'unsafe-inline'",  # allows your inline <style> block
+        "https://cdnjs.cloudflare.com",
+        "'unsafe-inline'",
     ],
     "script-src": [
         "'self'",
         "https://cdn.jsdelivr.net",
-        "'unsafe-inline'",  # if you use inline scripts
+        "'unsafe-inline'",
     ],
     "font-src": [
         "https://fonts.gstatic.com",
@@ -167,8 +168,12 @@ csp = {
     "img-src": [
         "'self'",
         "data:",
-        "https://that-record.blob.core.windows.net",
-    ],  # allow your storage images
+        "https://thatrecord.blob.core.windows.net",
+    ],
+    "media-src": [
+        "'self'",
+        "https://thatrecord.blob.core.windows.net",
+    ],
 }
 talisman = Talisman(app, content_security_policy=csp, force_https=False)
 

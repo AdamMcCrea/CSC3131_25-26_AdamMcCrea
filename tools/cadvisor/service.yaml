@@ -1,12 +1,14 @@
+# Service for Cadvisor which communicates to other services
 apiVersion: v1
 kind: Service
 metadata:
   name: cadvisor
   namespace: observability
 spec:
-  type: ClusterIP
+  type: ClusterIP # communicates in kubernetes cluster
   selector:
     app: cadvisor
+  # exposing port to other services
   ports:
     - protocol: TCP
       port: 8080

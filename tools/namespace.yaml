@@ -1,9 +1,18 @@
+# Defining kubernetes namespaces
+# observability namespace - used by observability tools and app to allow easy communication between tools and app instances
 apiVersion: v1
 kind: Namespace
 metadata:
   name: observability
 ---
+# web namespace, used by nginx reverse proxy
 apiVersion: v1
 kind: Namespace
 metadata:
   name: web
+---
+# staging namespace, used by staging app (staging environment)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: staging

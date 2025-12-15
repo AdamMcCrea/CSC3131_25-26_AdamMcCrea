@@ -1,6 +1,8 @@
+# Config file for prometheus, used by docker compose
 global:
   scrape_interval: 5s
 
+# defines inputs to prometheus, scrapes metrics from app, and traces from cadvisor
 scrape_configs:
   - job_name: 'app'
     static_configs:

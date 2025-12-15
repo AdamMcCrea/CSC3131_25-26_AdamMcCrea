@@ -1,9 +1,11 @@
+# configmap for prometheus, defines config for kubernetes service
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: prometheus-config
-  namespace: observability
+  namespace: observability # in observability namespace
 data:
+  # scrapes metrics from app (using opentelemetry), and traces from cadvisor
   prometheus.yml: |
     global:
       scrape_interval: 5s

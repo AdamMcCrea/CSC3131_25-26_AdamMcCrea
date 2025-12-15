@@ -1,3 +1,4 @@
+# Scaled version of app, can be automatically scaled by KEDA to handle events based and auto scaling
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
@@ -6,13 +7,17 @@ metadata:
 spec:
   scaleTargetRef:
     name: app
+  # Sets min and max n.o. instances
   minReplicaCount: 2
   maxReplicaCount: 10
+  # defines auto scaling triggers
   triggers:
+    # Tries to keep CPU usage at 50%
     - type: cpu
       metadata:
         type: Utilization
         value: "50"
+    # Uses prometheus metrics (total requests in a minute here) to scale app to 100% CPU usage
     - type: prometheus
       metadata:
         serverAddress: http://prometheus.observability.svc.cluster.local:9090

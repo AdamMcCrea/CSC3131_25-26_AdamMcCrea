@@ -1,10 +1,11 @@
+# Kubernetes delpoyment for app
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: app
-  namespace: observability
+  namespace: observability # observability namespace to easily connect to observability apps
 spec:
-  replicas: 3
+  replicas: 3 # 3 instances to each handle requests (can be changed via CLI for scaling)
   selector:
     matchLabels:
       app: app
@@ -14,10 +15,12 @@ spec:
         app: app
     spec:
       containers:
+        # defines app container with port number
         - name: app
           image: adammccrea/that-record:latest
           ports:
             - containerPort: 5000
+          # limits resources app can use
           resources:
             requests:
               cpu: 100m

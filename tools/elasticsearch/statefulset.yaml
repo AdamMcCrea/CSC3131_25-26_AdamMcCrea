@@ -1,8 +1,9 @@
+# Defining stateful deployment for elasticsearch (since it stores logs)
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: elasticsearch
-  namespace: observability
+  namespace: observability # in observability namespace
 spec:
   serviceName: elasticsearch
   replicas: 1
@@ -15,23 +16,27 @@ spec:
         app: elasticsearch
     spec:
       containers:
+        # Defining elasticsearch container
         - name: elasticsearch
           image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
           env:
             - name: discovery.type
               value: single-node
             - name: xpack.security.enabled
-              value: "false"
+              value: "false" # no security is used (ran locally so security not needed)
+          # exposing port to other services
           ports:
             - containerPort: 9200
           volumeMounts:
+          # mounting log storage
             - name: data
               mountPath: /usr/share/elasticsearch/data
+  # defining where logs are stored in container
   volumeClaimTemplates:
     - metadata:
         name: data
       spec:
-        accessModes: ["ReadWriteOnce"]
+        accessModes: ["ReadWrite"] # can read logs and write to logs
         resources:
           requests:
-            storage: 10Gi
+            storage: 10Gi # 10GB storage

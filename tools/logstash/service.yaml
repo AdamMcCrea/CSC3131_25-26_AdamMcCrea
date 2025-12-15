@@ -1,11 +1,13 @@
+# Kubernetes service for logstash
 apiVersion: v1
 kind: Service
 metadata:
   name: logstash
-  namespace: observability
+  namespace: observability # in observability namespace
 spec:
   selector:
     app: logstash
+  # using port 5044 in cluster
   ports:
     - port: 5044
       targetPort: 5044

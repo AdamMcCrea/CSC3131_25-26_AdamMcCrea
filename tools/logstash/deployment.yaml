@@ -1,12 +1,13 @@
+# Kubernetes deployment for Logstash
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: logstash
-  namespace: observability
+  namespace: observability # in observability namespace
   labels:
     app: logstash
 spec:
-  replicas: 1
+  replicas: 1 # only 1 instance needed
   selector:
     matchLabels:
       app: logstash
@@ -15,19 +16,24 @@ spec:
       labels:
         app: logstash
     spec:
+      # container defined
       containers:
         - name: logstash
           image: docker.elastic.co/logstash/logstash:9.2.0
+          # defining service port number
           ports:
             - containerPort: 5044
+          # CPU resource limits
           resources:
             requests:
               cpu: 100m
             limits:
               cpu: 500m
+          # mounting volumes below in container
           volumeMounts:
             - name: logstash-config
               mountPath: /usr/share/logstash/pipeline/
+      # defining logstash config (from configmap) in container
       volumes:
         - name: logstash-config
           configMap:

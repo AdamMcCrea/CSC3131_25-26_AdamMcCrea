@@ -1,9 +1,11 @@
+# configmap for nginx, defines config for kubernetes service
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: nginx-config
-  namespace: web
+  namespace: web # in web namespace
 data:
+  # defining nginx config to act as a reverse proxy for the app deployment
   nginx.conf: |
     user  nginx;
     worker_processes  1;

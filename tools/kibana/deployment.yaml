@@ -1,10 +1,11 @@
+# Kubernetes deployment for kibana
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: kibana
-  namespace: observability
+  namespace: observability # in observability namespace
 spec:
-  replicas: 1
+  replicas: 1 # only one instance is needed
   selector:
     matchLabels:
       app: kibana
@@ -13,14 +14,18 @@ spec:
       labels:
         app: kibana
     spec:
+      # defining kibana container
       containers:
         - name: kibana
           image: docker.elastic.co/kibana/kibana:8.12.0
+          # using elasticsearch as data source
           env:
             - name: ELASTICSEARCH_HOSTS
               value: http://elasticsearch:9200
+          # defining service port
           ports:
             - containerPort: 5601
+          # setting resource limits
           resources:
             requests:
               cpu: 100m

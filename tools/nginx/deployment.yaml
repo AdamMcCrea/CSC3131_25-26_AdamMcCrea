@@ -1,8 +1,9 @@
+# Kubernetes deployment for nginx
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nginx
-  namespace: web
+  namespace: web # in web namespace
 spec:
   replicas: 1
   selector:
@@ -13,20 +14,24 @@ spec:
       labels:
         app: nginx
     spec:
+      # defining nginx container
       containers:
         - name: nginx
           image: nginx:latest
           ports:
-            - containerPort: 80
+            - containerPort: 80 # using port 80
+          # resource limits in cluster
           resources:
             requests:
               cpu: 100m
             limits:
               cpu: 500m
+          # mounting volumes for config filein container
           volumeMounts:
             - name: nginx-config
               mountPath: /etc/nginx/nginx.conf
               subPath: nginx.conf
+      # defining config file from configmap in container
       volumes:
         - name: nginx-config
           configMap:

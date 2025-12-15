@@ -1,10 +1,12 @@
+# Kubernetes service for kibana
 apiVersion: v1
 kind: Service
 metadata:
   name: kibana
-  namespace: observability
+  namespace: observability # in observability namespace
 spec:
   selector:
     app: kibana
+  # uses, and is accessible, on this port
   ports:
     - port: 5601

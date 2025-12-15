@@ -1,4 +1,7 @@
+# Config file for filebeat
+# Defining filebeat inputs
 filebeat.inputs:
+  # App.log defined as app-log, with path in container set
   - type: filestream
     id: app-logs
     enabled: true
@@ -11,6 +14,7 @@ filebeat.inputs:
       fingerprint:
         length: 100
 
+  # err.log defined as err-logs
   - type: filestream
     enabled: true
     id: err-logs
@@ -23,6 +27,7 @@ filebeat.inputs:
       fingerprint:
         length: 100
 
+  # crit.log defined as crit-logs, with path in container set
   - type: filestream
     id: crit-logs
     enabled: true
@@ -35,10 +40,11 @@ filebeat.inputs:
       fingerprint:
         length: 100
 
+# outputting to logstash at port 5044
 output.logstash:
   hosts: ["logstash:5044"]
 
-
+# logging to files with a revolving file handler
 logging.to_files: true
 logging.files:
   path: /usr/share/filebeat/filebeat-logs

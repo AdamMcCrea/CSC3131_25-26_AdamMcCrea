@@ -1,13 +1,15 @@
+# configmap for logstash, defines config for kubernetes service
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: logstash-config
-  namespace: observability
+  namespace: observability # in observability namespace
 data:
+  # uses service port 5044, and outputs to elasticsearch
   logstash.conf: |
     input {
       beats {
-        port => 5044
+        port => 5044 
       }
     }
 

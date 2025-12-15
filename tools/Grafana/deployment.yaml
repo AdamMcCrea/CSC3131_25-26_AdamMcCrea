@@ -1,8 +1,9 @@
+# kubernetes Deployment for Grafana
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: grafana
-  namespace: observability
+  namespace: observability # in observability namespace
 spec:
   replicas: 1
   selector:
@@ -14,13 +15,17 @@ spec:
         app: grafana
     spec:
       containers:
+        # defining grafana container
         - name: grafana
           image: grafana/grafana:latest
+          # setting admin password to "admin" (default)
           env:
             - name: GF_SECURITY_ADMIN_PASSWORD
               value: "admin"
+          # defining port to communicate with other services
           ports:
             - containerPort: 3000
+          # setting resource limits
           resources:
             requests:
               cpu: 100m

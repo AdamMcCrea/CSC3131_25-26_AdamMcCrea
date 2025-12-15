@@ -1,3 +1,4 @@
+# Daemon definition for filebeat in kubernetes cluster
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -12,10 +13,12 @@ spec:
       labels:
         app: filebeat
     spec:
+      # defining filebeat container and arguments for starting filebeat
       containers:
         - name: filebeat
           image: docker.elastic.co/beats/filebeat:9.2.0
           args: ["-e", "-c", "/usr/share/filebeat/filebeat.yml", "--strict.perms=false"]
+          # mounting files which filebeat should read
           volumeMounts:
             - name: app-logs
               mountPath: /usr/share/filebeat/logs
@@ -23,6 +26,7 @@ spec:
               mountPath: /usr/share/filebeat/filebeat.yml
               subPath: filebeat.yml
 
+      # defining configmap for filebeat and local path to log files
       volumes:
         - name: app-logs
           hostPath:

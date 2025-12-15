@@ -1,13 +1,15 @@
+# Kubernetes service for nginx
 apiVersion: v1
 kind: Service
 metadata:
   name: nginx
-  namespace: web
+  namespace: web # uses web namespace
 spec:
-  type: NodePort
+  type: NodePort # allows communication outside cluster
   selector:
     app: nginx
   ports:
+    # using port 80 with TCP protocol to allow external communication
     - protocol: TCP
       port: 80
       targetPort: 80

@@ -1,8 +1,9 @@
+# Daemon definition for cadvisor in kubernetes
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
   name: cadvisor
-  namespace: observability
+  namespace: observability # in observability namespace
   labels:
     app: cadvisor
 spec:
@@ -15,11 +16,14 @@ spec:
         app: cadvisor
     spec:
       containers:
+        # defining cadvisor container
         - name: cadvisor
           image: gcr.io/cadvisor/cadvisor:latest
+          # exposing port
           ports:
             - containerPort: 8080
               name: http
+          # setting resource limit using HPA
           resources:
             limits:
               cpu: 200m
@@ -27,6 +31,7 @@ spec:
             requests:
               cpu: 100m
               memory: 100Mi
+          # mounting volumes defined below
           volumeMounts:
             - name: rootfs
               mountPath: /rootfs:ro
@@ -36,6 +41,7 @@ spec:
               mountPath: /sys:ro
             - name: docker
               mountPath: /var/lib/docker:ro
+      # defining volumes for files needed to run cadvisor
       volumes:
         - name: rootfs
           hostPath:

@@ -1,12 +1,13 @@
+# Kubernetes deployment for prometheus
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: prometheus
-  namespace: observability
+  namespace: observability # in observability namespace
   labels:
     app: prometheus
 spec:
-  replicas: 1
+  replicas: 1 # only 1 instance needed
   selector:
     matchLabels:
       app: prometheus
@@ -15,27 +16,35 @@ spec:
       labels:
         app: prometheus
     spec:
+      # defining container used by deployment
       containers:
         - name: prometheus
           image: prom/prometheus:latest
+          # defining path to metrics storage and config file
           args:
             - "--config.file=/etc/prometheus/prometheus.yml"
             - "--storage.tsdb.path=/prometheus"
+          # defining service port
           ports:
             - containerPort: 9090
+          # limiting resources
           resources:
             requests:
               cpu: 100m
             limits:
               cpu: 500m
+          # mounting volumes in container
           volumeMounts:
             - name: prometheus-config-volume
               mountPath: /etc/prometheus/
             - name: prometheus-data
               mountPath: /prometheus
+      # defining volumes for tool
       volumes:
+        # config from configmap
         - name: prometheus-config-volume
           configMap:
             name: prometheus-config
+        # data storage, initially empty directory
         - name: prometheus-data
           emptyDir: {}
