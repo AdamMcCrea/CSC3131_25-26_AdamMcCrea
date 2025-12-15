@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: filebeat
+  namespace: observability
+spec:
+  selector:
+    matchLabels:
+      app: filebeat
+  template:
+    metadata:
+      labels:
+        app: filebeat
+    spec:
+      containers:
+        - name: filebeat
+          image: docker.elastic.co/beats/filebeat:9.2.0
+          args: ["-e", "-c", "/usr/share/filebeat/filebeat.yml", "--strict.perms=false"]
+          volumeMounts:
+            - name: app-logs
+              mountPath: /usr/share/filebeat/logs
+            - name: config
+              mountPath: /usr/share/filebeat/filebeat.yml
+              subPath: filebeat.yml
+
+      volumes:
+        - name: app-logs
+          hostPath:
+            path: /mnt/c/Users/Home/CodeProjects/PycharmProjects/CSC3131_25-26_AdamMcCrea/logs
+            type: Directory
+        - name: config
+          configMap:
+            name: filebeat-config
