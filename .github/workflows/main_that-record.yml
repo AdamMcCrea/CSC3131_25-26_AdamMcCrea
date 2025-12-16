@@ -46,7 +46,7 @@ jobs:
 
   deploy-staging:
     runs-on: ubuntu-latest
-    #needs: [build]
+    needs: [build]
 
     steps:
       - name: Checkout repository
@@ -78,7 +78,7 @@ jobs:
           mv kubectl /usr/local/bin/
 
       - name: Set up kubernetes cluster
-        uses: engineerd/setup-kind@v0.6.0
+        uses: engineerd/setup-kind@v0.11.1
         with:
           name: kind4
 
@@ -87,7 +87,7 @@ jobs:
           kubectl create ns staging || true
           kubectl apply -f tools/app/staging_deployment.yaml -n staging
           kubectl apply -f tools/app/staging_service.yaml -n staging
-        #kubectl rollout status deployment/that-record -n staging
+          kubectl rollout status deployment/that-record -n staging
 
       - name: Run Smoke Tests
         run: |
@@ -116,4 +116,5 @@ jobs:
         with:
           app-name: 'that-record'
           slot-name: 'Production'
+
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_4066B556947C4F7498E518483DAB7842 }}
