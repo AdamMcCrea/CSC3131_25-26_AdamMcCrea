@@ -6,3 +6,4 @@ tempo
 instance
 tests/instance
 *.exe
+.secrets

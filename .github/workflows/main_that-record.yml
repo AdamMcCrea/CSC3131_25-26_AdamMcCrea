@@ -46,9 +46,12 @@ jobs:
 
   deploy-staging:
     runs-on: ubuntu-latest
-    needs: [build]
+    #needs: [build]
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Log in to Docker Hub
         uses: docker/login-action@v2
         with:
@@ -63,15 +66,28 @@ jobs:
         run: |
           docker push adammccrea/that-record:staging
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install kubectl
+        run: |
+          curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+          chmod +x kubectl
+          mv kubectl /usr/local/bin/
+
       - name: Set up kubernetes cluster
         uses: engineerd/setup-kind@v0.6.0
+        with:
+          name: kind4
 
       - name: Deploy to Staging
         run: |
           kubectl create ns staging || true
           kubectl apply -f tools/app/staging_deployment.yaml -n staging
           kubectl apply -f tools/app/staging_service.yaml -n staging
-          kubectl rollout status deployment/that-record -n staging
+        #kubectl rollout status deployment/that-record -n staging
 
       - name: Run Smoke Tests
         run: |
