@@ -25,4 +25,5 @@ COPY static ./static
 
 # Running Stage - Running App on gunicorn server
 EXPOSE 5000
-CMD ["gunicorn", "app:app", "-b", "0.0.0.0:5000", "--workers=2", "--threads=2", "--timeout=120"]
+CMD ["python", "app.py"]
+#CMD ["gunicorn", "app:app", "-b", "0.0.0.0:5000", "--workers=2", "--threads=2", "--timeout=120"]

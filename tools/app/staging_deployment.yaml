@@ -3,14 +3,24 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: that-record
-  namespace: staging
+  namespace: staging # staging namespace
 spec:
-  replicas: 1
+  replicas: 1 # only 1 replica needed
+  selector:
+    matchLabels:
+      app: that-record
   template:
+    metadata:
+      labels:
+        app: that-record
     spec:
+      # defining app container
       containers:
-        - name: app
-          image: adammccrea/that-record:latest
-          env:
-            - name: ENV
-              value: staging
+        - name: that-record
+          image: adammccrea/that-record:staging
+          ports:
+            - containerPort: 5000
+          # using secrets.env
+          envFrom:
+            - secretRef:
+                name: staging-secrets

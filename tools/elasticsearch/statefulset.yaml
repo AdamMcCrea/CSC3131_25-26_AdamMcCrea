@@ -36,7 +36,7 @@ spec:
     - metadata:
         name: data
       spec:
-        accessModes: ["ReadWrite"] # can read logs and write to logs
+        accessModes: ["ReadWriteMany"] # can read logs and write to logs
         resources:
           requests:
             storage: 10Gi # 10GB storage

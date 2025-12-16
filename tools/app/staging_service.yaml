@@ -1,0 +1,14 @@
+# Service for app which can communicate with other serices via defined ports
+apiVersion: v1
+kind: Service
+metadata:
+  name: that-record
+  namespace: staging
+spec:
+  selector:
+    app: that-record
+  type: NodePort
+  ports:
+    - port: 80
+      targetPort: 5000
+      nodePort: 30000

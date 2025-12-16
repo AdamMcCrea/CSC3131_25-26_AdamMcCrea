@@ -1,1 +1,2 @@
 {"asctime": "2025-12-15T22:45:17", "levelname": "INFO", "module": "test", "funcName": "<module>", "process": 22768, "message": "Why the hell are you chinese", "user": null, "song": null, "playlist": null, "ip": null}
+{"asctime": "2025-12-16T00:41:16", "levelname": "INFO", "module": "logger", "funcName": "app_info_log", "process": 21736, "message": "User logged out", "user": "email2@email.com", "song": "Shine", "playlist": "None Selected", "ip": "127.0.0.1"}

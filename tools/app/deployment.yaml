@@ -20,6 +20,10 @@ spec:
           image: adammccrea/that-record:latest
           ports:
             - containerPort: 5000
+          # mounting secrets file
+          envFrom:
+            - secretRef:
+                name: secrets
           # limits resources app can use
           resources:
             requests:
