@@ -303,6 +303,16 @@ This section could be expanded by deploying these kubernetes deployments
 Version control for this application is handled by GitHub via Git, since it also includes a number of features to aid in 
 the maintenance of the application.
 
+A commit message template is included [here](.gitmessage) in the repository to enable consistent commit messages, please run the following to configure it:
+
+        git config commit.template .gitmessage
+
+Commits to Git should now be performed using the git CLI, taking the form:
+
+        git add .
+        git commit
+        git push
+
 This application was designed to support the use of feature branches: this means that new features should be added 
 using completely new branches, upon the completion of a feature, these branches should be reviewed by another programmer, 
 before being merged with the main branch.

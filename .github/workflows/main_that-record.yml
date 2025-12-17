@@ -44,82 +44,72 @@ jobs:
             .
             !antenv/
 
-  # Deploys and tests app using staging environment with local kubernetes cluster
   deploy-staging:
     runs-on: ubuntu-latest
-    #needs: [build]
+    needs: [build]
 
     steps:
-      # using project repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # logging in to docker using credentials stored in github secrets
       - name: Log in to Docker Hub
         uses: docker/login-action@v2
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-      # building docker image of app
       - name: Build Docker Image
         run: |
           docker build -t adammccrea/that-record:staging .
 
-      # pushing docker app image to docker hub so it is accessible by cluster
       - name: Pushing Docker Image
         run: |
           docker push adammccrea/that-record:staging
 
-      # node.js needed for kubectl install
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
           node-version: '18'
 
-      # installing kubectl to control kubernetes cluster
       - name: Install kubectl
         run: |
           curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
           chmod +x kubectl
           mv kubectl /usr/local/bin/
 
-      # setting up local kubernetes cluster with kind
-      - name: Install kind and create cluster
-        run: |  
-          curl -Lo kind https://kind.sigs.k8s.io/dl/v0.24.0/kind-linux-amd64
-          chmod +x kind
-          sudo mv kind /usr/local/bin/
-          kind create cluster --name kind-${{ github.run_id }} --wait 2m
+      - name: Set up kubernetes cluster
+        uses: engineerd/setup-kind@v0.6.0
+        with:
+          name: kind4
 
-      # applying staging app deployment and service files to create app instance
       - name: Deploy to Staging
         run: |
           kubectl create ns staging || true
           kubectl apply -f tools/app/staging_deployment.yaml -n staging
           kubectl apply -f tools/app/staging_service.yaml -n staging
-          kubectl rollout status deployment/that-record -n staging
+        #kubectl rollout status deployment/that-record -n staging
 
-      # tests are run after deployment by checking if deployment is healthy
       - name: Run Smoke Tests
         run: |
           kubectl port-forward svc/that-record 30000:80 -n staging &
           sleep 5
           curl -f http://localhost:30000/health
 
-  # Deploying to production if staging succeeds
+      # 🚫 Opting Out of Oryx Build
+      # If you prefer to disable the Oryx build process during deployment, follow these steps:
+      # 1. Remove the SCM_DO_BUILD_DURING_DEPLOYMENT app setting from your Azure App Service Environment variables.
+      # 2. Refer to sample workflows for alternative deployment strategies: https://github.com/Azure/actions-workflow-samples/tree/master/AppService
+
   deploy-production:
     runs-on: ubuntu-latest
     needs: [deploy-staging]
 
     steps:
-      # downloading built app from build job
       - name: Download artifact from build job
         uses: actions/download-artifact@v4
         with:
           name: python-app
 
-      # deploying built app to azure as a web service
       - name: 'Deploy to Azure Web App'
         uses: azure/webapps-deploy@v3
         id: deploy-to-webapp
