@@ -5,7 +5,7 @@ repos:
     hooks:
       - id: black
         language_version: python3
-        exclude: '(^|/)(venv|tests|test_).*\.py$'
+        exclude: '(^|/)(.venv|tests|test_).*\.py$'
         args: ["--quiet"]
 
   # Flake8 for Python linting - flags warnings / syntax errors in code, and flags PEP8 style violations

@@ -119,7 +119,7 @@ services:
       - ./vault-config:/vault/config
       - vault-data:/vault/file
 
-  # Trivy - scans other containers for security vunerabilities, uses scan_all.sh to scan
+  # Trivy - scans other containers for security vulnerabilities, uses scan_all.sh to scan all containers at once
   trivy:
     image: trivy-helper:latest
     depends_on:
