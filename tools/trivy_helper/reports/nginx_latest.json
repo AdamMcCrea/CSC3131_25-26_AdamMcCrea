@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 2,
-  "ReportID": "019b1e92-d906-7de2-b994-3399f5e094e0",
-  "CreatedAt": "2025-12-14T20:34:58.950913038Z",
+  "ReportID": "019b3572-5386-7992-8644-40fc67f4f470",
+  "CreatedAt": "2025-12-19T07:10:43.590631891Z",
   "ArtifactID": "sha256:e18a3cf06ed6460e2b2b54f2b80b69f73815e3753848d36206fd1920a4afde9b",
   "ArtifactName": "nginx:latest",
   "ArtifactType": "container_image",
@@ -10260,7 +10260,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2025-66293"
           ],
           "PublishedDate": "2025-12-03T21:15:53.06Z",
-          "LastModifiedDate": "2025-12-04T17:15:08.283Z"
+          "LastModifiedDate": "2025-12-16T19:12:50.35Z"
         },
         {
           "VulnerabilityID": "CVE-2025-7425",
@@ -10340,7 +10340,7 @@
             "https://bugzilla.redhat.com/2379274",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2379274",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-7425",
-            "https://errata.almalinux.org/8/ALSA-2025-12450.html",
+            "https://errata.almalinux.org/9/ALSA-2025-12447.html",
             "https://errata.rockylinux.org/RLSA-2025:12447",
             "https://gitlab.gnome.org/GNOME/libxslt/-/issues/140",
             "https://linux.oracle.com/cve/CVE-2025-7425.html",

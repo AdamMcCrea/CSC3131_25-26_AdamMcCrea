@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 2,
-  "ReportID": "019b1e92-b0a9-7d3a-9866-20a52876c962",
-  "CreatedAt": "2025-12-14T20:34:48.617869605Z",
+  "ReportID": "019b3571-be3d-7476-bd6d-601262316d08",
+  "CreatedAt": "2025-12-19T07:10:05.373296053Z",
   "ArtifactID": "sha256:e1f90d54efe0258ed0daee38ec37b6525b0ebe08f0177e0a6c9a92d4b12e9c71",
   "ArtifactName": "docker.elastic.co/kibana/kibana:8.12.0",
   "ArtifactType": "container_image",
@@ -30400,29 +30400,36 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
           },
           "Fingerprint": "sha256:5d916053557c73a63df081d8c9f9feb0fbeb63864750c404297d8ffd817336b0",
-          "Title": "auth0/node-jws Improperly Verifies HMAC Signature",
+          "Title": "node-jws: auth0/node-jws: Improper signature verification in HS256 algorithm",
           "Description": "auth0/node-jws is a JSON Web Signature implementation for Node.js. In versions 3.2.2 and earlier and version 4.0.0, auth0/node-jws has an improper signature verification vulnerability when using the HS256 algorithm under specific conditions. Applications are affected when they use the jws.createVerify() function for HMAC algorithms and use user-provided data from the JSON Web Signature protected header or payload in HMAC secret lookup routines, which can allow attackers to bypass signature verification. This issue has been patched in versions 3.2.3 and 4.0.1.",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-347"
           ],
           "VendorSeverity": {
-            "ghsa": 3
+            "ghsa": 3,
+            "redhat": 3
           },
           "CVSS": {
             "ghsa": {
               "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
               "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+              "V3Score": 7.5
             }
           },
           "References": [
+            "https://access.redhat.com/security/cve/CVE-2025-65945",
             "https://github.com/auth0/node-jws",
             "https://github.com/auth0/node-jws/commit/34c45b2c04434f925b638de6a061de9339c0ea2e",
             "https://github.com/auth0/node-jws/commit/4f6e73f24df42f07d632dec6431ade8eda8d11a6",
             "https://github.com/auth0/node-jws/releases/tag/v3.2.3",
             "https://github.com/auth0/node-jws/releases/tag/v4.0.1",
             "https://github.com/auth0/node-jws/security/advisories/GHSA-869p-cjfg-cm3x",
-            "https://nvd.nist.gov/vuln/detail/CVE-2025-65945"
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-65945",
+            "https://www.cve.org/CVERecord?id=CVE-2025-65945"
           ],
           "PublishedDate": "2025-12-04T19:16:05.55Z",
           "LastModifiedDate": "2025-12-08T18:27:15.857Z"
@@ -30685,7 +30692,7 @@
             "CWE-754"
           ],
           "VendorSeverity": {
-            "alma": 2,
+            "alma": 3,
             "amazon": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -30710,7 +30717,7 @@
           },
           "References": [
             "http://seclists.org/fulldisclosure/2024/Aug/30",
-            "https://access.redhat.com/errata/RHSA-2024:3784",
+            "https://access.redhat.com/errata/RHSA-2024:2888",
             "https://access.redhat.com/security/cve/CVE-2024-4367",
             "https://bugzilla.mozilla.org/show_bug.cgi?id=1893645",
             "https://bugzilla.redhat.com/2280382",
@@ -30733,7 +30740,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-4769",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-4770",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-4777",
-            "https://errata.almalinux.org/8/ALSA-2024-3784.html",
+            "https://errata.almalinux.org/9/ALSA-2024-2888.html",
             "https://errata.rockylinux.org/RLSA-2024:2888",
             "https://github.com/gogs/gogs/issues/7928",
             "https://github.com/mozilla/pdf.js",

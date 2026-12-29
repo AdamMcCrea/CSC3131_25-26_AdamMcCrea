@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 2,
-  "ReportID": "019b1e92-d7f1-7eda-b0ae-f9abee1c1bf0",
-  "CreatedAt": "2025-12-14T20:34:58.673976445Z",
+  "ReportID": "019b3572-5131-74bf-a755-79508dc5a76f",
+  "CreatedAt": "2025-12-19T07:10:42.993313923Z",
   "ArtifactID": "sha256:4ce3dabf792e8cc63d89363c0a4b6765cff06abc3a64ae27505762a15e5e2fcb",
   "ArtifactName": "gcr.io/cadvisor/cadvisor:latest",
   "ArtifactType": "container_image",
@@ -1820,7 +1820,7 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2025:1673",
+            "https://access.redhat.com/errata/RHSA-2025:1671",
             "https://access.redhat.com/security/cve/CVE-2024-37371",
             "https://bugzilla.redhat.com/2294581",
             "https://bugzilla.redhat.com/2294676",
@@ -1969,7 +1969,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-21546",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-21555",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-21559",
-            "https://errata.almalinux.org/8/ALSA-2025-1673.html",
+            "https://errata.almalinux.org/9/ALSA-2025-1671.html",
             "https://errata.rockylinux.org/RLSA-2025:1671",
             "https://github.com/krb5/krb5/commit/55fbf435edbe2e92dd8101669b1ce7144bc96fef",
             "https://linux.oracle.com/cve/CVE-2024-37371.html",
@@ -2037,7 +2037,7 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2024:5312",
+            "https://access.redhat.com/errata/RHSA-2024:6166",
             "https://access.redhat.com/security/cve/CVE-2024-37370",
             "https://bugzilla.redhat.com/2294676",
             "https://bugzilla.redhat.com/2294677",
@@ -2045,7 +2045,7 @@
             "https://bugzilla.redhat.com/show_bug.cgi?id=2294677",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-37370",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-37371",
-            "https://errata.almalinux.org/8/ALSA-2024-5312.html",
+            "https://errata.almalinux.org/9/ALSA-2024-6166.html",
             "https://errata.rockylinux.org/RLSA-2024:5312",
             "https://github.com/krb5/krb5/commit/55fbf435edbe2e92dd8101669b1ce7144bc96fef",
             "https://linux.oracle.com/cve/CVE-2024-37370.html",
@@ -3675,7 +3675,7 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2025:21232",
+            "https://access.redhat.com/errata/RHSA-2025:20957",
             "https://access.redhat.com/security/cve/CVE-2025-31133",
             "https://bugzilla.redhat.com/2404705",
             "https://bugzilla.redhat.com/2404708",
@@ -3686,7 +3686,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-31133",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-52565",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-52881",
-            "https://errata.almalinux.org/8/ALSA-2025-21232.html",
+            "https://errata.almalinux.org/9/ALSA-2025-20957.html",
             "https://errata.rockylinux.org/RLSA-2025:20957",
             "https://github.com/opencontainers/runc",
             "https://github.com/opencontainers/runc/commit/1a30a8f3d921acbbb6a4bb7e99da2c05f8d48522",
@@ -3756,7 +3756,7 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2025:21232",
+            "https://access.redhat.com/errata/RHSA-2025:20957",
             "https://access.redhat.com/security/cve/CVE-2025-52565",
             "https://bugzilla.redhat.com/2404705",
             "https://bugzilla.redhat.com/2404708",
@@ -3767,7 +3767,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-31133",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-52565",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-52881",
-            "https://errata.almalinux.org/8/ALSA-2025-21232.html",
+            "https://errata.almalinux.org/9/ALSA-2025-20957.html",
             "https://errata.rockylinux.org/RLSA-2025:20957",
             "https://github.com/opencontainers/runc",
             "https://github.com/opencontainers/runc/commit/01de9d65dc72f67b256ef03f9bfb795a2bf143b4",
@@ -3843,16 +3843,15 @@
           "References": [
             "http://github.com/opencontainers/runc/commit/a41366e74080fa9f26a2cd3544e2801449697322",
             "http://github.com/opencontainers/runc/commit/fdcc9d3cad2f85954a241ccb910a61aaa1ef47f3",
-            "https://access.redhat.com/errata/RHSA-2025:21232",
+            "https://access.redhat.com/errata/RHSA-2025:22011",
             "https://access.redhat.com/security/cve/CVE-2025-52881",
-            "https://bugzilla.redhat.com/2404705",
-            "https://bugzilla.redhat.com/2404708",
             "https://bugzilla.redhat.com/2404715",
+            "https://bugzilla.redhat.com/2407258",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2404715",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2407258",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-52881",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-58183",
-            "https://errata.almalinux.org/8/ALSA-2025-21232.html",
+            "https://errata.almalinux.org/9/ALSA-2025-22011.html",
             "https://errata.rockylinux.org/RLSA-2025:22011",
             "https://github.com/opencontainers/runc",
             "https://github.com/opencontainers/runc/blob/v1.4.0-rc.2/RELEASES.md",
@@ -3945,16 +3944,15 @@
           "References": [
             "http://github.com/opencontainers/runc/commit/a41366e74080fa9f26a2cd3544e2801449697322",
             "http://github.com/opencontainers/runc/commit/fdcc9d3cad2f85954a241ccb910a61aaa1ef47f3",
-            "https://access.redhat.com/errata/RHSA-2025:21232",
+            "https://access.redhat.com/errata/RHSA-2025:22011",
             "https://access.redhat.com/security/cve/CVE-2025-52881",
-            "https://bugzilla.redhat.com/2404705",
-            "https://bugzilla.redhat.com/2404708",
             "https://bugzilla.redhat.com/2404715",
+            "https://bugzilla.redhat.com/2407258",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2404715",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2407258",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-52881",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-58183",
-            "https://errata.almalinux.org/8/ALSA-2025-21232.html",
+            "https://errata.almalinux.org/9/ALSA-2025-22011.html",
             "https://errata.rockylinux.org/RLSA-2025:22011",
             "https://github.com/opencontainers/runc",
             "https://github.com/opencontainers/runc/blob/v1.4.0-rc.2/RELEASES.md",
@@ -4014,16 +4012,24 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Ago"
           },
           "Fingerprint": "sha256:c917deac97baf0c3e649b02773b2c6d7ddeb1d7ab2fc8f9592cd5b62812e53d8",
-          "Title": "A denial-of-service vulnerability exists in github.com/sirupsen/logrus ...",
+          "Title": "github.com/sirupsen/logrus: github.com/sirupsen/logrus: Denial-of-Service due to large single-line payload",
           "Description": "A denial-of-service vulnerability exists in github.com/sirupsen/logrus when using Entry.Writer() to log a single-line payload larger than 64KB without newline characters. Due to limitations in the internal bufio.Scanner, the read fails with \"token too long\" and the writer pipe is closed, leaving Writer() unusable and causing application unavailability (DoS). This affects versions \u003c 1.8.3, 1.9.0, and 1.9.2. The issue is fixed in 1.8.3, 1.9.1, and 1.9.3+, where the input is chunked and the writer continues to function even if an error is logged.",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-400"
           ],
           "VendorSeverity": {
-            "ghsa": 3
+            "ghsa": 3,
+            "redhat": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
           },
           "References": [
+            "https://access.redhat.com/security/cve/CVE-2025-65637",
             "https://github.com/mjuanxd/logrus-dos-poc",
             "https://github.com/mjuanxd/logrus-dos-poc/blob/main/README.md",
             "https://github.com/sirupsen/logrus",
@@ -4034,7 +4040,8 @@
             "https://github.com/sirupsen/logrus/releases/tag/v1.9.1",
             "https://github.com/sirupsen/logrus/releases/tag/v1.9.3",
             "https://nvd.nist.gov/vuln/detail/CVE-2025-65637",
-            "https://security.snyk.io/vuln/SNYK-GOLANG-GITHUBCOMSIRUPSENLOGRUS-5564391"
+            "https://security.snyk.io/vuln/SNYK-GOLANG-GITHUBCOMSIRUPSENLOGRUS-5564391",
+            "https://www.cve.org/CVERecord?id=CVE-2025-65637"
           ],
           "PublishedDate": "2025-12-04T19:16:05.223Z",
           "LastModifiedDate": "2025-12-08T18:27:15.857Z"
@@ -4267,7 +4274,7 @@
           "Severity": "CRITICAL",
           "VendorSeverity": {
             "alma": 2,
-            "amazon": 3,
+            "amazon": 2,
             "bitnami": 4,
             "cbl-mariner": 4,
             "nvd": 4,
@@ -4293,11 +4300,14 @@
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2024/06/04/1",
-            "https://access.redhat.com/errata/RHSA-2024:5291",
+            "https://access.redhat.com/errata/RHSA-2025:7256",
             "https://access.redhat.com/security/cve/CVE-2024-24790",
+            "https://bugzilla.redhat.com/2237777",
+            "https://bugzilla.redhat.com/2237778",
             "https://bugzilla.redhat.com/2279814",
-            "https://bugzilla.redhat.com/2292668",
             "https://bugzilla.redhat.com/2292787",
+            "https://bugzilla.redhat.com/2295310",
+            "https://bugzilla.redhat.com/2315719",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2237777",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2237778",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2279814",
@@ -4310,7 +4320,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-24790",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-24791",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-9355",
-            "https://errata.almalinux.org/8/ALSA-2024-5291.html",
+            "https://errata.almalinux.org/9/ALSA-2025-7256.html",
             "https://errata.rockylinux.org/RLSA-2025:7256",
             "https://github.com/golang/go/commit/051bdf3fd12a40307606ff9381138039c5f452f0 (1.21)",
             "https://github.com/golang/go/commit/12d5810cdb1f73cf23d7a86462143e9463317fca (1.22)",
@@ -4385,7 +4395,7 @@
           "References": [
             "http://www.openwall.com/lists/oss-security/2024/04/03/16",
             "http://www.openwall.com/lists/oss-security/2024/04/05/4",
-            "https://access.redhat.com/errata/RHSA-2024:3346",
+            "https://access.redhat.com/errata/RHSA-2024:2724",
             "https://access.redhat.com/security/cve/CVE-2023-45288",
             "https://bugzilla.redhat.com/2268017",
             "https://bugzilla.redhat.com/2268018",
@@ -4399,7 +4409,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-45289",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-45290",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-24783",
-            "https://errata.almalinux.org/8/ALSA-2024-3346.html",
+            "https://errata.almalinux.org/9/ALSA-2024-2724.html",
             "https://errata.rockylinux.org/RLSA-2024:2724",
             "https://go.dev/cl/576155",
             "https://go.dev/issue/65051",
@@ -4473,13 +4483,14 @@
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2024/05/08/3",
-            "https://access.redhat.com/errata/RHSA-2024:6969",
+            "https://access.redhat.com/errata/RHSA-2025:7256",
             "https://access.redhat.com/security/cve/CVE-2024-24788",
-            "https://bugzilla.redhat.com/2268017",
-            "https://bugzilla.redhat.com/2268019",
-            "https://bugzilla.redhat.com/2268021",
+            "https://bugzilla.redhat.com/2237777",
+            "https://bugzilla.redhat.com/2237778",
             "https://bugzilla.redhat.com/2279814",
+            "https://bugzilla.redhat.com/2292787",
             "https://bugzilla.redhat.com/2295310",
+            "https://bugzilla.redhat.com/2315719",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2237777",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2237778",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2279814",
@@ -4492,7 +4503,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-24790",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-24791",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-9355",
-            "https://errata.almalinux.org/8/ALSA-2024-6969.html",
+            "https://errata.almalinux.org/9/ALSA-2025-7256.html",
             "https://errata.rockylinux.org/RLSA-2025:7256",
             "https://github.com/golang/go/commit/93d8777d244962d1b706c0b695c8b72e9702577e (1.22)",
             "https://github.com/golang/go/issues/66754",
@@ -4557,12 +4568,9 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2024:8038",
+            "https://access.redhat.com/errata/RHSA-2025:3773",
             "https://access.redhat.com/security/cve/CVE-2024-34156",
-            "https://bugzilla.redhat.com/2268017",
-            "https://bugzilla.redhat.com/2310527",
             "https://bugzilla.redhat.com/2310528",
-            "https://bugzilla.redhat.com/2310529",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2310528",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2341750",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2341751",
@@ -4571,7 +4579,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-45336",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-45341",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-22866",
-            "https://errata.almalinux.org/8/ALSA-2024-8038.html",
+            "https://errata.almalinux.org/9/ALSA-2025-3773.html",
             "https://errata.rockylinux.org/RLSA-2025:3773",
             "https://github.com/golang/go/commit/2092294f2b097c5828f4eace6c98a322c1510b01 (go1.22.7)",
             "https://github.com/golang/go/commit/fa8ff1a46deb6c816304441ec6740ec112e19012 (go1.23.1)",
@@ -4637,11 +4645,11 @@
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2025/08/06/1",
-            "https://access.redhat.com/errata/RHSA-2025:20983",
+            "https://access.redhat.com/errata/RHSA-2025:20909",
             "https://access.redhat.com/security/cve/CVE-2025-47907",
             "https://bugzilla.redhat.com/2387083",
             "https://bugzilla.redhat.com/2393152",
-            "https://errata.almalinux.org/10/ALSA-2025-20983.html",
+            "https://errata.almalinux.org/9/ALSA-2025-20909.html",
             "https://go.dev/cl/693735",
             "https://go.dev/issue/74831",
             "https://groups.google.com/g/golang-announce/c/x5MKroML2yM",
@@ -4681,7 +4689,9 @@
           "VendorSeverity": {
             "alma": 2,
             "amazon": 3,
+            "azure": 2,
             "bitnami": 2,
+            "cbl-mariner": 2,
             "oracle-oval": 2,
             "redhat": 2,
             "rocky": 2
@@ -4698,13 +4708,12 @@
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2025/10/08/1",
-            "https://access.redhat.com/errata/RHSA-2025:22668",
+            "https://access.redhat.com/errata/RHSA-2025:23087",
             "https://access.redhat.com/security/cve/CVE-2025-58183",
-            "https://bugzilla.redhat.com/2396546",
             "https://bugzilla.redhat.com/2407258",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2407258",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-58183",
-            "https://errata.almalinux.org/8/ALSA-2025-22668.html",
+            "https://errata.almalinux.org/9/ALSA-2025-23087.html",
             "https://errata.rockylinux.org/RLSA-2025:23087",
             "https://go.dev/cl/709861",
             "https://go.dev/issue/75677",
@@ -4717,96 +4726,6 @@
           ],
           "PublishedDate": "2025-10-29T23:16:19.357Z",
           "LastModifiedDate": "2025-11-04T22:16:33.2Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2025-58186",
-          "PkgID": "stdlib@v1.22.0",
-          "PkgName": "stdlib",
-          "PkgIdentifier": {
-            "PURL": "pkg:golang/stdlib@v1.22.0",
-            "UID": "e478aa3ff5926fe6"
-          },
-          "InstalledVersion": "v1.22.0",
-          "FixedVersion": "1.24.8, 1.25.2",
-          "Status": "fixed",
-          "Layer": {
-            "DiffID": "sha256:a0f239f102b3fab28c4f60424b0239de0e37b965269cf5c280da2c5cfb6faf46"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-58186",
-          "DataSource": {
-            "ID": "govulndb",
-            "Name": "The Go Vulnerability Database",
-            "URL": "https://pkg.go.dev/vuln/"
-          },
-          "Fingerprint": "sha256:85079b9c32f62441325f01e0d814de7592fb42f5ee9a941380a87a081b773fa5",
-          "Title": "Despite HTTP headers having a default limit of 1MB, the number of cook ...",
-          "Description": "Despite HTTP headers having a default limit of 1MB, the number of cookies that can be parsed does not have a limit. By sending a lot of very small cookies such as \"a=;\", an attacker can make an HTTP server allocate a large amount of structs, causing large memory consumption.",
-          "Severity": "HIGH",
-          "VendorSeverity": {
-            "amazon": 3,
-            "bitnami": 2
-          },
-          "CVSS": {
-            "bitnami": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-              "V3Score": 5.3
-            }
-          },
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2025/10/08/1",
-            "https://go.dev/cl/709855",
-            "https://go.dev/issue/75672",
-            "https://groups.google.com/g/golang-announce/c/4Emdl2iQ_bI",
-            "https://nvd.nist.gov/vuln/detail/CVE-2025-58186",
-            "https://pkg.go.dev/vuln/GO-2025-4012"
-          ],
-          "PublishedDate": "2025-10-29T23:16:19.547Z",
-          "LastModifiedDate": "2025-11-04T22:16:33.45Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2025-58187",
-          "PkgID": "stdlib@v1.22.0",
-          "PkgName": "stdlib",
-          "PkgIdentifier": {
-            "PURL": "pkg:golang/stdlib@v1.22.0",
-            "UID": "e478aa3ff5926fe6"
-          },
-          "InstalledVersion": "v1.22.0",
-          "FixedVersion": "1.24.9, 1.25.3",
-          "Status": "fixed",
-          "Layer": {
-            "DiffID": "sha256:a0f239f102b3fab28c4f60424b0239de0e37b965269cf5c280da2c5cfb6faf46"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-58187",
-          "DataSource": {
-            "ID": "govulndb",
-            "Name": "The Go Vulnerability Database",
-            "URL": "https://pkg.go.dev/vuln/"
-          },
-          "Fingerprint": "sha256:08187c6925aae0c6f1a1c8a43020871ce4639ea808c46b88a4911d969311731e",
-          "Title": "Due to the design of the name constraint checking algorithm, the proce ...",
-          "Description": "Due to the design of the name constraint checking algorithm, the processing time of some inputs scale non-linearly with respect to the size of the certificate. This affects programs which validate arbitrary certificate chains.",
-          "Severity": "HIGH",
-          "VendorSeverity": {
-            "amazon": 3,
-            "bitnami": 3
-          },
-          "CVSS": {
-            "bitnami": {
-              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "V3Score": 7.5
-            }
-          },
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2025/10/08/1",
-            "https://go.dev/cl/709854",
-            "https://go.dev/issue/75681",
-            "https://groups.google.com/g/golang-announce/c/4Emdl2iQ_bI",
-            "https://nvd.nist.gov/vuln/detail/CVE-2025-58187",
-            "https://pkg.go.dev/vuln/GO-2025-4007"
-          ],
-          "PublishedDate": "2025-10-29T23:16:19.643Z",
-          "LastModifiedDate": "2025-11-20T23:15:52.007Z"
         },
         {
           "VulnerabilityID": "CVE-2025-61729",

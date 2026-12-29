@@ -78,7 +78,7 @@ def get_secret(key, path="that-record", mount_point="secret"):
 # tries to get secret info from vault, if docker compose is active
 try:
     # Defining secrets vault to securely store secret values, interfacing with vault tool
-    vault = hvac.Client(url="http://localhost:8200", token="root")
+    vault = hvac.Client(url="http://vault:8200", token="root")
 
     app.config["SECRET_KEY"] = get_secret("SECRET_KEY")
     app.config["SERVER_NAME"] = get_secret("SERVER_NAME")
@@ -92,9 +92,7 @@ try:
     app.config["DB_NAME"] = get_secret("DB_NAME")
 # If vault cannot be accessed (docker compose inactive), using .env file or github secrets
 except (
-    hvac.exceptions.Forbidden,
-    hvac.exceptions.InvalidPath,
-    requests.exceptions.ConnectionError,
+    Exception
 ):
     # Building absolute file path for .env file
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -118,7 +116,7 @@ except (
 # Fallback in case secrets not set by either vault or .env file
 db_uri = app.config.get("SQLALCHEMY_DATABASE_URI")
 if not db_uri:
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
+    app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+pymysql://avnadmin:AVNS_-epCjblUpmgvSMG_nqt@that-record-adampatchettmccrea-615a.e.aivencloud.com:16458/defaultdb"
 
 # setting up login manager to track current_user
 login_manager = LoginManager()

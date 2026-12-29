@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 2,
-  "ReportID": "019b1e92-afee-75d2-8173-eed1d83eaad3",
-  "CreatedAt": "2025-12-14T20:34:48.430384238Z",
+  "ReportID": "019b3571-bb98-75dc-9bde-df2e91534776",
+  "CreatedAt": "2025-12-19T07:10:04.696386769Z",
   "ArtifactID": "sha256:fa6596aec15bc443d7b75c73acc49cbaf1a110c9f2bdd69d8aeadee1f03840fc",
   "ArtifactName": "docker.elastic.co/elasticsearch/elasticsearch:8.12.0",
   "ArtifactType": "container_image",
@@ -13318,12 +13318,12 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2025:14126",
+            "https://access.redhat.com/errata/RHSA-2025:12280",
             "https://access.redhat.com/security/cve/CVE-2025-52999",
             "https://bugzilla.redhat.com/2374804",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2374804",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-52999",
-            "https://errata.almalinux.org/8/ALSA-2025-14126.html",
+            "https://errata.almalinux.org/9/ALSA-2025-12280.html",
             "https://errata.rockylinux.org/RLSA-2025:12280",
             "https://github.com/FasterXML/jackson-core",
             "https://github.com/FasterXML/jackson-core/pull/943",
@@ -13986,9 +13986,14 @@
           ],
           "VendorSeverity": {
             "ghsa": 4,
+            "nvd": 4,
             "redhat": 4
           },
           "CVSS": {
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
             "redhat": {
               "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
               "V3Score": 10
@@ -14003,7 +14008,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2025-66516"
           ],
           "PublishedDate": "2025-12-04T17:15:57.12Z",
-          "LastModifiedDate": "2025-12-08T18:27:15.857Z"
+          "LastModifiedDate": "2025-12-18T14:49:51.333Z"
         },
         {
           "VulnerabilityID": "CVE-2025-54988",
@@ -14095,9 +14100,14 @@
           ],
           "VendorSeverity": {
             "ghsa": 4,
+            "nvd": 4,
             "redhat": 4
           },
           "CVSS": {
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
             "redhat": {
               "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
               "V3Score": 10
@@ -14112,7 +14122,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2025-66516"
           ],
           "PublishedDate": "2025-12-04T17:15:57.12Z",
-          "LastModifiedDate": "2025-12-08T18:27:15.857Z"
+          "LastModifiedDate": "2025-12-18T14:49:51.333Z"
         },
         {
           "VulnerabilityID": "CVE-2025-12183",

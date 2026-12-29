@@ -19,10 +19,14 @@ IMAGES=(
 
 # Scanning each image
 for IMAGE in "${IMAGES[@]}"; do
-  IMAGE_NAME=$(echo $IMAGE | tr '/:' '_')   # sanitize name for filename
+  IMAGE_NAME=$(echo $IMAGE | tr '/:' '_')   # sanitizing name for filename
   echo "Scanning $IMAGE ..."
   # Storing report
   trivy image --severity HIGH,CRITICAL --format json -o "$REPORT_DIR/$IMAGE_NAME.json" $IMAGE
 done
 
 echo "All scans complete. Reports saved in $REPORT_DIR"
+
+
+
+

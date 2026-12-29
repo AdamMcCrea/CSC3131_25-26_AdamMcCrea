@@ -10,3 +10,5 @@ RUN apk add --no-cache bash
 COPY scan-all.sh /usr/local/bin/scan-all.sh
 RUN chmod +x /usr/local/bin/scan-all.sh
 ENTRYPOINT ["bash", "/usr/local/bin/scan-all.sh"]
+
+

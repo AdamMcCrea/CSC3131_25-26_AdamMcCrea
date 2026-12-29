@@ -87,7 +87,7 @@ jobs:
           kubectl create ns staging || true
           kubectl apply -f tools/app/staging_deployment.yaml -n staging
           kubectl apply -f tools/app/staging_service.yaml -n staging
-        #kubectl rollout status deployment/that-record -n staging
+          kubectl rollout status deployment/that-record -n staging
 
       - name: Run Smoke Tests
         run: |

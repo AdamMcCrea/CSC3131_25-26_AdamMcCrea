@@ -112,12 +112,14 @@ services:
         sleep 5 &&
         /vault/config/unseal.sh &&
         vault login hvs.KLI01iDrI9clBzpVApNS9wTF &&
-        /vault/config/populate.sh &&
+
         wait
       "
     volumes:
       - ./vault-config:/vault/config
       - vault-data:/vault/file
+
+        #        /vault/config/populate.sh &&
 
   # Trivy - scans other containers for security vulnerabilities, uses scan_all.sh to scan all containers at once
   trivy:
@@ -158,6 +160,8 @@ services:
   app:
     image: adammccrea/that-record:latest
     scale: 3
+    expose:
+      - "5000"
 
 # Defining volumes
 volumes:
